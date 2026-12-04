@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~177 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.1** |
+| `index.html` | celá appka (~180 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.2** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -115,6 +115,11 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
   - tmavý režim podľa artboardu `H3_Tmavy`.
 - **Tvorba jedálnička: Průvodce v 4 krokoch** (artboardy `P1`–`P5`): 1) Cíl a dny (kalórie z profilu, cieľ hubnúť/udržať/nabrať, dni, rozpočet je druhoradý: predvolene „co nejlevněji, ať sedí kalorie“) → 2) Vaření (1× / 2–3× / každý deň) → 3) Chutě a zásoby (jedál denne, moje jedlá, nejím, mám doma) → 4) **Shrnutí** ako v návrhu „Autopilot“ (kalórie každý deň ako graf, nákup, úspora, prehľad týždňa, „Uložit a nakoupit“) → **Nákupní seznam** podľa obchodov.
 - Letáky a porovnanie cien patria pod „Nákup“, recepty pod „Jídelníček“.
+- **Vybrané varianty ostatných záložiek** (canvas, riadok „Ostatní záložky…“): Jídelníček **A** (`JA_Jidelnicek` – týždeň po dňoch), Kalorie **A** (`KA_Kalorie` – denník dňa), Profil **A** (`RA_Profil` – nastavenia v zozname), Nákup **A aj B** ako podzáložky (`NA_Nakup` = Seznam, `NB_Nakup` = Akce + porovnanie). Průvodce `P1`–`P5` je už prekreslený do štýlu „Spojený 1“.
+
+### Stav implementácie dizajnu
+- **v4.2 – základ hotový:** paleta a písma „Spojený 1“ (CSS premenné v `:root`, blok `/* ===== Vzhled „Spojený 1“ */` na konci `<style>`), čierna plávajúca navigácia s 5 záložkami (`NAVG`, `navR()`), podzáložky `#snav` (Jídelníček: Jídelníček/Vytvořit/Recepty, Nákup: Seznam/Akce/Letáky). Staré id sekcií a `go(id)` ostali.
+- Ďalej: Domov podľa `H1_Spojeny` → Průvodce → Jídelníček A → Kalorie A → Nákup → Profil A → tmavý režim doladiť.
 
 ## Navrhovaný postup
 1. ~~Pridať `CLAUDE.md`~~ (hotové), nastaviť testy (Playwright) a GitHub Action na testy.
