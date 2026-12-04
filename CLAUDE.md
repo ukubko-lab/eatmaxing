@@ -58,7 +58,7 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
 `{"run": ISO, "stores": {"Albert": {"status": "ok", "updated": ISO, "valid": "aktuální", "deals": [...]}, "Lidl": {...}, "Billa": {...}}, "prices": [...]}`
 - deal: `n` názov (s gramážou, ak je), `p` akciová cena, `o` pôvodná cena, `e` emoji, `v` platnosť napr. `"do 17.11."`, `img` (nepovinné)
 - `prices`: história bežných cien `{s, n, p, t}` (cena pred zľavou z letákov, drží sa 150 dní, max 4000)
-- **Albert**: z `GetLeaflets` JSON sa nájde Publitas PDF → `albert_pdf.py` (ceny font `Draft22…`, názvy `…BoldCondensed`; párovanie cien a názvov Hungarian algoritmom). Funguje, ~600–740 akcií. Cena je cena s appkou Můj Albert.
+- **Albert**: z `GetLeaflets` JSON sa nájde Publitas PDF → `albert_pdf.py` (ceny font `Draft22…`, názvy `…BoldCondensed`; párovanie cien a názvov Hungarian algoritmom). Funguje, ~600–740 akcií. Cena je cena s appkou Můj Albert. Občas zle spáruje pôvodnú cenu (napr. „Merci 250 g“ 89,9 Kč z 2 999 Kč) – appka to od v4.7 odfiltruje, ale parser treba opraviť.
 - **Lidl**: zachytávanie JSON XHR + DOM kariet, bežne ~70–80 potravín. **Posledný beh (3. 12.) dal len 6 položiek, väčšinou nepotraviny** – napr. „Dámské triko s dlouhými rukávy“ prešlo regexom `FOOD`, lebo „ruk*ávy*“ obsahuje „kávy“. Treba sprísniť filter (hranice slov) a zistiť, prečo počet klesol.
 - **Billa**: leták je Publitas s obrázkami, zatiaľ len ~7–13 produktov a pôvodné ceny sú zle spárované (napr. viac produktov s `o: 197.29`). **Nevyriešené** – treba PDF alebo inú cestu. Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 
