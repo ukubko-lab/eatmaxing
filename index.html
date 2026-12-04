@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2e7d32">
+<meta name="theme-color" content="#F1F1EF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>EatMaxing | Chytré jídlo, kalorie a ceny z letáků</title>
 <style>
-:root{--bg:#f6f5ef;--card:#fff;--tx:#1b1d18;--mu:#6b6f64;--ac:#2f7d3a;--ac2:#e4f2e3;--rd:#c8321f;--bd:#e3e1d6;color-scheme:light;
+:root{--bg:#F1F1EF;--card:#fff;--tx:#111;--mu:#6B6B6B;--ac:#111;--ac2:#EDEDEA;--rd:#111;--bd:#E6E6E2;--pb:#2F6FEB;--sa:#E8833A;--fa:#111;--sh:0 1px 3px rgba(0,0,0,.06);--nf:#fff;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10120f;--card:#1a1d18;--tx:#ecebe3;--mu:#9a9e90;--ac:#6cc27a;--ac2:#1f3322;--rd:#ff7a66;--bd:#2a2e26;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10120f;--card:#1a1d18;--tx:#ecebe3;--mu:#9a9e90;--ac:#6cc27a;--ac2:#1f3322;--rd:#ff7a66;--bd:#2a2e26;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E0F;--card:#1A1A1C;--tx:#F2F2F0;--mu:#9C9C98;--ac:#F2F2F0;--ac2:#2A2A2D;--rd:#F2F2F0;--bd:#2A2A2D;--pb:#5B8CFF;--sa:#E8833A;--fa:#F2F2F0;--sh:none;--nf:#0E0E0F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0E0F;--card:#1A1A1C;--tx:#F2F2F0;--mu:#9C9C98;--ac:#F2F2F0;--ac2:#2A2A2D;--rd:#F2F2F0;--bd:#2A2A2D;--pb:#5B8CFF;--sa:#E8833A;--fa:#F2F2F0;--sh:none;--nf:#0E0E0F;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:980px;margin:0 auto;padding:0 16px 80px}
@@ -49,12 +51,38 @@ select,input{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid 
 .list{padding:0;margin:0}.tot{font-size:18px;font-weight:700;margin-top:12px}
 .rec svg{display:block;margin-bottom:8px}.rec details{margin:6px 0}.pager{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;align-items:flex-start}.pager::-webkit-scrollbar{display:none}.pane{flex:0 0 100%;min-width:0;scroll-snap-align:start}.tabs{display:flex;gap:8px;overflow-x:auto;margin:20px 0 12px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}.tr{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}.heart{width:auto!important;margin:0!important;padding:0 2px!important;background:none!important;border:0;font-size:22px;line-height:1;color:var(--rd);cursor:pointer}.acc{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-top:10px;padding:0 14px}.acc summary{padding:14px 0;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:"▾";color:var(--mu)}.acc[open] summary::after{content:"▴"}.acc .in{padding-bottom:14px}#profile #ps{margin-top:10px}.fc{padding:16px}.fh{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-right:40px}.lg{font-weight:800;font-size:13px;padding:6px 12px;border-radius:10px}.dp{background:#f19272;color:#2a130b;font-weight:800;padding:6px 12px;border-radius:12px;font-size:16px}.ft{font-size:22px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}.fi{border:1px solid var(--bd);border-radius:14px;height:160px;display:flex;align-items:center;justify-content:center;position:relative;margin:12px 0}.tg{position:absolute;top:8px;left:8px;background:var(--ac2);color:var(--ac);font-size:14px;font-weight:600;padding:4px 10px;border-radius:10px}.sh{position:absolute;right:8px;bottom:8px;width:40px!important;height:40px;margin:0!important;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}.vr{display:flex;align-items:center;gap:10px;margin-bottom:6px}.vp{background:#f19272;color:#2a130b;font-weight:800;padding:6px 14px;border-radius:12px;font-size:17px}.vr a{color:var(--mu);text-decoration:none}.pr2{font-size:32px;font-weight:800;color:var(--ac)}.fc .old{color:var(--rd);font-size:18px;margin-left:10px}.hc{position:absolute;top:-8px;right:-8px;width:46px!important;height:46px;border-radius:50%;background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--tx);font-size:22px;text-shadow:none;display:flex;align-items:center;justify-content:center}.hc.on{color:var(--rd)}#dg{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.bigw{display:flex;flex-direction:column;align-items:center;padding:22px 14px}.stt{display:flex;justify-content:space-around;width:100%;text-align:center;margin-top:6px}.stt b{font-size:20px}.acts{display:flex;gap:10px;margin:14px 0}.acts .btn{flex:1;padding:14px 8px}.mrs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.mc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 2px;text-align:center}.mc svg{display:block;margin:0 auto 4px}.tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:4px 10px}.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.tbl th{text-align:left;color:var(--mu);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--bd)}.tbl td{padding:8px 6px;border-bottom:1px solid var(--bd);vertical-align:top}.tbl tr:last-child td{border-bottom:0}.tbl .tot td{font-weight:700}.sec{display:none}.sec.on{display:block}
 footer{color:var(--mu);font-size:12px;margin-top:40px}
+/* ===== Vzhled „Spojený 1“ (v4.2) ===== */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+.w{max-width:640px;padding:0 16px calc(110px + env(safe-area-inset-bottom,0px))}
+header{padding:16px 0 8px}.logo{font-weight:700;font-size:20px;letter-spacing:-.5px}.logo b{color:var(--tx);font-weight:700}#pb{display:none}
+h2{font-size:28px;font-weight:700;letter-spacing:-.5px;margin:12px 0 6px;line-height:1.15}
+.card{border:0;border-radius:24px;padding:16px;box-shadow:var(--sh)}
+.btn{background:var(--ac);color:var(--bg);border-radius:99px;padding:13px 20px;font-weight:600}
+.btn.ghost{background:var(--ac2);color:var(--tx)}.btn.sm{padding:9px 14px}
+.chip,nav button{border:0;box-shadow:var(--sh);font-weight:500}.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.ib{border:0;background:var(--ac2)}.ib:hover{background:var(--bd)}
+select,input,textarea{border-radius:14px;border:1px solid var(--bd)}
+.badge{background:var(--ac);color:var(--bg);border-radius:10px;font-weight:700}
+.pr,.tot,.big,.v,#ds b{font-family:"Space Grotesk",Inter,sans-serif}
+.pr{font-weight:700}
+nav#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;width:min(calc(100% - 28px),460px);height:64px;background:#111;border-radius:32px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;gap:2px;overflow:visible;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+nav#nav button{height:48px;min-width:48px;padding:0 12px;border-radius:24px;background:transparent;color:#A5A5A0;box-shadow:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600}
+nav#nav button .nl{display:none}nav#nav button.on{background:#fff;color:#111;padding:0 16px}nav#nav button.on .nl{display:inline}
+nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;top:4px;right:2px;background:#fff;color:#111}nav#nav .nb{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#111;color:#fff;font-size:11px;text-align:center;padding:0 4px;margin-left:2px}
+:root[data-theme="dark"] nav#nav{background:#1A1A1C;border:1px solid #2A2A2D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav{background:#1A1A1C;border:1px solid #2A2A2D}}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--card);border-radius:24px;padding:4px;box-shadow:var(--sh);margin:4px 0 6px}
+.seg button{height:40px;border-radius:20px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--bg);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on,:root:not([data-theme="light"]) .chip.on{color:var(--bg)}}
+:root[data-theme="dark"] .chip.on{color:var(--bg)}
 </style>
 </head>
 <body>
 <div class="w">
 <header><div class="logo">Eat<b>Maxing</b> <span class="ver" id="ver"></span></div><div class="row" style="gap:8px"><button class="chip" id="pb" onclick="go('profile')">👤 Můj profil</button></div></header>
-<nav id="nav"></nav>
+<div class="seg" id="snav"></div>
+<nav id="nav" aria-label="Hlavní menu"></nav>
 
 <section class="sec on" id="home">
 <div class="card row" id="kc" style="gap:16px"><svg id="dn" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Graf kalorií"></svg><div style="flex:1;min-width:150px"><b>Dnešní kalorie</b><div class="sub" id="ds"></div><button class="btn sm" style="width:auto;padding:8px 14px" onclick="go('kcal')">Zapsat jídlo a makra →</button></div></div>
@@ -368,11 +396,19 @@ function sh(i){var d=D[i],t=d.n+" za "+kc(d.p)+" ("+d.s+")";try{if(navigator.sha
 function card(i){var d=D[i],ds=d.o>d.p,w=gm(d.n),u=/\d\s*(ml|l)(?![a-zěščřžýáíéúůďťň])/i.test(d.n)?"l":"kg",lk=(L[d.s]||{}).u||"#",fa=P.fv.f.indexOf(d.n)>-1;
 return '<div class="card fc"><button class="heart hc'+(fa?' on':'')+'" onclick="fv(\'f\','+i+')" aria-label="Oblíbené">'+(fa?'♥':'♡')+'</button><div class="fh"><span class="lg" style="background:'+(SC[d.s]||"#666")+';color:'+(d.s=="Billa"?"#222":"#fff")+'">'+d.s+'</span>'+(ds?'<span class="dp">−'+pc(d)+' %</span>':'')+'</div><div class="ft">'+d.n+'</div><div class="fi">'+(ds&&pc(d)>=40?'<span class="tg">Cenový hit</span>':'')+(d.img?'<img src="'+d.img+'" alt="" style="max-width:80%;max-height:130px">':'<span style="font-size:64px">'+d.e+'</span>')+'<button class="sh" onclick="sh('+i+')" aria-label="Sdílet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div><div class="vr">'+(d.v?'<span class="vp">'+d.v+'</span>':'')+'<a href="'+lk+'" target="_blank" rel="noopener">ověřit ↗</a></div><div><span class="pr2">'+kc(d.p)+'</span>'+(ds?'<span class="old">'+kc(d.o)+'</span>':'')+'</div><div class="sub">'+(w?kc(Math.round(d.p/w*1e4)/10)+' / '+u+' · ':'')+nl(d.n)+'</div><button class="btn sm ghost" onclick="tg('+i+')">'+(cart[i]?'✓ V seznamu':'+ Přidat na seznam')+'</button></div>'}
 function tg(i){var add=!cart[i];if(cart[i])delete cart[i];else cart[i]=1;draw();if(add)fxCart(1)}
+var NAVG=[["home","Domů",'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>',[["home"]]],
+ ["plan","Jídelníček",'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',[["plans","Jídelníček"],["budget","Vytvořit"],["recipes","Recepty"]]],
+ ["kcal","Kalorie",'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 018 8"/>',[["kcal"]]],
+ ["shop","Nákup",'<path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',[["cart","Seznam"],["deals","Akce"],["leaflets","Letáky"]]],
+ ["prof","Profil",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',[["profile"]]]];
+function navG(s){for(var i=0;i<NAVG.length;i++)for(var j=0;j<NAVG[i][3].length;j++)if(NAVG[i][3][j][0]==s)return NAVG[i];return NAVG[0]}
+function navR(){var g=navG(cur),nc=Object.keys(cart).length;
+ $("nav").innerHTML=NAVG.map(function(t){var on=t==g,lb=t[1],bd=t[0]=="shop"&&nc?'<span class="nb">'+nc+'</span>':'';return '<button class="'+(on?'on':'')+'" '+(on?'aria-current="page" ':'')+'aria-label="'+t[1]+'" onclick="go(\''+(t[5]||t[3][0][0])+'\')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(on?2.2:1.8)+'" aria-hidden="true">'+t[2]+'</svg><span class="nl">'+lb+'</span>'+bd+'</button>'}).join("");
+ var sb=$("snav");if(g[3].length>1){g[5]=cur;sb.style.display="";sb.innerHTML=g[3].map(function(x){var l=x[1]+(x[0]=="cart"&&nc?" ("+nc+")":"");return '<button class="'+(x[0]==cur?'on':'')+'" onclick="go(\''+x[0]+'\')">'+l+'</button>'}).join("")}else{sb.style.display="none";sb.innerHTML=""}}
 function go(s){cur=s;try{kd()}catch(e){}draw();if(s=="plans")plr();if(s=="budget"){var od=$("owd");if(od&&od.open)owr()}window.scrollTo(0,0)}
 function draw(){
  if($('mpg'))$('mpg').textContent=mpLbl();if(cur=='budget'&&typeof mpEstQ=='function')mpEstQ();
- var T=[["home","Domů"],["deals","Potraviny"],["recipes","Recepty"],["budget","Tvorba jídelníčku"],["plans","Jídelníček"],["kcal","Kalorie"],["leaflets","Letáky"],["cart","Seznam ("+Object.keys(cart).length+")"]];
- $("nav").innerHTML=T.map(function(t){return '<button class="'+(t[0]==cur?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");
+ navR();
  document.querySelectorAll(".sec").forEach(function(e){e.classList.toggle("on",e.id==cur)});
  $("stores").innerHTML=S.map(function(s){return '<button class="chip '+(sel.has(s)?'on':'')+'" onclick="ts(\''+s+'\')">'+s+'</button>'}).join("");
  hpr();fvn();rmdr();rcStat();stat();$("fb").innerHTML=fbar();$("fb").style.display=FO?"block":"none";$("ft").textContent="Filtry"+((F.diet?1:0)+(F.disc?1:0)+(F.cat?1:0)+(F.nut?1:0)?" ("+((F.diet?1:0)+(F.disc?1:0)+(F.cat?1:0)+(F.nut?1:0))+")":"")+(FO?" ▴":" ▾");rp();$("pb").classList.toggle("on",cur=="profile");var a=ok();
@@ -403,7 +439,7 @@ function plan(){var lim=+$("bk").value,tot=0,pk=[];
  $("bo").innerHTML=pk.length?'<div class="card"><b>Vejde se '+pk.length+' recept'+(pk.length>1?(pk.length<5?'y':'ů'):'')+' za '+kc(tot)+' z '+kc(lim)+'</b><ul class="list">'+pk.map(function(k){return '<li><span>'+R[k].e+' '+R[k].n+'</span></li>'}).join("")+'</ul><button class="btn sm" onclick="pk.forEach(ar)">+ Vše na seznam</button></div>':'<p class="sub">Za tuto částku se nic nevejde, zkus víc.</p>';
  window.pk=pk}
 
-var APPV="4.1";
+var APPV="4.2";
 function protT(){return Math.round(P.w*(P.goal==0?1.4:1.8))}
 
 
