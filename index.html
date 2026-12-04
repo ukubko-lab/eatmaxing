@@ -71,6 +71,22 @@ nav#nav button .nl{display:none}nav#nav button.on{background:#fff;color:#111;pad
 nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;top:4px;right:2px;background:#fff;color:#111}nav#nav .nb{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#111;color:#fff;font-size:11px;text-align:center;padding:0 4px;margin-left:2px}
 :root[data-theme="dark"] nav#nav{background:#1A1A1C;border:1px solid #2A2A2D}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav{background:#1A1A1C;border:1px solid #2A2A2D}}
+/* Domov */
+#home .card{margin:0 0 12px}.hdt{font-size:13px;font-weight:500;color:var(--mu);margin:0 2px 10px}
+.hk{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:28px}.hk1{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.lbl{font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:1px}
+.hn{font-family:"Space Grotesk",Inter,sans-serif;font-size:64px;font-weight:700;letter-spacing:-3px;line-height:1;border-radius:12px}
+.hr{text-align:right;font-size:12px;color:var(--mu);line-height:1.5}.hr b{font-family:"Space Grotesk",Inter,sans-serif;font-size:16px;color:var(--tx)}
+.mbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--ac2);gap:2px}.mbar i{display:block;height:12px}
+.mleg{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mu)}.mleg span{display:flex;align-items:center;gap:5px}.mleg i{width:8px;height:8px;border-radius:4px;display:inline-block}
+.hp{padding:6px 16px}.hph{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 4px}.hph h3{margin:0;font-size:15px;font-weight:700}.hph a,.hsv a{font-size:13px;font-weight:600;color:var(--tx);text-decoration:none}
+.hpr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bd)}.hpr .ml{width:58px;flex:none;font-size:12px;color:var(--mu)}.hpr .mn{flex:1;min-width:0;font-weight:600;font-size:14px}
+.hpr .mk{font-family:"Space Grotesk",Inter,sans-serif;font-size:13px}.hpr.done .mn,.hpr.done .mk{text-decoration:line-through;color:var(--mu)}
+.ck{position:relative;width:32px!important;height:32px;margin:0!important;border-radius:16px;border:1.5px solid #CFCFCB;background:var(--card);padding:0;flex:none;cursor:pointer;color:var(--bg)}.ck::before{content:"";position:absolute;inset:-7px}
+.ck.on{background:var(--ac);border-color:var(--ac);display:flex;align-items:center;justify-content:center}
+.hact{gap:10px;margin:0 0 12px;flex-wrap:nowrap}.hact .btn{flex:1;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+.ib.hsc{width:52px;height:52px;background:var(--card);box-shadow:var(--sh);flex:none}
+.hsv{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:20px}.hsn{font-family:"Space Grotesk",Inter,sans-serif;font-size:24px;font-weight:700}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--card);border-radius:24px;padding:4px;box-shadow:var(--sh);margin:4px 0 6px}
 .seg button{height:40px;border-radius:20px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .seg button.on{background:var(--ac);color:var(--bg);font-weight:600}
@@ -85,10 +101,14 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 <nav id="nav" aria-label="Hlavní menu"></nav>
 
 <section class="sec on" id="home">
-<div class="card row" id="kc" style="gap:16px"><svg id="dn" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Graf kalorií"></svg><div style="flex:1;min-width:150px"><b>Dnešní kalorie</b><div class="sub" id="ds"></div><button class="btn sm" style="width:auto;padding:8px 14px" onclick="go('kcal')">Zapsat jídlo a makra →</button></div></div>
-<div id="hpl"></div><div id="rmd"></div><div id="fvn"></div>
-<div class="card" id="rcc" style="margin:10px 0"><b>🧾 Nahraj účtenku, zpřesníš ceny</b><div class="sub" style="margin:4px 0 8px">Vyfoť nebo nahraj účtenku z Albertu, Lidlu nebo Billy. AI z ní vytáhne skutečné ceny a appka je použije pro jídelníček a porovnání, když zboží není v akci.</div><div class="row" style="gap:8px"><label class="btn sm" style="width:auto;cursor:pointer">📸 Vyfotit<input type="file" accept="image/*" capture="environment" style="display:none" onchange="rcPic(this)"></label><label class="btn sm ghost" style="width:auto;cursor:pointer">📁 Nahrát<input type="file" accept="image/*" style="display:none" onchange="rcPic(this)"></label></div><div id="rco" style="margin-top:8px"></div><div class="sub" id="rcs" style="margin-top:6px"></div></div>
-<div class="tabs" id="mt"></div><div class="pager" id="meals"></div>
+<div class="hdt" id="hdt"></div>
+<div class="card hk" id="kc"><div class="hk1"><div><div class="lbl">Snědeno dnes</div><div class="hn" id="dn">0</div></div><div class="hr" id="ds"></div></div><div class="mbar" id="hmb" aria-hidden="true"></div><div class="mleg" id="hml"></div></div>
+<div id="hpl"></div>
+<div class="row hact"><button class="btn" onclick="go('kcal');op(dm())"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Zapsat jídlo</button><button class="ib hsc" aria-label="Skenovat čárový kód" onclick="go('kcal');op(dm());bcOpen()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7V5h3M17 5h3v2M20 17v2h-3M7 19H4v-2M7 9v6M10 9v6M13 9v6M16 9v6"/></svg></button></div>
+<div class="card hsv" id="hsv"></div>
+<div id="rmd"></div><div id="fvn"></div>
+<div class="card" id="rcc" style="margin:12px 0"><b>Nahraj účtenku, zpřesníš ceny</b><div class="sub" style="margin:4px 0 8px">Vyfoť nebo nahraj účtenku z Albertu, Lidlu nebo Billy. AI z ní vytáhne skutečné ceny a appka je použije pro jídelníček a porovnání, když zboží není v akci.</div><div class="row" style="gap:8px"><label class="btn sm" style="width:auto;cursor:pointer">📸 Vyfotit<input type="file" accept="image/*" capture="environment" style="display:none" onchange="rcPic(this)"></label><label class="btn sm ghost" style="width:auto;cursor:pointer">📁 Nahrát<input type="file" accept="image/*" style="display:none" onchange="rcPic(this)"></label></div><div id="rco" style="margin-top:8px"></div><div class="sub" id="rcs" style="margin-top:6px"></div></div>
+<div style="display:none"><div class="tabs" id="mt"></div><div class="pager" id="meals"></div></div>
 </section>
 
 <section class="sec" id="deals">
@@ -321,7 +341,7 @@ function gCheck(){var L=day(),T=sum(L),B=bn(L),net=T.kcal-B,m={kcal:gReach(net),
  if(GST&&GST.d==DY){Object.keys(m).forEach(function(k,i){if(m[k]&&!GST.m[k]){setTimeout(function(){var el=k=="kcal"?($("dn2").offsetParent?$("dn2"):$("dn")):document.querySelector('.mc[data-k="'+k+'"]');var rc2=el&&el.offsetParent?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};var x=rc2.left+rc2.width/2,y=rc2.top+rc2.height/2;fxText(k=="kcal"?"🎯 Cíl kalorií splněn!":"✓ Splněno",x,y-(k=="kcal"?20:44),"#c98a00",k=="kcal"?0:14);fxBurst(x,y,14,["#ffd54f","#f5b400","#ff8f00","#fff59d"]);fxPulse(el)},450+i*350)}})}
  GST={d:DY,m:m}}
 function kd(){setTimeout(gCheck,0);wkr();apr();setTimeout(function(){if(typeof mpSync=="function")mpSync()},0);var tL=DL[TD]||[],tt=sum(tL),tb=bn(tL),L=day(),T=sum(L),B=bn(L);$("gt").textContent=G;
- dnut("dn",{kcal:Math.max(tt.kcal-tb,0)});$("ds").textContent=Math.round(tt.kcal)+" z "+G+" kcal snědeno"+(tb?" · spáleno "+Math.round(tb):"");
+ hkc(tt,tb);
  $("dt").textContent=DY==TD?"Dnes":new Date(DY+"T12:00").toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"numeric"});
  dbig(T,B);
  $("mr").innerHTML=mrg("Bílkoviny",T.b,protT(),"var(--ac)","b")+mrg("Sacharidy",T.s,G*.5/4,"#e6a23c","s")+mrg("Tuky",T.t,G*.3/9,"#e0705a","t")+mrg("Vláknina",T.f,G/1000*14,"#5b8def","f");
@@ -439,7 +459,7 @@ function plan(){var lim=+$("bk").value,tot=0,pk=[];
  $("bo").innerHTML=pk.length?'<div class="card"><b>Vejde se '+pk.length+' recept'+(pk.length>1?(pk.length<5?'y':'ů'):'')+' za '+kc(tot)+' z '+kc(lim)+'</b><ul class="list">'+pk.map(function(k){return '<li><span>'+R[k].e+' '+R[k].n+'</span></li>'}).join("")+'</ul><button class="btn sm" onclick="pk.forEach(ar)">+ Vše na seznam</button></div>':'<p class="sub">Za tuto částku se nic nevejde, zkus víc.</p>';
  window.pk=pk}
 
-var APPV="4.2";
+var APPV="4.3";
 function protT(){return Math.round(P.w*(P.goal==0?1.4:1.8))}
 
 
@@ -605,11 +625,21 @@ function plr(){var el=$("pll");if(!el)return;var L2=P.plans||[];if(!L2.length){e
 function plShop(id){var pl=(P.plans||[]).filter(function(x){return x.id==id})[0];if(!pl)return;P.xl=(P.xl||[]).concat(pl.shop.map(function(x){return{n:x.n,p:x.p,q:x.q,s:x.s,e:x.e}}));sp();draw();fxCart(pl.shop.length);setTimeout(function(){go("cart")},700)}
 function plRen(id){var pl=(P.plans||[]).filter(function(x){return x.id==id})[0];var n=prompt("Nový název:",pl.name);if(!n)return;pl.name=n.trim();sp();plr();hpr()}
 function plDel(id){if(!confirm("Smazat tento jídelníček?"))return;P.plans=P.plans.filter(function(x){return x.id!=id});if(P.planA==id)P.planA=P.plans[0]&&P.plans[0].id;sp();plr();hpr()}
-function hpr(){var el=$("hpl");if(!el)return;var pl=plA();if(!pl){el.innerHTML='<div class="card" style="margin:10px 0"><b>📅 Můj jídelníček</b><div class="sub">Nech si sestavit jídelníček podle rozpočtu a kalorií a ulož si ho – tady pak uvidíš, co máš dnes jíst.</div><button class="btn sm" style="width:auto;margin-top:8px" onclick="go(\'budget\')">Vytvořit jídelníček</button></div>';return}
- var di=-1;pl.days.forEach(function(d,i){if(d.dt==TD)di=i});var end=pl.days[pl.days.length-1].dt,h='<div class="card" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>📅 '+pl.name+'</b><a href="#" class="sub" onclick="go(\'plans\');return false">Celý jídelníček →</a></div>';
- if(di>-1){var d=pl.days[di],dk=0,ek=0;d.ms.forEach(function(m,mi){dk+=m.kcal;if(pl.eat&&pl.eat[d.dt+"|"+mi])ek+=m.kcal});h+='<div class="sub">Dnes podle plánu: '+Math.round(dk)+' kcal · snědeno '+Math.round(ek)+' kcal</div><ul class="list">'+d.ms.map(function(m,mi){return plMeal(pl,di,mi,1)}).join("")+'</ul>'}
- else if(TD<pl.start)h+='<div class="sub">Začíná '+plDf(pl.start)+'. Nezapomeň nakoupit – nákup '+kc(pl.total)+'.</div><button class="btn sm ghost" style="width:auto;margin-top:8px" onclick="plShop(\''+pl.id+'\')">🛒 Nákup na seznam</button>';
- else h+='<div class="sub">Jídelníček skončil '+plDf(end)+'. Vytvoř si nový.</div><button class="btn sm" style="width:auto;margin-top:8px" onclick="go(\'budget\')">Vytvořit nový</button>';
+function nk(x){return Math.round(x).toLocaleString("cs-CZ")}
+function hkc(tt,tb){var e=$("hdt");if(e){var t=new Date().toLocaleDateString("cs-CZ",{weekday:"long",day:"numeric",month:"numeric"});e.textContent=t.charAt(0).toUpperCase()+t.slice(1)}
+ var eat=Math.round(tt.kcal),gl=G+Math.round(tb),left=gl-eat,net=Math.max(eat-tb,0);$("dn").textContent=nk(eat);gMark($("dn"),gReach(net),net);
+ $("ds").innerHTML='z '+nk(G)+' kcal'+(tb?' + '+nk(tb)+' pohyb':'')+'<br><b>'+(left>=0?'zbývá '+nk(left):'nad cíl '+nk(-left))+'</b>';
+ var M=[["Bílkoviny",tt.b,protT(),4,"var(--pb)"],["Sach.",tt.s,G*.5/4,4,"var(--sa)"],["Tuky",tt.t,G*.3/9,9,"var(--fa)"]],w=0;
+ $("hmb").innerHTML=M.map(function(m){var x=Math.max(0,Math.min(100-w,m[1]*m[3]/Math.max(gl,1)*100));w+=x;return x>0?'<i style="width:'+x.toFixed(1)+'%;background:'+m[4]+'"></i>':''}).join("");
+ $("hml").innerHTML=M.map(function(m){return '<span><i style="background:'+m[4]+'"></i>'+m[0]+' '+Math.round(m[1])+'/'+Math.round(m[2])+' g</span>'}).join("")}
+function hsvR(){var e=$("hsv");if(!e)return;var mo=TD.slice(0,7),t=0;(P.sv&&P.sv.h||[]).forEach(function(x){if((x.d||"").slice(0,7)==mo)t+=+x.s||0});
+ e.innerHTML='<div><div class="sub" style="margin:0;font-size:12px">Ušetřeno tento měsíc</div><div class="hsn">'+kc(Math.round(t))+'</div></div><a href="#" onclick="go(\'deals\');return false">Akce →</a>'}
+function hpr(){hsvR();var el=$("hpl");if(!el)return;var pl=plA(),hd=function(a){return '<div class="card hp"><div class="hph"><h3>Plán na dnes</h3>'+(a?'<a href="#" onclick="go(\'plans\');return false">Týden →</a>':'')+'</div>'};
+ if(!pl){el.innerHTML=hd(0)+'<div class="sub" style="margin:2px 0 12px">Nech si sestavit jídelníček podle kalorií a rozpočtu. Tady pak uvidíš, co máš dnes jíst.</div><button class="btn sm" style="width:auto;margin-bottom:12px" onclick="go(\'budget\')">Vytvořit jídelníček</button></div>';return}
+ var di=-1;pl.days.forEach(function(d,i){if(d.dt==TD)di=i});var end=pl.days[pl.days.length-1].dt,h=hd(1);
+ if(di>-1){var d=pl.days[di];h+=d.ms.map(function(m,mi){var ate=pl.eat&&pl.eat[d.dt+"|"+mi];return '<div class="hpr'+(ate?' done':'')+'"><span class="ml">'+MS[m.m][0]+'</span><span class="mn">'+m.n+(m.q?' <span class="sub" style="font-weight:400">· '+m.q+'</span>':'')+'</span><span class="mk">'+nk(m.kcal)+'</span>'+(ate?'<span class="ck on" role="img" aria-label="Snědeno">'+'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'+'</span>':'<button class="ck" aria-label="Označit '+MS[m.m][0].toLowerCase()+' jako snědené" onclick="plEat(\''+pl.id+'\','+di+','+mi+')"></button>')+'</div>'}).join("")}
+ else if(TD<pl.start)h+='<div class="sub" style="margin:2px 0 8px">Jídelníček „'+pl.name+'“ začíná '+plDf(pl.start)+'. Nezapomeň nakoupit – nákup '+kc(pl.total)+'.</div><button class="btn sm ghost" style="width:auto;margin-bottom:12px" onclick="plShop(\''+pl.id+'\')">Nákup na seznam</button>';
+ else h+='<div class="sub" style="margin:2px 0 8px">Jídelníček skončil '+plDf(end)+'. Vytvoř si nový.</div><button class="btn sm" style="width:auto;margin-bottom:12px" onclick="go(\'budget\')">Vytvořit nový</button>';
  el.innerHTML=h+'</div>'}
 /* ===== Uctenky ===== */
 var RCI=null;
