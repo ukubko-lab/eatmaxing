@@ -58,7 +58,7 @@ footer{color:var(--mu);font-size:12px;margin-top:40px}
 
 <section class="sec on" id="home">
 <div class="card row" id="kc" style="gap:16px"><svg id="dn" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Graf kalorií"></svg><div style="flex:1;min-width:150px"><b>Dnešní kalorie</b><div class="sub" id="ds"></div><button class="btn sm" style="width:auto;padding:8px 14px" onclick="go('kcal')">Zapsat jídlo a makra →</button></div></div>
-<div id="rmd"></div><div id="fvn"></div>
+<div id="hpl"></div><div id="rmd"></div><div id="fvn"></div>
 <div class="card" id="rcc" style="margin:10px 0"><b>🧾 Nahraj účtenku, zpřesníš ceny</b><div class="sub" style="margin:4px 0 8px">Vyfoť nebo nahraj účtenku z Albertu, Lidlu nebo Billy. AI z ní vytáhne skutečné ceny a appka je použije pro jídelníček a porovnání, když zboží není v akci.</div><div class="row" style="gap:8px"><label class="btn sm" style="width:auto;cursor:pointer">📸 Vyfotit<input type="file" accept="image/*" capture="environment" style="display:none" onchange="rcPic(this)"></label><label class="btn sm ghost" style="width:auto;cursor:pointer">📁 Nahrát<input type="file" accept="image/*" style="display:none" onchange="rcPic(this)"></label></div><div id="rco" style="margin-top:8px"></div><div class="sub" id="rcs" style="margin-top:6px"></div></div>
 <div class="tabs" id="mt"></div><div class="pager" id="meals"></div>
 </section>
@@ -78,7 +78,7 @@ footer{color:var(--mu);font-size:12px;margin-top:40px}
 </section>
 
 <section class="sec" id="budget">
-<h2>Jídelníček podle rozpočtu</h2><p class="sub">Zadej částku, počet dní a počet jídel denně. Z aktuálních akcí sestavíme nejlevnější jídelníček.</p>
+<h2>Tvorba jídelníčku</h2><p class="sub">Zadej částku, počet dní a počet jídel denně. Z aktuálních akcí sestavíme nejlevnější jídelníček.</p>
 <div class="card" id="mpf">
 <div class="row"><span>Rozpočet (Kč):</span> <input id="mpb" type="number" value="500" min="50" step="50" style="width:100px"></div>
 <div class="row" style="margin-top:8px"><span>Počet dní:</span> <select id="mpd"></select></div>
@@ -87,12 +87,15 @@ footer{color:var(--mu);font-size:12px;margin-top:40px}
 <label style="display:flex;margin-top:10px;gap:8px;align-items:flex-start"><input type="checkbox" id="mpk" checked style="margin-top:3px;flex:none"> <span style="flex:1">Hlídat kalorie podle profilu (<b id="mpg"></b> kcal/den; cíl z profilu + dnešní zapsaná aktivita)</span></label>
 <div class="card" id="mpe" style="margin-top:12px;background:var(--ac2)"></div>
 <button class="btn" style="margin-top:14px;width:100%" onclick="mpGen()">Navrhnout jídelníček</button></div>
+<details class="acc" style="margin-top:12px" id="owd" ontoggle="if(this.open)owr()"><summary>⭐ Moje jídla, na která jsem zvyklý</summary><div class="in"><div class="sub" style="margin-bottom:8px">Přidej jídla, která běžně jíš. Plánovač je bude do jídelníčku zařazovat a spočítá jejich cenu i kalorie.</div><div id="owl"></div><div id="owf"></div></div></details>
 <details class="acc" style="margin-top:12px" id="igd" ontoggle="if(this.open)igr()"><summary>🧺 Suroviny: co mám doma, ceny a párování</summary><div class="in"><div class="sub" style="margin-bottom:8px">🏠 = mám doma (nekupuje se a plánovač to rád použije). U každé suroviny vidíš, který produkt appka vybrala; nevhodný vyloučíš, u běžné ceny můžeš zadat svoji.</div><input id="igq" placeholder="Hledat surovinu…" oninput="igr()" style="width:100%;margin-bottom:8px"><ul class="list" id="igl"></ul></div></details>
 <div id="mpo" style="margin-top:14px"></div>
 <details class="acc" style="margin-top:14px"><summary>Rychlý nákup podle částky</summary><div class="in"><div class="row"><span>Rozpočet (Kč):</span> <input id="bk" type="number" value="300" min="50" step="10" style="width:110px"> <button class="btn" onclick="plan()">Navrhnout nákup</button></div><div id="bo" style="margin-top:14px"></div></div></details>
 </section>
 
 <section class="sec" id="leaflets"><h2>Sledování letáků</h2><p class="sub">Albert, Lidl a Billa. Letáky se kontrolují každé 2 dny; po uplynutí lhůty se stav změní na „Čeká na kontrolu“.</p><div class="grid" id="ll"></div></section>
+
+<section class="sec" id="plans"><h2>Jídelníček</h2><p class="sub">Uložené jídelníčky. Hlavní se ukazuje na úvodní stránce.</p><div id="pll"></div></section>
 
 <section class="sec" id="kcal"><h2>Kalorické tabulky</h2>
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="chip" onclick="dd(-1)" aria-label="Předchozí den">◀</button><b id="dt"></b><button class="chip" onclick="dd(1)" aria-label="Další den">▶</button></div>
@@ -211,6 +214,7 @@ var R=[
 {m:3,f:1,n:"Paprika",e:"🫑",p:"1 porce · 150 g",i:[{k:["paprik"],a:150,t:"150 g papriky"}],s:[]},
 {m:3,f:1,n:"Okurka",e:"🥒",p:"1 porce · 150 g",i:[{k:["okurk"],a:150,t:"150 g okurky"}],s:[]}
 ];
+var R0=R.slice();
 var FBD={"těstovin":["Těstoviny 500 g", 30],"tuňák":["Tuňák 160 g", 45],"čočk":["Čočka 500 g", 50],"cizrn":["Cizrna konzerva 400 g", 25],"fazol":["Fazole konzerva 400 g", 25],"paprik":["Paprika 1 kg", 90],"okurk":["Okurka 1 kg", 50],"cuket":["Cuketa 1 kg", 50],"špenát":["Špenát mražený 450 g", 40],"mozzarell":["Mozzarella 125 g", 30],"vepřov":["Vepřové maso 1 kg", 150],"losos":["Losos filet 300 g", 150],"mouk":["Mouka 1 kg", 25],"vloč":["Ovesné vločky 500 g",28],"mlék":["Mléko 1 l",25],"jabl":["Jablka 1 kg",35],"vejce":["Vejce 10 ks",55],"chléb":["Chléb 500 g",38],"rajč":["Rajčata 1 kg",60],"jogurt":["Bílý jogurt 150 g",12],"banán":["Banány 1 kg",35],"špaget":["Špagety 500 g",30],"mlet":["Mleté maso 500 g",95],"kuř":["Kuřecí prsa 1 kg",190],"smetan":["Smetana 250 ml",38],"rýž":["Rýže 1 kg",50],"žampion":["Žampiony 500 g",65],"mrkev":["Mrkev 1 kg",30],"brambor":["Brambory 2 kg",50],"cibul":["Cibule 1 kg",28],"eidam":["Eidam 400 g",95],"šunk":["Šunka 100 g",25],"tvaroh":["Tvaroh 250 g",25],"sušen":["Sušenky 150 g",25],"hrozn":["Hrozny 500 g",70],"ořech":["Ořechy 150 g",65]};
 var PH=[];
 function prAll(){var a=[];(P.rcp||[]).forEach(function(b){b.it.forEach(function(x){a.push({s:b.s,n:x.n,p:x.p,t:b.d,src:"r"})})});PH.forEach(function(x){a.push({s:x.s,n:x.n,p:x.p,t:x.t,src:"h"})});return a}
@@ -229,7 +233,7 @@ var XF=[["Rohlík",280,9,2,55],["Hovězí maso libové",150,21,7,0],["Vepřové 
 function ld(){try{var j=JSON.parse(localStorage.getItem("bh_log")||"{}");if(j.g)G=j.g;DL=j.days||{};CF=j.cf||[];if(j.l&&j.d&&!DL[j.d])DL[j.d]=j.l.map(function(x){x.m=3;return x})}catch(e){}}
 function sv(){try{localStorage.setItem("bh_log",JSON.stringify({g:G,days:DL,cf:CF}))}catch(e){}}
 function nu(k,g){var v=N[k]||[0,0,0,0];return{kcal:v[0]*g/100,b:v[1]*g/100,t:v[2]*g/100,s:v[3]*g/100,f:(FB[k]||0)*g/100}}
-function rn(r){var o={kcal:0,b:0,t:0,s:0,f:0},q;r.i.forEach(function(g){var x=nu(g.k[0],g.ks?g.a*55:g.a);for(q in o)o[q]+=x[q]});var p=r.p.match(/(\d+) porc/);p=p?+p[1]:1;for(q in o)o[q]/=p;return o}
+function rn(r){if(r.nut)return Object.assign({},r.nut);var o={kcal:0,b:0,t:0,s:0,f:0},q;r.i.forEach(function(g){var x=nu(g.k[0],g.ks?g.a*55:g.a);for(q in o)o[q]+=x[q]});var p=r.p.match(/(\d+) porc/);p=p?+p[1]:1;for(q in o)o[q]/=p;return o}
 function kn(r){var o=rn(r);return Math.round(o.kcal)+" kcal · B "+Math.round(o.b)+" g · T "+Math.round(o.t)+" g · S "+Math.round(o.s)+" g na porci"}
 function day(){return DL[DY]||(DL[DY]=[])}
 function sum(L){var T={kcal:0,b:0,t:0,s:0,f:0};L.forEach(function(x){if(x.a)return;for(var q in T)T[q]+=+(x[q]||0)});return T}
@@ -364,14 +368,14 @@ function sh(i){var d=D[i],t=d.n+" za "+kc(d.p)+" ("+d.s+")";try{if(navigator.sha
 function card(i){var d=D[i],ds=d.o>d.p,w=gm(d.n),u=/\d\s*(ml|l)(?![a-zěščřžýáíéúůďťň])/i.test(d.n)?"l":"kg",lk=(L[d.s]||{}).u||"#",fa=P.fv.f.indexOf(d.n)>-1;
 return '<div class="card fc"><button class="heart hc'+(fa?' on':'')+'" onclick="fv(\'f\','+i+')" aria-label="Oblíbené">'+(fa?'♥':'♡')+'</button><div class="fh"><span class="lg" style="background:'+(SC[d.s]||"#666")+';color:'+(d.s=="Billa"?"#222":"#fff")+'">'+d.s+'</span>'+(ds?'<span class="dp">−'+pc(d)+' %</span>':'')+'</div><div class="ft">'+d.n+'</div><div class="fi">'+(ds&&pc(d)>=40?'<span class="tg">Cenový hit</span>':'')+(d.img?'<img src="'+d.img+'" alt="" style="max-width:80%;max-height:130px">':'<span style="font-size:64px">'+d.e+'</span>')+'<button class="sh" onclick="sh('+i+')" aria-label="Sdílet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button></div><div class="vr">'+(d.v?'<span class="vp">'+d.v+'</span>':'')+'<a href="'+lk+'" target="_blank" rel="noopener">ověřit ↗</a></div><div><span class="pr2">'+kc(d.p)+'</span>'+(ds?'<span class="old">'+kc(d.o)+'</span>':'')+'</div><div class="sub">'+(w?kc(Math.round(d.p/w*1e4)/10)+' / '+u+' · ':'')+nl(d.n)+'</div><button class="btn sm ghost" onclick="tg('+i+')">'+(cart[i]?'✓ V seznamu':'+ Přidat na seznam')+'</button></div>'}
 function tg(i){var add=!cart[i];if(cart[i])delete cart[i];else cart[i]=1;draw();if(add)fxCart(1)}
-function go(s){cur=s;try{kd()}catch(e){}draw();window.scrollTo(0,0)}
+function go(s){cur=s;try{kd()}catch(e){}draw();if(s=="plans")plr();if(s=="budget"){var od=$("owd");if(od&&od.open)owr()}window.scrollTo(0,0)}
 function draw(){
  if($('mpg'))$('mpg').textContent=mpLbl();if(cur=='budget'&&typeof mpEstQ=='function')mpEstQ();
- var T=[["home","Domů"],["deals","Potraviny"],["recipes","Recepty"],["budget","Rozpočet"],["kcal","Kalorie"],["leaflets","Letáky"],["cart","Seznam ("+Object.keys(cart).length+")"]];
+ var T=[["home","Domů"],["deals","Potraviny"],["recipes","Recepty"],["budget","Tvorba jídelníčku"],["plans","Jídelníček"],["kcal","Kalorie"],["leaflets","Letáky"],["cart","Seznam ("+Object.keys(cart).length+")"]];
  $("nav").innerHTML=T.map(function(t){return '<button class="'+(t[0]==cur?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");
  document.querySelectorAll(".sec").forEach(function(e){e.classList.toggle("on",e.id==cur)});
  $("stores").innerHTML=S.map(function(s){return '<button class="chip '+(sel.has(s)?'on':'')+'" onclick="ts(\''+s+'\')">'+s+'</button>'}).join("");
- fvn();rmdr();rcStat();stat();$("fb").innerHTML=fbar();$("fb").style.display=FO?"block":"none";$("ft").textContent="Filtry"+((F.diet?1:0)+(F.disc?1:0)+(F.cat?1:0)+(F.nut?1:0)?" ("+((F.diet?1:0)+(F.disc?1:0)+(F.cat?1:0)+(F.nut?1:0))+")":"")+(FO?" ▴":" ▾");rp();$("pb").classList.toggle("on",cur=="profile");var a=ok();
+ hpr();fvn();rmdr();rcStat();stat();$("fb").innerHTML=fbar();$("fb").style.display=FO?"block":"none";$("ft").textContent="Filtry"+((F.diet?1:0)+(F.disc?1:0)+(F.cat?1:0)+(F.nut?1:0)?" ("+((F.diet?1:0)+(F.disc?1:0)+(F.cat?1:0)+(F.nut?1:0))+")":"")+(FO?" ▴":" ▾");rp();$("pb").classList.toggle("on",cur=="profile");var a=ok();
  var pg=$("meals"),sl=pg.scrollLeft;pg.innerHTML=MS.map(function(s,m){return '<div class="pane"><div class="grid">'+R.map(function(r,k){return r.m==m&&rok(k)?rcard(k):""}).join("")+'</div></div>'}).join("");pg.scrollLeft=sl;tabs();pg.onscroll=function(){var i=Math.round(this.scrollLeft/(this.clientWidth+12));if(i!=mi){mi=i;tabs()}};
  var q=$("q").value.toLowerCase(),so=$("sort").value;
  var b=a.filter(function(i){return D[i].n.toLowerCase().indexOf(q)>-1&&fok(i)});
@@ -381,7 +385,7 @@ function draw(){
 var pg2=$("rg"),sl2=pg2.scrollLeft,rn2=(FR.diet?1:0)+(FR.nut?1:0);pg2.innerHTML=MS.map(function(s,m){var h=R.map(function(r,k){return r.m==m&&rok(k)&&rfok(k)?rcard(k):""}).join("");return '<div class="pane"><div class="grid">'+(h||'<p class="sub">Nic nenalezeno pro zvolené filtry.</p>')+'</div></div>'}).join("");pg2.scrollLeft=sl2;rtabs();pg2.onscroll=function(){var i=Math.round(this.scrollLeft/(this.clientWidth+12));if(i!=mj){mj=i;rtabs()}};$("rfb").innerHTML=rfbar();$("rfb").style.display=RO?"block":"none";$("rft").textContent="Filtry"+(rn2?" ("+rn2+")":"")+(RO?" ▴":" ▾");
  var ids=Object.keys(cart),by={},t=0,sv=0,xl=P.xl||[],ck=P.ck||{};
  ids.forEach(function(i){var d=D[i];if(!d)return;var q=cart[i]>1?+cart[i]:1;(by[d.s]=by[d.s]||[]).push({d:d,q:q});t+=d.p*q;sv+=(d.o-d.p)*q});
- xl.forEach(function(x){(by["Mimo leták (běžná cena)"]=by["Mimo leták (běžná cena)"]||[]).push({d:{n:x.n,p:x.p,e:"🏷️",s:"Mimo leták (běžná cena)"},q:x.q||1});t+=x.p*(x.q||1)});
+ xl.forEach(function(x){var g2=x.s||"Mimo leták (běžná cena)";(by[g2]=by[g2]||[]).push({d:{n:x.n,p:x.p,e:x.e||"🏷️",s:g2},q:x.q||1});t+=x.p*(x.q||1)});
  function ln(o){var d=o.d,key=d.s+"|"+d.n,on=ck[key]?1:0;return '<li><label style="display:flex;gap:8px;align-items:center;flex:1;'+(on?'opacity:.5;text-decoration:line-through':'')+'"><input type="checkbox" '+(on?'checked ':'')+'onchange="tk(decodeURIComponent(\''+encodeURIComponent(key)+'\'))"> <span>'+d.e+' '+d.n+(o.q>1?' <b>×'+o.q+'</b>':'')+'</span></label><span>'+kc(d.p*o.q)+'</span></li>'}
  $("cl").innerHTML=Object.keys(by).map(function(s){return '<li><b>'+s+'</b></li>'+by[s].map(ln).join("")}).join("")||'<li class="sub">Seznam je zatím prázdný.</li>';
  $("ct").innerHTML=(ids.length||xl.length)?'Zaplatíš '+kc(t)+(sv>0?' · ušetříš '+kc(sv):""):"";renderL();
@@ -399,7 +403,7 @@ function plan(){var lim=+$("bk").value,tot=0,pk=[];
  $("bo").innerHTML=pk.length?'<div class="card"><b>Vejde se '+pk.length+' recept'+(pk.length>1?(pk.length<5?'y':'ů'):'')+' za '+kc(tot)+' z '+kc(lim)+'</b><ul class="list">'+pk.map(function(k){return '<li><span>'+R[k].e+' '+R[k].n+'</span></li>'}).join("")+'</ul><button class="btn sm" onclick="pk.forEach(ar)">+ Vše na seznam</button></div>':'<p class="sub">Za tuto částku se nic nevejde, zkus víc.</p>';
  window.pk=pk}
 
-var APPV="3.9";
+var APPV="4.0";
 function protT(){return Math.round(P.w*(P.goal==0?1.4:1.8))}
 
 
@@ -507,6 +511,70 @@ function fxGoal(l,v,t,u,el){var rc2=el&&el.getBoundingClientRect?el.getBoundingC
  c.innerHTML='<div style="font-size:30px">🏆</div><b>'+txt+'</b><div class="v" id="fxgv">0</div><div class="sub">z cíle '+t+' '+u+(over&&l!="Bílkoviny"&&l!="Vláknina"?' · už stačí 🙂':'')+'</div>';document.body.appendChild(c);
  if(c.animate)c.animate([{opacity:0,transform:"translate(-50%,-30%) scale(.8)"},{opacity:1,transform:"translate(-50%,-50%) scale(1.05)",offset:.15},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.25},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.85},{opacity:0,transform:"translate(-50%,-70%) scale(.95)"}],{duration:FXR?1800:2600,easing:"ease-out"}).onfinish=function(){c.remove()};else setTimeout(function(){c.remove()},2600);
  var t0=performance.now(),ve=c.querySelector("#fxgv");(function cnt(tt){var f=Math.min(1,(tt-t0)/900),e2=1-Math.pow(1-f,3);ve.textContent=Math.round(v*e2)+" "+u;if(f<1)requestAnimationFrame(cnt)})(t0)}
+
+/* ===== Vlastni jidla ===== */
+function ownKey(n){var x=nm(n),b=null;Object.keys(N).forEach(function(k){if(x.indexOf(nm(k))>-1&&(!b||k.length>b.length))b=k});return b}
+function ownR(o){var por=Math.max(1,o.por||1),nut={kcal:0,b:0,t:0,s:0,f:0},ii=[],xc=0;
+ o.items.forEach(function(it){var g=it.g;["kcal","b","t","s","f"].forEach(function(q,i){nut[q]+=(it.v[i]||0)*g/100});if(it.k){if(it.k=="vejce")ii.push({k:["vejce"],ks:1,a:Math.max(1,Math.round(g/55)),t:Math.max(1,Math.round(g/55))+" vejce"});else ii.push({k:[it.k],a:g,t:Math.round(g)+" g "+it.n})}else xc+=+it.p||0});
+ for(var q in nut)nut[q]/=por;return{m:o.m,n:o.n,e:"⭐",p:por+" porce · vlastní jídlo",i:ii,s:(o.steps||"").split("\n").filter(function(x){return x.trim()}),own:1,id:o.id,pref:o.pref,fix:o.whole?1:0,nut:nut,xc:xc,xi:o.items.filter(function(it){return!it.k}).map(function(it){return Math.round(it.g)+" g "+it.n+(it.p?" ("+kc(+it.p)+")":"")})}}
+function rbR(){R=R0.concat((P.own||[]).map(ownR))}
+var OWF=null,OWR=[];
+function owr(){var l=$("owl");if(!l)return;var O=P.own||[];
+ l.innerHTML=(O.length?'<ul class="list">'+O.map(function(o,i){var rr=ownR(o),c=rc(rr),cost=(c.c+rr.xc)/Math.max(1,o.por||1);return '<li class="mpl"><span class="mpt"><b>⭐ '+o.n+'</b> <span class="sub">· '+MS[o.m][0]+(o.pref?' · často':'')+'</span><br><span class="sub">'+Math.round(rr.nut.kcal)+' kcal · B '+Math.round(rr.nut.b)+' g · asi '+kc(cost)+' za porci'+(c.m<rr.i.length?' · ⚠ některá surovina bez ceny':'')+'</span></span><span class="mpa"><button class="ib" aria-label="Upravit jídlo" onclick="owEdit('+i+')">✎</button><button class="ib" aria-label="Smazat jídlo" onclick="owDel('+i+')">✕</button></span></li>'}).join("")+'</ul>':'<div class="sub">Zatím žádná vlastní jídla.</div>')+
+ (OWF?'':'<button class="btn sm" style="width:auto;margin-top:8px" onclick="owNew()">＋ Přidat vlastní jídlo</button>');owf()}
+function owNew(){OWF={n:"",m:1,por:1,whole:false,pref:true,items:[],steps:""};owr()}
+function owEdit(i){OWF=JSON.parse(JSON.stringify(P.own[i]));OWF.ix=i;owr()}
+function owDel(i){if(!confirm("Smazat jídlo „"+P.own[i].n+"“?"))return;var idx=R0.length+i;P.own.splice(i,1);
+ if(MP&&MP.blocks)MP.blocks.forEach(function(B,b){B.row.forEach(function(e,j){if(!e)return;if(e.k==idx){var c=mpOk(MPS[MP.n][j]).filter(function(z){return z.k!=idx})[0];B.row[j]=c?{k:c.k>idx?c.k-1:c.k,x:c.x,pw:c.pw}:null}else if(e.k>idx)e.k--})});
+ sp();rbR();owr();if(MP)mpDraw();draw()}
+function owf(){var f=$("owf");if(!f)return;if(!OWF){f.innerHTML="";return}var o=OWF,tk=0;o.items.forEach(function(it){tk+=it.v[0]*it.g/100});
+ f.innerHTML='<div class="card" style="margin-top:8px"><b>'+(o.ix!=null?'Upravit jídlo':'Nové jídlo')+'</b><input id="own" placeholder="Název, např. Moje kuře s rýží" value="'+(o.n||"").replace(/"/g,"&quot;")+'" oninput="OWF.n=this.value" style="width:100%;margin:8px 0">'+
+ '<div class="row" style="gap:8px"><select onchange="OWF.m=+this.value">'+[0,1,2,3].map(function(m){return '<option value="'+m+'"'+(o.m==m?' selected':'')+'>'+MS[m][1]+' '+MS[m][0]+'</option>'}).join("")+'</select><span class="sub">porcí:</span><input type="number" min="1" value="'+(o.por||1)+'" style="width:60px" onchange="OWF.por=Math.max(1,+this.value||1);owf()"></div>'+
+ '<label style="display:flex;gap:8px;margin-top:8px"><input type="checkbox" '+(o.pref?'checked':'')+' onchange="OWF.pref=this.checked"> <span>Zařazovat často</span></label><label style="display:flex;gap:8px;margin-top:4px"><input type="checkbox" '+(o.whole?'checked':'')+' onchange="OWF.whole=this.checked"> <span>Jím vždy celou porci (plánovač ji nebude zvětšovat)</span></label>'+
+ '<div class="sub" style="margin-top:10px"><b>Suroviny</b> · celkem '+Math.round(tk)+' kcal, tj. '+Math.round(tk/Math.max(1,o.por||1))+' kcal na porci</div><ul class="list">'+o.items.map(function(it,i){return '<li class="mpl"><span class="mpt">'+it.n+'<br><span class="sub">'+Math.round(it.v[0]*it.g/100)+' kcal · '+(it.k?'💰 cena podle: '+(LB[it.k]||it.k):'cena: <input type="number" min="0" step="0.1" value="'+(it.p||"")+'" placeholder="Kč" style="width:66px" onchange="OWF.items['+i+'].p=+this.value"> Kč za tolik')+'</span></span><span class="mpa"><input type="number" min="1" value="'+Math.round(it.g)+'" style="width:64px" onchange="OWF.items['+i+'].g=Math.max(1,+this.value||1);owf()"> g<button class="ib" aria-label="Odebrat surovinu" onclick="OWF.items.splice('+i+',1);owf()">✕</button></span></li>'}).join("")+'</ul>'+
+ '<div class="row" style="margin-top:6px"><input id="owq" placeholder="Přidat surovinu (hledat v databázi)…" oninput="owFind()" style="flex:1;min-width:140px"><input id="owg" type="number" value="100" min="1" style="width:64px"> <span class="sub">g</span></div><ul class="list" id="owr"></ul>'+
+ ((P.qm||[]).length?'<div class="sub" style="margin-top:6px">nebo převzít z rychlého jídla: '+P.qm.map(function(q,i){return '<button class="chip" onclick="owQm('+i+')">⚡ '+q.n+'</button>'}).join("")+'</div>':'')+
+ '<textarea placeholder="Postup (nepovinné, každý krok na nový řádek)" oninput="OWF.steps=this.value" rows="2" style="width:100%;box-sizing:border-box;margin-top:8px;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)">'+(o.steps||"")+'</textarea>'+
+ '<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" style="flex:1" onclick="owSave()">Uložit jídlo</button><button class="btn sm ghost" style="width:auto" onclick="OWF=null;owr()">Zrušit</button></div><div class="sub" id="owm"></div></div>';
+ var q=$("owq");if(q&&o._q){q.value=o._q;owFind()}}
+function owFind(){var q=nm(($("owq")||{}).value||"");OWF._q=$("owq").value;var ul=$("owr");if(q.length<2){ul.innerHTML="";OWR=[];return}OWR=foods().filter(function(f){return fk(f).indexOf(q)>-1}).sort(function(a,b){return(fk(a).indexOf(q)==0?0:1)-(fk(b).indexOf(q)==0?0:1)||a.n.length-b.n.length}).slice(0,6);
+ ul.innerHTML=OWR.map(function(f,i){return '<li class="mpl"><span class="mpt">'+f.n+'<br><span class="sub">'+Math.round(f.v[0])+' kcal / 100 g</span></span><span class="mpa"><button class="btn sm" style="width:auto" onclick="owAdd('+i+')">Přidat</button></span></li>'}).join("")||'<li class="sub">Nic nenalezeno.</li>'}
+function owAdd(i){var f=OWR[i];if(!f)return;OWF.items.push({n:f.n,g:Math.max(1,+$("owg").value||100),v:f.v.slice(0,5),k:ownKey(f.n),p:null});OWF._q="";owf()}
+function owQm(i){var q=P.qm[i];q.it.forEach(function(x){var g=x.g||100;OWF.items.push({n:x.n,g:g,v:[x.kcal/g*100,x.b/g*100,x.t/g*100,x.s/g*100,(x.f||0)/g*100],k:ownKey(x.n),p:null})});if(!OWF.n)OWF.n=q.n;owf()}
+function owSave(){var o=OWF;if(!o.n.trim()){$("owm").textContent="Doplň název jídla.";return}if(!o.items.length){$("owm").textContent="Přidej aspoň jednu surovinu.";return}
+ var miss=o.items.filter(function(it){return!it.k&&!(it.p>0)}).length;if(miss&&!confirm(miss+" surovin nemá cenu – započítají se jako 0 Kč. Uložit i tak?"))return;
+ var rec={id:o.id||String(Date.now()),n:o.n.trim(),m:o.m,por:o.por||1,whole:!!o.whole,pref:!!o.pref,items:o.items,steps:o.steps||""};P.own=P.own||[];if(o.ix!=null)P.own[o.ix]=rec;else P.own.push(rec);
+ OWF=null;sp();rbR();owr();if(MP)mpDraw();draw();mpEstQ();fxText("⭐ Jídlo uloženo",innerWidth/2,innerHeight*.45);fxBurst(innerWidth/2,innerHeight*.45,12,["#ffd54f","#2e7d32","#66bb6a"])}
+
+/* ===== Ulozene jidelnicky ===== */
+function mpSnap(name){var M=MP,sl=MPS[M.n],days=[],d=0;mpFit(M);
+ M.blocks.forEach(function(B,b){for(var q=0;q<B.len;q++,d++){var ms=[];B.row.forEach(function(e,j){if(!e)return;var K=d+"_"+j,m=sl[j];
+   if(M.skip[K]){var cu=(M.cus||{})[K];cu=cu?(Array.isArray(cu)?cu:[cu]):[];if(cu.length){var t={kcal:0,b:0,t:0,s:0,f:0};cu.forEach(function(x){for(var z in t)t[z]+=x[z]||0});ms.push(Object.assign({m:m,n:cu.map(function(x){return x.n}).join(", "),e:"🍽️",q:cu.map(function(x){return Math.round(x.g)+" g"}).join(" + "),c:0,ing:cu.map(function(x){return Math.round(x.g)+" g "+x.n}),st:[],cu:1,it:cu},t))}return}
+   var x=mpX(M,d,j,e),r=R[e.k],i=mpInfo(e,x),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;ms.push({m:m,n:r.n,e:r.e,q:mpQty(e,x),kcal:i.kcal,b:i.b,t:i.t,s:i.s,f:i.f||0,c:i.cost,ing:r.i.map(function(g){return mpScale(g.t,x/po)}).concat(r.xi||[]),st:r.s||[],cook:B.len>1?(q==0?"Uvař pro dny "+(d+1)+"–"+(d+B.len):"Uvařeno v den "+(d-q+1)+", jen ohřát"):""})});
+  days.push({dt:mpAdd(M.start,d),g:mpGD(M,d),ms:ms})}});
+ var pk=mpPack(M);return{id:String(Date.now()),name:name,created:TD,start:M.start,dn:M.dn,total:pk.total,bu:M.bu,days:days,shop:pk.list.map(function(x){return{n:x.d.n,s:x.d.fb?"Mimo leták (běžná cena)":x.d.s,e:x.d.e,p:x.d.p,q:x.n}}),home:pk.home,eat:{}}}
+function mpStore(){if(!MP||!MP.blocks)return;var a=mpAdd(MP.start||TD,0),z=mpAdd(MP.start||TD,MP.dn-1),df=function(k){return k.slice(8,10)+". "+k.slice(5,7)+"."};var n=prompt("Název jídelníčku:","Jídelníček "+df(a)+"–"+df(z));if(n==null)return;
+ var sn=mpSnap(n.trim()||"Jídelníček");P.plans=P.plans||[];P.plans.unshift(sn);P.plans=P.plans.slice(0,20);P.planA=sn.id;sp();fxText("💾 Jídelníček uložen",innerWidth/2,innerHeight*.45);fxBurst(innerWidth/2,innerHeight*.45,18,["#2e7d32","#66bb6a","#ffca28","#42a5f5"]);fxVib([10,40,10]);setTimeout(function(){go("plans")},650)}
+function plA(){var P2=P.plans||[];return P2.filter(function(x){return x.id==P.planA})[0]||P2[0]}
+function plDf(k){return new Date(k+"T12:00").toLocaleDateString("cs-CZ",{weekday:"short",day:"numeric",month:"numeric"})}
+function plMeal(pl,di,mi,small){var m=pl.days[di].ms[mi],key=pl.days[di].dt+"|"+mi,ate=pl.eat&&pl.eat[key];
+ return '<li class="mpl" style="align-items:flex-start"><span class="mpt"><span class="sub"><b>'+MS[m.m][1]+' '+MS[m.m][0]+'</b>'+(m.cook?' · '+m.cook:'')+'</span><br>'+(small?'<b>'+m.e+' '+m.n+'</b>':'<details><summary style="cursor:pointer"><b>'+m.e+' '+m.n+'</b></summary><div class="mpd"><b>Suroviny</b><ul class="ig">'+m.ing.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'+(m.st&&m.st.length?'<b style="display:block;margin-top:6px">Postup</b><ol>'+m.st.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>':'')+'</div></details>')+' <span class="sub">('+m.q+')</span><br><span class="sub">'+Math.round(m.kcal)+' kcal · B '+Math.round(m.b)+' g'+(m.c?' · '+kc(m.c):'')+'</span></span><span class="mpa">'+(ate?'<span class="sub">✓ snědeno</span>':'<button class="btn sm" style="width:auto;padding:6px 10px" onclick="plEat(\''+pl.id+'\','+di+','+mi+')">✓ Snědl</button>')+'</span></li>'}
+function plEat(id,di,mi){var pl=(P.plans||[]).filter(function(x){return x.id==id})[0];if(!pl)return;var dd=pl.days[di],m=dd.ms[mi],pf=DY;DY=dd.dt;day().push({m:m.m,n:m.n,g:0,kcal:m.kcal,b:m.b,t:m.t,s:m.s,f:m.f||0});sv();DY=pf;pl.eat=pl.eat||{};pl.eat[dd.dt+"|"+mi]=1;sp();kd();fxFood(m.kcal);plr();hpr()}
+function plr(){var el=$("pll");if(!el)return;var L2=P.plans||[];if(!L2.length){el.innerHTML='<div class="card"><b>Zatím nemáš uložený jídelníček</b><div class="sub">Vytvoř ho v Tvorbě jídelníčku a ulož tlačítkem 💾.</div><button class="btn sm" style="width:auto;margin-top:8px" onclick="go(\'budget\')">Vytvořit jídelníček</button></div>';return}
+ var A=plA();el.innerHTML=L2.map(function(pl){var isA=pl.id==A.id,end=pl.days[pl.days.length-1].dt,kk=0;pl.days.forEach(function(d){d.ms.forEach(function(m){kk+=m.kcal})});
+  return '<details class="card" style="margin-bottom:10px"'+(isA?' open':'')+'><summary style="cursor:pointer"><b>'+(isA?'⭐ ':'')+pl.name+'</b><div class="sub">'+plDf(pl.start)+' – '+plDf(end)+' · '+pl.dn+' '+mpDays(pl.dn)+' · nákup '+kc(pl.total)+' · ø '+Math.round(kk/pl.days.length)+' kcal/den</div></summary>'+
+  '<div class="mpx">'+(isA?'':'<button class="btn sm" onclick="P.planA=\''+pl.id+'\';sp();plr();hpr()">Nastavit jako hlavní</button>')+'<button class="btn sm ghost" onclick="plShop(\''+pl.id+'\')">🛒 Nákup na seznam</button><button class="btn sm ghost" onclick="plRen(\''+pl.id+'\')">✎ Přejmenovat</button><button class="btn sm ghost" onclick="plDel(\''+pl.id+'\')">✕ Smazat</button></div>'+
+  pl.days.map(function(d,di){var dk=0;d.ms.forEach(function(m){dk+=m.kcal});return '<div style="margin-top:12px"><div class="st">'+(d.dt==TD?'Dnes · ':'')+plDf(d.dt)+' <span class="sub">· '+Math.round(dk)+' z '+d.g+' kcal</span></div><ul class="list">'+d.ms.map(function(m,mi){return plMeal(pl,di,mi)}).join("")+'</ul></div>'}).join("")+
+  '<details class="acc" style="margin-top:10px"><summary>Nákupní seznam ('+kc(pl.total)+')</summary><div class="in"><ul class="list">'+pl.shop.map(function(x){return '<li class="mpl"><span class="mpt">'+x.e+' '+x.n+' <span class="sub">· '+x.s+'</span></span><span class="mpa"><span class="mpp">'+x.q+'× '+kc(x.p)+'</span></span></li>'}).join("")+'</ul>'+(pl.home&&pl.home.length?'<div class="sub">🏠 Z domácích zásob: '+pl.home.join(", ")+'</div>':'')+'<div class="sub">Ceny podle letáků ze dne uložení.</div></div></details></details>'}).join("")}
+function plShop(id){var pl=(P.plans||[]).filter(function(x){return x.id==id})[0];if(!pl)return;P.xl=(P.xl||[]).concat(pl.shop.map(function(x){return{n:x.n,p:x.p,q:x.q,s:x.s,e:x.e}}));sp();draw();fxCart(pl.shop.length);setTimeout(function(){go("cart")},700)}
+function plRen(id){var pl=(P.plans||[]).filter(function(x){return x.id==id})[0];var n=prompt("Nový název:",pl.name);if(!n)return;pl.name=n.trim();sp();plr();hpr()}
+function plDel(id){if(!confirm("Smazat tento jídelníček?"))return;P.plans=P.plans.filter(function(x){return x.id!=id});if(P.planA==id)P.planA=P.plans[0]&&P.plans[0].id;sp();plr();hpr()}
+function hpr(){var el=$("hpl");if(!el)return;var pl=plA();if(!pl){el.innerHTML='<div class="card" style="margin:10px 0"><b>📅 Můj jídelníček</b><div class="sub">Nech si sestavit jídelníček podle rozpočtu a kalorií a ulož si ho – tady pak uvidíš, co máš dnes jíst.</div><button class="btn sm" style="width:auto;margin-top:8px" onclick="go(\'budget\')">Vytvořit jídelníček</button></div>';return}
+ var di=-1;pl.days.forEach(function(d,i){if(d.dt==TD)di=i});var end=pl.days[pl.days.length-1].dt,h='<div class="card" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>📅 '+pl.name+'</b><a href="#" class="sub" onclick="go(\'plans\');return false">Celý jídelníček →</a></div>';
+ if(di>-1){var d=pl.days[di],dk=0,ek=0;d.ms.forEach(function(m,mi){dk+=m.kcal;if(pl.eat&&pl.eat[d.dt+"|"+mi])ek+=m.kcal});h+='<div class="sub">Dnes podle plánu: '+Math.round(dk)+' kcal · snědeno '+Math.round(ek)+' kcal</div><ul class="list">'+d.ms.map(function(m,mi){return plMeal(pl,di,mi,1)}).join("")+'</ul>'}
+ else if(TD<pl.start)h+='<div class="sub">Začíná '+plDf(pl.start)+'. Nezapomeň nakoupit – nákup '+kc(pl.total)+'.</div><button class="btn sm ghost" style="width:auto;margin-top:8px" onclick="plShop(\''+pl.id+'\')">🛒 Nákup na seznam</button>';
+ else h+='<div class="sub">Jídelníček skončil '+plDf(end)+'. Vytvoř si nový.</div><button class="btn sm" style="width:auto;margin-top:8px" onclick="go(\'budget\')">Vytvořit nový</button>';
+ el.innerHTML=h+'</div>'}
 /* ===== Uctenky ===== */
 var RCI=null;
 function pl(n,a,b,c){return n+" "+(n==1?a:n>1&&n<5?b:c)}
@@ -572,6 +640,27 @@ function apr(){var el=$("apc");if(!el)return;P.ap=P.ap||[];P.ad=P.ad||{};var pl=
  if(P.ap.length)h+='<b style="display:block;margin-top:14px">Můj týdenní plán</b><ul class="list">'+P.ap.map(function(p){var kc2=Math.round(p.met*P.w*p.mn/60);return '<li><span>🏃 '+p.n+' <span class="sub">· '+p.mn+' min · '+kc2+' kcal<br>'+p.days.map(function(i){return WD[i]}).join(" ")+' · '+(p.rep?'každý týden':'jen týden '+p.wk.slice(5).replace("-",". ")+'.')+'</span></span><button class="ib" aria-label="Smazat z plánu" onclick="apDel(\''+p.id+'\')">✕</button></li>'}).join("")+'</ul>';
  el.innerHTML=h;
  if(APO){$("paq").value=APQ;$("pas").innerHTML=atOpts(APQ,APS);$("pam").value=APM;apEs()}}
+
+/* ===== Presne porce: dopocet kalorii na kazdy den ===== */
+function mpAdd(k,d){var x=new Date(k+"T12:00");x.setDate(x.getDate()+d);return ymd(x)}
+function mpGD(M,d){return G+Math.round(dayBurn(mpAdd(M.start||TD,d)))}
+function mpX(M,d,j,e){var v=M.px&&M.px[d+"_"+j];return v!=null?v:e.x}
+function mpFit(M){M.px={};if(!M.km)return;var sk=M.skip||{},cus=M.cus||{},d=0;
+ M.blocks.forEach(function(B){for(var q=0;q<B.len;q++,d++){var tg=mpGD(M,d),fx=0,ck=[],sn=[];
+  B.row.forEach(function(e,j){if(!e)return;var K=d+"_"+j;if(sk[K]){var cu=cus[K];cu=cu?(Array.isArray(cu)?cu:[cu]):[];cu.forEach(function(x){fx+=x.kcal});return}
+   var r=R[e.k],k1=rn(r).kcal;if(r.f||r.fix){if(r.f&&!e.pw)sn.push({K:K,k1:k1,x:Math.max(1,Math.round(e.x))});else fx+=k1*e.x}else ck.push({K:K,k1:k1,sh:MPH[MPS[M.n][j]]||.3})});
+  function snk(){var t=0;sn.forEach(function(z){t+=z.k1*z.x});return t}
+  var base=0;ck.forEach(function(c){base+=c.k1});
+  for(var it=0;it<6;it++){var m=base?(tg-fx-snk())/base:0;
+   if(m>2.5||(!base&&tg-fx-snk()>tg*.03)){var up=sn.filter(function(z){return z.x<3}).sort(function(a,b){return b.k1-a.k1})[0];if(up){up.x++;continue}}
+   if(base&&m<.5){var dn2=sn.filter(function(z){return z.x>1})[0];if(dn2){dn2.x--;continue}}
+   break}
+  var rest=tg-fx-snk(),shs=0;ck.forEach(function(c){shs+=c.sh});ck.forEach(function(c){c.m=Math.min(2.5,Math.max(.5,rest*c.sh/shs/c.k1))});
+  for(var it2=0;it2<4;it2++){var got=0,free=0;ck.forEach(function(c){got+=c.m*c.k1;if(c.m>.5&&c.m<2.5)free+=c.m*c.k1});if(!free||Math.abs(got-rest)<5)break;var f=1+(rest-got)/free;ck.forEach(function(c){if(c.m>.5&&c.m<2.5)c.m=Math.min(2.5,Math.max(.5,c.m*f))})}
+  ck.forEach(function(c){M.px[c.K]=Math.round(c.m*20)/20});sn.forEach(function(z){M.px[z.K]=z.x})}})}
+function mpDays2(M){var out=[],sk=M.skip||{},cus=M.cus||{},d=0;M.blocks.forEach(function(B){for(var q=0;q<B.len;q++,d++){var k=0,b=0,c=0;B.row.forEach(function(e,j){if(!e)return;var K=d+"_"+j;if(sk[K]){var cu=cus[K];cu=cu?(Array.isArray(cu)?cu:[cu]):[];cu.forEach(function(x){k+=x.kcal;b+=x.b});return}var i=mpInfo(e,mpX(M,d,j,e));k+=i.kcal;b+=i.b;c+=i.cost});out.push({d:d,k:k,b:b,c:c,g:mpGD(M,d)})}});return out}
+function mpDev(M){var mx=0;mpDays2(M).forEach(function(x){mx=Math.max(mx,Math.abs(x.k-x.g)/x.g)});return mx}
+function mpVal(v){var m=String(v||"").match(/(\d{1,2})\.\s*(\d{1,2})\./);if(!m)return null;var y=+TD.slice(0,4),dt=y+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);if(dt<mpAdd(TD,-60))dt=(y+1)+dt.slice(4);return dt}
 /* ===== Jidelnicek ===== */
 var MPS={2:[1,2],3:[0,1,2],4:[0,1,2,3],5:[0,3,1,3,2]},MPH={0:.25,1:.35,2:.30,3:.10},MP=null;
 function mpGoalD(d){return G+Math.round(dayBurn(dayDate(d)))}
@@ -581,14 +670,14 @@ function mpLbl(){var a=Math.round(dayBurn(TD));return G+(a?" + "+a+" aktivita = 
 function mpNum(x){return String(Math.round(x*10)/10).replace(".",",")}
 function mpDays(n){return n==1?"den":n<5?"dny":"dní"}
 /* moznosti jidla pro slot: jen cele porce; svacina z baleni (do 250 g) = cele baleni */
-function mpOpt(m,pc){var o=[];R.forEach(function(r,k){if(r.m!=m||!rok(k))return;var c=pc[k];if(!c||c.m<r.i.length)return;var po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;var k0=rn(r).kcal,xs=[1,2],pw=0;
+function mpOpt(m,pc){var o=[];R.forEach(function(r,k){if(r.m!=m||!rok(k))return;var c=pc[k];if(!c||c.m<r.i.length)return;var po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;var k0=rn(r).kcal,xs=r.fix?[1]:[1,2],pw=0;
  if(r.f){var d=c.ls[0].d,w=gm(d.n);if(w>0&&w<=250&&r.i[0].a>0){pw=w;xs=[Math.max(1,Math.round(w/r.i[0].a*10)/10)]}}
- xs.forEach(function(x){o.push({k:k,x:x,pw:pw,c:c.c/po*x,kc:k0*x,bb:rn(r).b*x})})});return o}
+ xs.forEach(function(x){o.push({k:k,x:x,pw:pw,c:(c.c+(r.xc||0))/po*x,kc:k0*x,bb:rn(r).b*x})})});return o}
 function mpCooks(){var dn=+$("mpd").value||1,s=$("mpc"),v=+s.value||dn,h="";for(var i=1;i<=dn;i++)h+='<option value="'+i+'">'+i+'× '+(i==dn?'(každý den něco jiného)':i==1?'(vše naráz)':'')+'</option>';s.innerHTML=h;s.value=Math.min(v,dn)}
 /* skutecny nakup v celych baleních (preskocene dny se nepocitaji) */
-function mpPack(M){var hm={},need={},d0={},tot=0,out=[],sk=M.skip||{},st=0;M.blocks.forEach(function(B){B.row.forEach(function(e,j){if(!e)return;var n=0;for(var q=0;q<B.len;q++)if(!sk[(st+q)+"_"+j])n++;if(!n)return;var r=R[e.k],c=rc(r),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;r.i.forEach(function(g,gi){var l=c.ls[gi];if(!l)return;var d=l.d;if(d.home){hm[d.n]=1;return}var key=d.s+"|"+d.n,w=g.ks?pk(d.n):gm(d.n);if(!w)w=g.a;d0[key]={d:d,w:w,ks:g.ks};need[key]=(need[key]||0)+g.a*e.x*n/po})});st+=B.len});
+function mpPack(M){var hm={},need={},d0={},tot=0,out=[],sk=M.skip||{},st=0,xc=0;M.blocks.forEach(function(B){B.row.forEach(function(e,j){if(!e)return;var n=0;for(var q=0;q<B.len;q++)if(!sk[(st+q)+"_"+j])n+=mpX(M,st+q,j,e);if(!n)return;var r=R[e.k],c=rc(r),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;if(r.xc)xc+=r.xc*n/po;r.i.forEach(function(g,gi){var l=c.ls[gi];if(!l)return;var d=l.d;if(d.home){hm[d.n]=1;return}var key=d.s+"|"+d.n,w=g.ks?pk(d.n):gm(d.n);if(!w)w=g.a;d0[key]={d:d,w:w,ks:g.ks};need[key]=(need[key]||0)+g.a*n/po})});st+=B.len});
  Object.keys(need).forEach(function(k){var q=d0[k],n=Math.max(1,Math.ceil(need[k]/q.w-1e-9)),c=n*q.d.p;tot+=c;out.push({d:q.d,n:n,w:q.w,ks:q.ks,left:n*q.w-need[k],c:c})});
- out.sort(function(a,b){return a.d.s<b.d.s?-1:a.d.s>b.d.s?1:b.c-a.c});return{total:tot,list:out,home:Object.keys(hm)}}
+ out.sort(function(a,b){return a.d.s<b.d.s?-1:a.d.s>b.d.s?1:b.c-a.c});var fb=0,vmin=null;out.forEach(function(x){if(x.d.fb)fb+=x.c;var v=mpVal(x.d.v);if(v&&(!vmin||v<vmin))vmin=v});if(xc>0){tot+=xc;fb+=xc}return{total:tot,list:out,home:Object.keys(hm),fb:fb,xc:xc,vmin:vmin}}
 function mpIn(){var dn=+$("mpd").value||1;return{bu:Math.max(1,+$("mpb").value||0),dn:dn,cn:Math.min(dn,+$("mpc").value||dn),n:+$("mpn").value,km:$("mpk").checked}}
 function mpBuild(I,pc){
  var bu=I.bu,dn=I.dn,cn=I.cn,n=I.n,km=I.km,sl=MPS[n],goal=mpGoalD(0);
@@ -596,31 +685,32 @@ function mpBuild(I,pc){
  var tot=sl.reduce(function(a,m){return a+MPH[m]},0),tgOf=function(g){return sl.map(function(m){return g*MPH[m]/tot})},avg=bu/(dn*sl.length),used={},bl=[],cell=[],bs=Math.floor(dn/cn),rm=dn%cn;
  var OPEN={},IG={};function igs(k){if(IG[k])return IG[k];var c=pc[k],a=[];(c.ls||[]).forEach(function(l){if(l&&!l.d.home)a.push({key:l.d.s+'|'+l.d.n,p:l.d.p})});return IG[k]=a}
  function npc(o){var t=0;igs(o.k).forEach(function(x){if(!OPEN[x.key])t+=x.p});return t}
- var pt=protT();function sc(o,t,dk){var v=0;v+=npc(o)/Math.max(avg,1)*(I.share==null?6:I.share);if(km){v+=Math.abs(o.kc-t)/t*40;var tp=pt*t/goal;if(tp>0)v+=Math.max(0,tp-o.bb)/tp*12}v+=Math.max(0,o.c-avg)/avg*20;v+=(used[o.k]||0)*12+(dk[o.k]?60:0);return v}
- var ds=0;for(var b=0;b<cn;b++){var len=bs+(b<rm?1:0),dk={},row=[],gs=0;for(var q0=0;q0<len;q0++)gs+=mpGoalD(ds+q0);goal=gs/len;var tgb=tgOf(goal);ds+=len;sl.forEach(function(m,j){var op=opt(m);if(!op.length){row.push(null);return}var z=null,zs=1e9;op.forEach(function(o){var q=sc(o,tgb[j],dk);if(q<zs){zs=q;z=o}});igs(z.k).forEach(function(x){OPEN[x.key]=1});used[z.k]=(used[z.k]||0)+1;dk[z.k]=1;row.push({k:z.k,x:z.x,pw:z.pw});cell.push({b:b,j:j})});bl.push({len:len,row:row,g:goal,tg:tgb})}
+ var pt=protT();function ef(o,t){var rr=R[o.k];if(!km||rr.f||rr.fix||!o.kc)return 1;return Math.min(2.5,Math.max(.5,t/o.kc))}
+ function sc(o,t,dk){var v=0,rr=R[o.k],f=ef(o,t);v+=npc(o)/Math.max(avg,1)*(I.share==null?6:I.share);if(km){if(rr.f||rr.fix)v+=Math.abs(o.kc-t)/t*40;else{var mq=t/Math.max(o.kc,1);v+=mq>2.2?(mq-2.2)*25:mq<.6?(.6-mq)*40:0}var tp=pt*t/goal;if(tp>0)v+=Math.max(0,tp-o.bb*f)/tp*12}v+=Math.max(0,o.c*f-avg)/avg*20;v+=(used[o.k]||0)*(cn>=dn?30:14)+(dk[o.k]?60:0)+(prev[o.k]?(cn>=dn?45:20):0);var ro=R[o.k];if(ro.own)v-=ro.pref?30:10;if(I.dbg)I.dbg.push([ro.n,Math.round(v*10)/10]);return v}
+ var ds=0,prev={};for(var b=0;b<cn;b++){var len=bs+(b<rm?1:0),dk={},row=[],gs=0;if(b>0){prev={};bl[b-1].row.forEach(function(z){if(z)prev[z.k]=1})}for(var q0=0;q0<len;q0++)gs+=mpGoalD(ds+q0);goal=gs/len;var tgb=tgOf(goal);ds+=len;sl.forEach(function(m,j){var op=opt(m);if(!op.length){row.push(null);return}var z=null,zs=1e9;op.forEach(function(o){var q=sc(o,tgb[j],dk);if(q<zs){zs=q;z=o}});igs(z.k).forEach(function(x){OPEN[x.key]=1});used[z.k]=(used[z.k]||0)+1;dk[z.k]=1;row.push({k:z.k,x:z.x,pw:z.pw});cell.push({b:b,j:j})});bl.push({len:len,row:row,g:goal,tg:tgb})}
  function find(m,e){return opt(m).filter(function(o){return o.k==e.k&&o.x==e.x})[0]}
  function total(){var t=0;bl.forEach(function(B){B.row.forEach(function(e,j){if(e)t+=find(sl[j],e).c*B.len})});return t}
  function shrink(lim){var guard=400,T=total();
   while(T>lim&&guard-->0){var best=null,bq=1e9;
    cell.forEach(function(ce){var B=bl[ce.b],e=B.row[ce.j];if(!e)return;goal=B.g;var m=sl[ce.j],cur=find(m,e),dk={};B.row.forEach(function(z,jj){if(z&&jj!=ce.j)dk[z.k]=1});
-    opt(m).forEach(function(o){var sv=(cur.c-o.c)*B.len;if(sv<=.01)return;var q=(sc(o,B.tg[ce.j],dk)-sc(cur,B.tg[ce.j],dk)+1)/sv;if(q<bq){bq=q;best={ce:ce,o:o}}})});
+    opt(m).forEach(function(o){var sv=(cur.c*ef(cur,B.tg[ce.j])-o.c*ef(o,B.tg[ce.j]))*B.len;if(sv<=.01)return;var q=(sc(o,B.tg[ce.j],dk)-sc(cur,B.tg[ce.j],dk)+1)/sv;if(q<bq){bq=q;best={ce:ce,o:o}}})});
    if(!best)break;bl[best.ce.b].row[best.ce.j]={k:best.o.k,x:best.o.x,pw:best.o.pw};T=total()}}
- var lim=bu,PT=0;for(var it=0;it<10;it++){shrink(lim);PT=mpPack({blocks:bl,skip:{}}).total;if(PT<=bu||lim<=1)break;lim=Math.max(1,lim-(PT-bu)*.9-1)}
- var dev=0,nb=0;bl.forEach(function(B){var k=0;B.row.forEach(function(e){if(e)k+=mpInfo(e).kcal});dev+=Math.abs(k-B.g)/B.g*B.len;nb+=B.len});
- return{bl:bl,goal:goal,pack:PT,dev:nb?dev/nb:0}}
-function mpBest(I,pc){var best=null;[0,3,6].forEach(function(sh){var o=mpBuild(Object.assign({},I,{share:sh}),pc),ok=o.pack<=I.bu+.5;o.sh=sh;if(!best||(ok&&!best.ok)||(ok==best.ok&&(ok?(I.km?o.dev+o.pack/I.bu*.02<best.dev+best.pack/I.bu*.02:o.pack<best.pack):o.pack<best.pack))){best=o;best.ok=ok}});return best}
+ var lim=bu,PT=0,Mt;for(var it=0;it<10;it++){shrink(lim);Mt={blocks:bl,skip:{},km:km,n:n,start:TD};mpFit(Mt);PT=mpPack(Mt).total;if(PT<=bu||lim<=1)break;var tt=total();lim=Math.max(1,Math.min(lim*.97,bu*tt/PT))}
+ var dev=km?mpDev(Mt):0;
+ var uq={},nc=0;bl.forEach(function(B){B.row.forEach(function(e){if(e){uq[e.k]=1;nc++}})});return{bl:bl,px:Mt.px,goal:goal,pack:PT,dev:dev,uniq:Object.keys(uq).length/Math.max(1,nc)}}
+function mpBest(I,pc){var best=null;[0,3,6].forEach(function(sh){var o=mpBuild(Object.assign({},I,{share:sh}),pc),ok=o.pack<=I.bu+.5&&(!I.km||o.dev<=.03);o.sh=sh;if(!best||(ok&&!best.ok)||(ok==best.ok&&(ok?(o.uniq>best.uniq+.01||(Math.abs(o.uniq-best.uniq)<=.01&&o.pack<best.pack)):o.pack<best.pack))){best=o;best.ok=ok}});return best}
 var MPQUIET=0;
-function mpGen(bx,sh){var I=mpIn(),pc={};R.forEach(function(r,k){pc[k]=rc(r)});var o=bx?mpBuild(Object.assign({},I,{bu:bx,share:sh}),pc):mpBest(I,pc);MP={bu:I.bu,dn:I.dn,n:I.n,km:I.km,cooks:I.cn,goal:o.goal,sig:mpSig(I.dn),dirty:0,skip:{},blocks:o.bl};mpSave();mpDraw();mpEst();if(!MPQUIET)fxPlan()}
+function mpGen(bx,sh){var I=mpIn(),pc={};R.forEach(function(r,k){pc[k]=rc(r)});var o=bx?mpBuild(Object.assign({},I,{bu:bx,share:sh}),pc):mpBest(I,pc);MP={bu:I.bu,dn:I.dn,n:I.n,km:I.km,cooks:I.cn,goal:o.goal,sig:mpSig(I.dn),dirty:0,skip:{},blocks:o.bl,start:TD,px:o.px};mpSave();mpDraw();mpEst();if(!MPQUIET)fxPlan()}
 /* odhad / doporuceny rozpocet */
 var MPET=null;
 function mpEstQ(){clearTimeout(MPET);var e=$("mpe");if(e&&e.innerHTML&&e.innerHTML.indexOf("Počítám")<0)e.insertAdjacentHTML("afterbegin",'<div class="sub">Počítám…</div>');MPET=setTimeout(mpEst,250)}
 function mpRec1(I,pc){ var lo=mpBuild(Object.assign({},I,{bu:1}),pc),rec=lo.pack,fit=lo.dev;
  var bx=1;
- if(I.km){var hi=mpBuild(Object.assign({},I,{bu:1e6}),pc),tgt=Math.max(hi.dev+.05,.1),best={pack:hi.pack,dev:hi.dev,bx:1e6};
+ if(I.km){var hi=mpBuild(Object.assign({},I,{bu:1e6}),pc),tgt=Math.max(hi.dev+.01,.03),best={pack:hi.pack,dev:hi.dev,bx:1e6};
   if(lo.dev<=tgt)best={pack:lo.pack,dev:lo.dev,bx:1};
   else for(var i=1;i<=10;i++){var bu=lo.pack*Math.pow(Math.max(hi.pack*1.3,lo.pack*2)/lo.pack,i/10),t=mpBuild(Object.assign({},I,{bu:bu}),pc);if(t.dev<=tgt&&t.pack<best.pack)best={pack:t.pack,dev:t.dev,bx:bu}}
   rec=best.pack;fit=best.dev;bx=best.bx}
- return{rec:Math.ceil(rec/10)*10,fit:fit,bx:bx,lo:lo.pack}}
+ return{rec:Math.ceil(rec/10)*10,fit:fit,bx:bx,lo:lo.pack,var:I.km&&hi?Math.ceil(hi.pack/10)*10:0}}
 function mpRec(I,pc){var b=null;[0,3,6].forEach(function(sh){var q=mpRec1(Object.assign({},I,{share:sh}),pc);q.sh=sh;if(!b||q.rec<b.rec)b=q});return b}
 function mpEst(){var el=$("mpe");if(!el)return;var I=mpIn(),pc={};R.forEach(function(r,k){pc[k]=rc(r)});
  var ok=R.filter(function(r,k){return rok(k)&&pc[k].m==r.i.length}).length;
@@ -629,28 +719,28 @@ function mpEst(){var el=$("mpe");if(!el)return;var I=mpIn(),pc={};R.forEach(func
  if(I.km&&I.cn>1){var c1=Math.max(1,Math.ceil(I.dn/4)),Q1=mpRec1(Object.assign({},I,{cn:c1,share:0}),pc);if(Q1.rec<rec*.85)tip='<div class="sub" style="margin-top:4px">Tip: když budeš vařit jen '+c1+'× (jídla se zopakují), stačí asi <b>'+kc(Q1.rec)+'</b>.</div>'}
  var mn=Math.ceil(lo.pack),day=Math.round(rec/I.dn),al=(P.al||[]).length;
  el.innerHTML='<b>💡 Doporučený rozpočet: '+kc(rec)+'</b> <span class="sub">(asi '+kc(day)+' na den)</span>'+
-  '<div class="sub" style="margin-top:4px">'+(I.km?'Pokryje tvůj cíl kalorií (odchylka asi '+Math.round(fit*100)+' %)':'Bez hlídání kalorií = nejlevnější nákup')+' pro '+I.dn+' '+mpDays(I.dn)+', '+I.n+(I.n<5?' jídla':' jídel')+' denně a '+I.cn+'× vaření. Nejlevnější možné: '+kc(mn)+'.</div>'+
+  '<div class="sub" style="margin-top:4px">'+(I.km?(fit<=.03?'Každý den trefí tvůj cíl kalorií (±3 %)':'Kalorie se trefit nepodaří přesně (odchylka až '+Math.round(fit*100)+' %)'):'Bez hlídání kalorií = nejlevnější nákup')+' pro '+I.dn+' '+mpDays(I.dn)+', '+I.n+(I.n<5?' jídla':' jídel')+' denně a '+I.cn+'× vaření. Nejlevnější možné: '+kc(mn)+'.</div>'+
   '<div class="sub">Zohledněno: aktuální akce, '+(al?'alergie ('+P.al.join(", ")+')':'žádné alergie')+', '+ok+' vhodných receptů, celá balení.</div>'+
-  tip+'<button class="btn sm ghost" style="width:auto;margin-top:8px" onclick="$(\'mpb\').value='+rec+';mpGen('+Math.round(bx)+','+sh+')">Použít '+kc(rec)+'</button>'}
+  (Q.var>rec*1.1?'<div class="sub" style="margin-top:4px">Pestřejší jídelníček (co nejvíc různých jídel): asi <b>'+kc(Q.var)+'</b>. <a href="#" onclick="$(\'mpb\').value='+Q.var+';mpGen();return false">Použít</a></div>':'')+tip+'<button class="btn sm ghost" style="width:auto;margin-top:8px" onclick="$(\'mpb\').value='+rec+';mpGen('+Math.round(bx)+','+sh+')">Použít '+kc(rec)+'</button>'}
 
 function mpSave(){P.mp={bu:MP.bu,dn:MP.dn,n:MP.n,km:MP.km,cooks:MP.cooks};P.mpl=MP;sp()}
-function mpInfo(e){var r=R[e.k],c=rc(r),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;var q=rn(r);return{cost:c.c/po*e.x,kcal:q.kcal*e.x,b:q.b*e.x,t:q.t*e.x,s:q.s*e.x}}
-function mpSync(){var g=$("mpg");if(g)g.textContent=mpLbl();mpEstQ();if(MP&&MP.km&&MP.sig!=mpSig(MP.dn)){if(MP.dirty)mpDraw();else{$("mpb").value=MP.bu;$("mpd").value=MP.dn;mpCooks();$("mpc").value=MP.cooks;$("mpn").value=MP.n;MPQUIET=1;mpGen();MPQUIET=0}}}
+function mpInfo(e,x){if(x==null)x=e.x;var r=R[e.k],c=rc(r),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;var q=rn(r);return{cost:(c.c+(r.xc||0))/po*x,kcal:q.kcal*x,b:q.b*x,t:q.t*x,s:q.s*x,f:(q.f||0)*x}}
+function mpSync(){var g=$("mpg");if(g)g.textContent=mpLbl();mpEstQ();if(MP&&MP.blocks)mpDraw()}
 var MPD={};
 function mpEx(n){P.bl=P.bl||[];if(P.bl.indexOf(n)<0)P.bl.push(n);sp();if(MP&&!MP.dirty){MPQUIET=1;mpGen();MPQUIET=0}else mpDraw();draw()}
 function mpUx(i){P.bl.splice(i,1);sp();if(MP&&!MP.dirty){MPQUIET=1;mpGen();MPQUIET=0}else mpDraw();draw()}
 function mpText(){var sl=MPS[MP.n],o=["EatMaxing – jídelníček na "+MP.dn+" "+mpDays(MP.dn),""],d=0;
- MP.blocks.forEach(function(B,b){for(var q=0;q<B.len;q++,d++){o.push("Den "+(d+1)+" ("+mpDate(d)+")"+(B.len>1?" – vaření "+(b+1):""));B.row.forEach(function(e,j){if(!e)return;var K=d+"_"+j,nm2=MS[sl[j]][0];if(MP.skip[K]){var cu=(MP.cus||{})[K];cu=cu?(Array.isArray(cu)?cu:[cu]):[];o.push("  "+nm2+": "+(cu.length?cu.map(function(x){return x.n+" "+Math.round(x.g)+" g"}).join(", "):"—"))}else{var i=mpInfo(e);o.push("  "+nm2+": "+R[e.k].n+" ("+mpQty(e)+", "+Math.round(i.kcal)+" kcal)")}});o.push("")}});
+ MP.blocks.forEach(function(B,b){for(var q=0;q<B.len;q++,d++){o.push("Den "+(d+1)+" ("+mpDate(d)+")"+(B.len>1?" – vaření "+(b+1):""));B.row.forEach(function(e,j){if(!e)return;var K=d+"_"+j,nm2=MS[sl[j]][0];if(MP.skip[K]){var cu=(MP.cus||{})[K];cu=cu?(Array.isArray(cu)?cu:[cu]):[];o.push("  "+nm2+": "+(cu.length?cu.map(function(x){return x.n+" "+Math.round(x.g)+" g"}).join(", "):"—"))}else{var xx=mpX(MP,d,j,e),i=mpInfo(e,xx);o.push("  "+nm2+": "+R[e.k].n+" ("+mpQty(e,xx)+", "+Math.round(i.kcal)+" kcal)")}});o.push("")}});
  var pk=mpPack(MP);o.push("Nákup (celá balení), celkem "+kc(pk.total)+":");pk.list.forEach(function(x){o.push("  "+x.n+"× "+x.d.n+" ("+x.d.s+") "+kc(x.d.p*x.n))});return o.join("\n")}
 function mpShare(btn){var t=mpText();try{if(navigator.share){navigator.share({title:"Jídelníček EatMaxing",text:t});return}navigator.clipboard.writeText(t).then(function(){btn.textContent="Zkopírováno ✓"})}catch(e){window.prompt("Zkopíruj text:",t)}}
 function mpTg(K){MPD[K]=!MPD[K];mpDraw()}
 function mpScale(t,f){return t.replace(/^(\d+(?:[.,]\d+)?)/,function(x){var v=parseFloat(x.replace(",","."))*f;v=v>=10?Math.round(v):Math.round(v*10)/10;return String(v).replace(".",",")})}
-function mpDet(e,n){var r=R[e.k],c=rc(r),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;var f=e.x*n/po,tp=Math.round(e.x*n*10)/10;
+function mpDet(e,n){var r=R[e.k],c=rc(r),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;var f=n/po,tp=Math.round(n*10)/10;
  var ig=r.i.map(function(g,gi){var l=c.ls[gi];return '<li>'+mpScale(g.t,f)+(l&&l.d.home?'<br><span class="sub">🏠 máš doma</span>':l?'<br><span class="sub">'+(l.d.fb?'🏷️ '+l.d.s+': ':l.d.s+': ')+l.d.n+' · '+kc(l.d.p)+'</span>'+(l.d.fb?'':' <a href="#" class="sub" onclick="mpEx(decodeURIComponent(\''+encodeURIComponent(l.d.n)+'\'));return false">· nehodí se? vyloučit</a>'):'')+'</li>'}).join("");
- return '<li class="mpq"><div class="mpd"><b>Suroviny na '+(tp==1?'1 porci':tp<5?tp+' porce':tp+' porcí')+'</b><ul class="ig">'+ig+'</ul>'+(r.s&&r.s.length?'<b style="display:block;margin-top:8px">Postup</b><ol>'+r.s.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>':'<div class="sub" style="margin-top:6px">Bez vaření, stačí sníst.</div>')+'</div></li>'}
-function mpQty(e){var r=R[e.k];if(e.pw)return'celé balení · '+e.pw+' g';if(r.f)return Math.round(r.i[0].a*e.x)+' g';return e.x==1?'1 porce':e.x+' porce'}
-function mpDate(d){var x=new Date(TD+"T12:00");x.setDate(x.getDate()+d);return x.toLocaleDateString("cs-CZ",{weekday:"short",day:"numeric",month:"numeric"})}
-function mpDraw(){var o=$("mpo");if(!MP||!MP.blocks){o.innerHTML="";return}MP.skip=MP.skip||{};var sl=MPS[MP.n],h="",GG=mpGoal(),stale=MP.km&&MP.sig!=mpSig(MP.dn),pkk=mpPack(MP),all=pkk.total,d=0;
+ return '<li class="mpq"><div class="mpd"><b>Suroviny na '+(tp==1?'1 porci':String(tp).replace('.',',')+(tp<5?' porce':' porcí'))+'</b><ul class="ig">'+ig+'</ul>'+(r.s&&r.s.length?'<b style="display:block;margin-top:8px">Postup</b><ol>'+r.s.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>':'<div class="sub" style="margin-top:6px">Bez vaření, stačí sníst.</div>')+'</div></li>'}
+function mpQty(e,x){if(x==null)x=e.x;var r=R[e.k];if(e.pw)return'celé balení · '+e.pw+' g';if(r.f)return Math.round(r.i[0].a*x)+' g'+(r.i[0].a>=100&&x>1?' ('+x+' ks)':'');return x==1?'1 porce':mpNum(x)+' porce'}
+function mpDate(d){var x=new Date(((MP&&MP.start)||TD)+"T12:00");x.setDate(x.getDate()+d);return x.toLocaleDateString("cs-CZ",{weekday:"short",day:"numeric",month:"numeric"})}
+function mpDraw(){var o=$("mpo");if(!MP||!MP.blocks){o.innerHTML="";return}MP.skip=MP.skip||{};MP.start=MP.start||TD;if(MP.km)mpFit(MP);else MP.px={};var sl=MPS[MP.n],h="",GG=mpGoal(),stale=false,pkk=mpPack(MP),all=pkk.total,d=0,DS=mpDays2(MP);
  MP.blocks.forEach(function(B,b){var a=d,z=d+B.len-1;
   for(var q=0;q<B.len;q++,d++){var dc=0,dk=0,db=0;
    h+='<div class="card" style="margin-bottom:10px"><div class="st">Den '+(d+1)+' · '+mpDate(d)+'</div>'+(B.len>1?'<div class="sub" style="margin-bottom:6px">🍳 Vaření '+(b+1)+(q==0?' · uvaříš naráz pro dny '+(a+1)+'–'+(z+1):' · uvařeno v den '+(a+1)+', jen ohřát')+'</div>':'')+'<ul class="list">';
@@ -665,13 +755,22 @@ function mpDraw(){var o=$("mpo");if(!MP||!MP.blocks){o.innerHTML="";return}MP.sk
      else h+='<li class="mpl"><span class="mpt"><span class="sub">'+MS[m][1]+' '+nm+'</span><br><b>Vynecháno</b></span><span class="mpa"><button class="btn sm ghost" onclick="mpOpen(\''+K+'\')">＋ Přidat kalorie</button><button class="ib" title="Vrátit do jídelníčku" aria-label="Vrátit jídlo" onclick="mpRs('+d+','+j+')">↩</button></span></li>';
      if(MPQ&&MPQ.k==K)h+='<li class="mpq"><div class="row"><input id="mpqs" placeholder="Hledat potravinu…" oninput="mpFind()" style="flex:1;min-width:130px"><input id="mpqg" type="number" value="100" min="1" style="width:74px" aria-label="Gramy"> <span class="sub">g</span> <button class="ib" aria-label="Zavřít hledání" onclick="mpClose()">✕</button></div><ul class="list" id="mpqr"></ul></li>';
      return}
-    var r=R[e.k],i=mpInfo(e);dc+=i.cost;dk+=i.kcal;db+=i.b;
-    h+='<li class="mpl"><span class="mpt"><span class="sub"><b>'+MS[m][1]+' '+nm+'</b></span><br><a href="#" class="mpn" onclick="mpTg(\''+K+'\');return false"><b>'+r.e+' '+r.n+'</b> <span class="sub">'+(MPD[K]?'▴':'▾')+'</span></a> <span class="sub">('+mpQty(e)+')</span><br><span class="sub">'+Math.round(i.kcal)+' kcal · B '+Math.round(i.b)+' · T '+Math.round(i.t)+' · S '+Math.round(i.s)+'</span></span><span class="mpa"><span class="mpp">'+kc(i.cost)+'</span><button class="ib" title="'+(B.len>1?'Jiné jídlo (pro celé vaření)':'Jiné jídlo')+'" aria-label="Jiné jídlo" onclick="mpSw('+b+','+j+')">↻</button><button class="ib" title="Odebrat z tohoto dne" aria-label="Odebrat jídlo" onclick="mpRm('+d+','+j+')">✕</button></span></li>';if(MPD[K]){var nn=0;for(var q2=a;q2<=z;q2++)if(!MP.skip[q2+"_"+j])nn++;h+=mpDet(e,nn||1)}});
-   h+='</ul><div class="sub">Za den: <b>'+Math.round(dk)+'</b>'+(MP.km?' z '+mpGoalD(d):'')+' kcal · B '+Math.round(db)+(MP.km?' z '+protT():'')+' g · '+kc(dc)+'</div></div>'}});
+    var xx=mpX(MP,d,j,e),r=R[e.k],i=mpInfo(e,xx);dc+=i.cost;dk+=i.kcal;db+=i.b;
+    h+='<li class="mpl"><span class="mpt"><span class="sub"><b>'+MS[m][1]+' '+nm+'</b></span><br><a href="#" class="mpn" onclick="mpTg(\''+K+'\');return false"><b>'+r.e+' '+r.n+'</b> <span class="sub">'+(MPD[K]?'▴':'▾')+'</span></a> <span class="sub">('+mpQty(e,xx)+')</span><br><span class="sub">'+Math.round(i.kcal)+' kcal · B '+Math.round(i.b)+' · T '+Math.round(i.t)+' · S '+Math.round(i.s)+'</span></span><span class="mpa"><span class="mpp">'+kc(i.cost)+'</span><button class="ib" title="'+(B.len>1?'Jiné jídlo (pro celé vaření)':'Jiné jídlo')+'" aria-label="Jiné jídlo" onclick="mpSw('+b+','+j+')">↻</button><button class="ib" title="Odebrat z tohoto dne" aria-label="Odebrat jídlo" onclick="mpRm('+d+','+j+')">✕</button></span></li>';if(MPD[K]){var nn=0;for(var q2=a;q2<=z;q2++)if(!MP.skip[q2+"_"+j])nn+=mpX(MP,q2,j,e);h+=mpDet(e,nn||1)}});
+   var gd=mpGD(MP,d),okd=!MP.km||Math.abs(dk-gd)/gd<=.03;h+='</ul><div class="sub">'+(MP.km?(okd?'✅ ':'⚠️ '):'')+'Za den: <b>'+Math.round(dk)+'</b>'+(MP.km?' z '+gd:'')+' kcal · B '+Math.round(db)+(MP.km?' z '+protT():'')+' g · '+kc(dc)+'</div></div>'}});
  var ok=all<=MP.bu+.5,pl=pkk.list.map(function(x){var u=x.ks?' ks':' g',lf=x.left>=1?' <span class="sub">(zbude '+Math.round(x.left)+u+')</span>':'';return '<li class="mpl"><span class="mpt">'+x.d.e+' '+x.d.n+' <span class="sub">· '+x.d.s+'</span>'+lf+'</span><span class="mpa"><span class="mpp">'+x.n+'× '+kc(x.d.p)+'</span></span></li>'}).join("");
  o.innerHTML=(stale?'<div class="card" style="border-color:#e6a23c"><b>Cíl kalorií se změnil</b> (profil nebo zapsaná či plánovaná aktivita). Jídelníček je počítaný na starší hodnoty.<div style="margin-top:8px"><button class="btn sm" onclick="mpGen()">Přepočítat jídelníček</button></div></div>':'')+
- '<div class="card"><b>'+MP.dn+' '+mpDays(MP.dn)+' · '+MP.cooks+'× vaření · nákup '+kc(all)+' z '+kc(MP.bu)+'</b><div class="sub">'+(ok?'Zbývá '+kc(MP.bu-all)+'. Nákup je počítaný v celých baleních z nejlevnějších akcí.':'⚠ Za tuto částku to nevychází, nejlevnější nákup v celých baleních stojí '+kc(all)+'. Zvyš rozpočet nebo uber dny či jídla.')+'</div><div class="mpx"><button class="btn sm" onclick="mpCart()">+ Suroviny na seznam</button>'+(MP.km?'<button class="btn sm ghost" onclick="mpLog()">Zapsat první den do kalorií</button>':'')+'<button class="btn sm ghost" onclick="mpShare(this)">📤 Sdílet</button><button class="btn sm ghost" onclick="window.print()">🖨 Tisk / PDF</button></div></div>'+h+
+ mpChk(MP,DS,pkk,ok)+'<div class="card"><b>'+MP.dn+' '+mpDays(MP.dn)+' · '+MP.cooks+'× vaření · nákup '+kc(all)+' z '+kc(MP.bu)+'</b><div class="mpx"><button class="btn sm" onclick="mpCart()">+ Suroviny na seznam</button>'+(MP.km?'<button class="btn sm ghost" onclick="mpLog()">Zapsat první den do kalorií</button>':'')+'<button class="btn sm" style="background:#c98a00" onclick="mpStore()">💾 Uložit jídelníček</button><button class="btn sm ghost" onclick="mpShare(this)">📤 Sdílet</button><button class="btn sm ghost" onclick="window.print()">🖨 Tisk / PDF</button></div></div>'+h+
  '<details class="acc"><summary>Nákupní seznam (celá balení)</summary><div class="in"><ul class="list">'+pl+'</ul>'+(pkk.home.length?'<div class="sub">🏠 Z domácích zásob: '+pkk.home.join(', ')+'</div>':'')+'<div class="sub">Cena za jídla výše je jen podíl z balení, nákup se platí celý.</div></div></details>'+((P.bl||[]).length?'<details class="acc"><summary>Vyloučené produkty ('+P.bl.length+')</summary><div class="in"><ul class="list">'+P.bl.map(function(n,i){return '<li class="mpl"><span class="mpt">'+n+'</span><span class="mpa"><button class="ib" aria-label="Obnovit produkt" onclick="mpUx('+i+')">↩</button></span></li>'}).join("")+'</ul></div></details>':'');if(MPQ){var qs=$('mpqs');if(qs){qs.value=MPQ.q||'';if($('mpqg'))$('mpqg').value=MPQ.g||100;mpFind();if(MPQ.focus){qs.focus();MPQ.focus=0}}}}
+function mpChk(M,DS,pk,ok){var bad=DS.filter(function(x){return M.km&&Math.abs(x.k-x.g)/x.g>.03}),mx=0;DS.forEach(function(x){mx=Math.max(mx,Math.abs(x.k-x.g)/x.g)});
+ var dealSh=pk.total?Math.round((1-pk.fb/pk.total)*100):100,end=M.start&&mpAdd(M.start,M.dn-1),h='<div class="card" style="border-color:'+((bad.length||!ok)?'#e6a23c':'var(--ac)')+'"><b>Kontrola jídelníčku</b><ul class="list" style="margin-top:6px">';
+ h+='<li><span>'+(M.km?(bad.length?'⚠️ Kalorie: '+bad.length+' z '+DS.length+' dní mimo ±3 %':'✅ Kalorie: všech '+DS.length+' dní v rozmezí ±3 % cíle (max. odchylka '+(Math.round(mx*1000)/10+'').replace('.',',')+' %)'):'ℹ️ Kalorie se nehlídají')+'</span></li>';
+ if(bad.length)h+='<li class="sub">'+bad.slice(0,3).map(function(x){return 'Den '+(x.d+1)+': '+Math.round(x.k)+' z '+x.g+' kcal'}).join(' · ')+' – přidej jídlo nebo potravinu, porce víc zvětšit nejde.</li>';
+ h+='<li><span>'+(ok?'✅ Peníze: nákup '+kc(pk.total)+' z '+kc(M.bu)+' (rezerva '+kc(M.bu-pk.total)+')':'⚠️ Peníze: nákup '+kc(pk.total)+' je o '+kc(pk.total-M.bu)+' víc než rozpočet')+'</span></li>';
+ h+='<li><span>'+(dealSh>=80?'✅':'ℹ️')+' Ceny: '+dealSh+' % z aktuálních akcí'+(pk.fb>0?', '+(100-dealSh)+' % běžné ceny (z letáků, účtenek nebo odhad)':'')+'</span></li>';
+ if(pk.vmin)h+='<li><span>'+(pk.vmin<end?'⚠️':'✅')+' Akce platí nejdéle do '+pk.vmin.slice(8,10)+'. '+pk.vmin.slice(5,7)+'. – '+(pk.vmin<end?'nakup do té doby':'stihneš v klidu')+'</span></li>';
+ h+='<li><span>'+(DS.every(function(x){return x.b>=protT()*.9})?'✅':'ℹ️')+' Bílkoviny: průměr '+Math.round(DS.reduce(function(a,x){return a+x.b},0)/DS.length)+' g z cíle '+protT()+' g</span></li></ul>';
+ h+='<div class="sub">Nákup v celých baleních, porce uvařených jídel jsou dopočítané na tvůj cíl. Nutriční hodnoty jsou z tabulek, ceny z letáků – v obchodě se mohou mírně lišit.</div></div>';return h}
 function mpRm(d,j){MP.skip=MP.skip||{};MP.skip[d+"_"+j]=1;MP.dirty=1;mpSave();mpDraw()}
 function mpRs(d,j){var K=d+"_"+j;delete MP.skip[K];if(MP.cus)delete MP.cus[K];MP.dirty=1;mpSave();mpDraw()}
 var MPQ=null,MPR=[];
@@ -685,7 +784,7 @@ function mpDelC(K,n){var a=(MP.cus||{})[K];if(Array.isArray(a)){a.splice(n,1);if
 function mpOk(m){var pc={},c=[];R.forEach(function(r,k){pc[k]=rc(r)});mpOpt(m,pc).forEach(function(o){if(!c.some(function(z){return z.k==o.k}))c.push(o)});return c}
 function mpSw(b,j){var e=MP.blocks[b].row[j],c=mpOk(MPS[MP.n][j]);if(c.length<2)return;var ix=0;c.forEach(function(z,i){if(z.k==e.k)ix=i});var o=c[(ix+1)%c.length];MP.blocks[b].row[j]={k:o.k,x:o.x,pw:o.pw};MP.dirty=1;mpSave();mpDraw()}
 function mpCart(){var pk=mpPack(MP);P.xl=[];pk.list.forEach(function(x){if(x.d.fb)P.xl.push({n:x.d.n,p:x.d.p,q:x.n});else{var i=D.indexOf(x.d);if(i>-1)cart[i]=Math.max(+cart[i]||0,x.n)}});sp();draw();fxCart(pk.list.length);setTimeout(function(){go("cart")},700)}
-function mpLog(){var pf=DY;DY=TD;MP.blocks[0].row.forEach(function(e,j){if(e&&!(MP.skip&&MP.skip["0_"+j])){var o=rn(R[e.k]);for(var q in o)o[q]*=e.x;o.n=R[e.k].n+(e.x!=1?" ("+mpNum(e.x)+"×)":"");o.g=0;o.m=MPS[MP.n][j];day().push(o)}});sv();DY=pf;kd();go("kcal")}
+function mpLog(){var pf=DY;DY=TD;MP.blocks[0].row.forEach(function(e,j){if(e&&!(MP.skip&&MP.skip["0_"+j])){var xx=mpX(MP,0,j,e),o=rn(R[e.k]);for(var q in o)o[q]*=xx;o.n=R[e.k].n+(xx!=1?" ("+mpNum(xx)+"×)":"");o.g=0;o.m=MPS[MP.n][j];day().push(o)}});sv();DY=pf;kd();go("kcal")}
 function mpInit(){var ve=$("ver");if(ve)ve.textContent="v"+APPV;var s=$("mpd"),h="";for(var i=1;i<=14;i++)h+='<option value="'+i+'">'+i+'</option>';s.innerHTML=h;var m=P.mp||{};s.value=m.dn||3;s.onchange=mpCooks;$("mpc").value=m.cooks||m.dn||3;mpCooks();$("mpc").value=Math.min(m.cooks||(+s.value),+s.value);$("mpb").value=m.bu||500;$("mpn").value=m.n||3;$("mpk").checked=m.km!==false;["mpd","mpc","mpn","mpk"].forEach(function(id){$(id).addEventListener("change",mpEstQ)});setTimeout(mpEst,50);$("mpg").textContent=mpLbl();if(P.mpl&&P.mpl.blocks){MP=P.mpl;mpSync();mpDraw()}else P.mpl=null}
 $("sort").onchange=$("q").oninput=draw;
 function stat(){var ts=Object.keys(L).map(function(s){return L[s].t}),e=$("stl");if(ts.some(function(t){return!t})){e.textContent="Ukázková data. Skutečné akce se načtou z letáků po prvním běhu aktualizace (potom každé 2 dny).";return}var o=new Date(ts.sort()[0]);e.textContent=(Date.now()-o>2*864e5+36e5?"⚠ Data jsou starší než 2 dny. ":"")+"Poslední aktualizace letáků: "+o.toLocaleString("cs-CZ")+" · další přibližně "+new Date(+o+2*864e5).toLocaleDateString("cs-CZ")}
@@ -694,7 +793,7 @@ function renderL(){$("ll").innerHTML=Object.keys(L).map(function(s){var m=L[s],t
 return '<div class="card"><div class="st">'+s+'</div><b>'+(m.err?'⚠ Stahování selhalo, platí starší data':old?'⚠ Čeká na kontrolu':'✓ Aktuální')+'</b><div class="sub">Poslední kontrola: '+(t?t.toLocaleString("cs-CZ"):"zatím nikdy")+'<br>Platnost letáku: '+(m.v||"neznámá")+'<br>Další kontrola: '+(old?'dnes':due.toLocaleDateString("cs-CZ"))+'</div><a class="btn sm" style="display:block;text-align:center;text-decoration:none" href="'+m.u+'" target="_blank" rel="noopener">Otevřít leták ↗</a></div>'}).join("")}
 function ldd(){var cn={};Object.keys(cart).forEach(function(i){if(D[i])cn[D[i].n]=cart[i]});fetch("deals.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){var st=j.stores||{};Object.keys(L).forEach(function(s){var v=st[s];if(!v)return;L[s].t=v.updated;L[s].v=v.valid;L[s].err=v.status!="ok";if(v.deals&&v.deals.length){D=D.filter(function(d){return d.s!=s}).concat(v.deals.map(function(d){d.s=s;return d}))}});if(Array.isArray(j.prices))PH=j.prices;try{learnRP()}catch(e){}cart={};D.forEach(function(d,i){if(cn[d.n])cart[i]=cn[d.n]});draw()}).catch(function(){})}
 ldd();document.addEventListener("visibilitychange",function(){if(!document.hidden)ldd()});
-ld();init();mpInit();draw();
+ld();rbR();init();mpInit();draw();
 document.addEventListener("visibilitychange",function(){if(!document.hidden){var t=ymd(new Date());if(t!=TD){var w=DY==TD;TD=t;if(w)DY=TD}ld();try{kd()}catch(e){}}});
 window.addEventListener("storage",function(e){if(e.key=="bh_log"){ld();try{kd()}catch(e2){}}});
 try{if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js")}catch(e){}
