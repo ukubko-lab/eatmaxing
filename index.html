@@ -92,7 +92,7 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 .wzt{display:flex;align-items:center;gap:12px;margin:6px 0 14px}.wzb{width:44px;height:44px;background:var(--card);box-shadow:var(--sh)}.wzp{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.wzp i{height:6px;border-radius:3px;background:var(--bd)}.wzp i.on{background:var(--ac)}.wzn{font-family:"Space Grotesk",Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mu)}
 .wzh{font-size:28px;font-weight:700;letter-spacing:-.5px;line-height:1.15;margin:0 0 14px}
 .wzk{background:#111;color:#fff;border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}.wzk .lbl{color:#BDBDB8}.wzk a{color:#fff;font-size:13px;font-weight:600}
-:root[data-theme="dark"] .wzk{background:#1A1A1C}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wzk{background:#1A1A1C}}
+:root[data-theme="dark"] .wzk,:root[data-theme="dark"] .pgc{background:#1A1A1C!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wzk,:root:not([data-theme="light"]) .pgc{background:#1A1A1C!important}}
 .wzkr{display:flex;justify-content:space-between;align-items:center;gap:8px}.wzkr a{font-size:13px;font-weight:600;color:var(--tx)}
 .wzkn{font-family:"Space Grotesk",Inter,sans-serif;font-size:48px;font-weight:700;letter-spacing:-2px;line-height:1}.wzkn small{font-size:18px;letter-spacing:0;color:#BDBDB8}.wzks{font-size:13px;color:#BDBDB8}
 .wzg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#2A2A2A;border-radius:20px;padding:4px}.wzg button{height:40px;border-radius:16px;border:0;background:transparent;color:#D6D6D2;font:inherit;font-size:14px;font-weight:500;cursor:pointer}.wzg button.on{background:#fff;color:#111;font-weight:600}
@@ -170,6 +170,22 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 #ll{grid-template-columns:1fr}.nlf{border-radius:24px;padding:16px}.nlh{display:flex;justify-content:space-between;align-items:center}.nlh b{font-size:18px}
 .nls{font-size:12px;font-weight:600;border-radius:10px;padding:4px 9px;background:var(--ac);color:var(--bg)}.nls.w{background:var(--ac2);color:var(--tx)}
 .nln{margin:8px 0 2px;font-size:14px}.nln b{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px}
+.pgc{background:#111!important;color:#fff;border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.pgh{display:flex;justify-content:space-between;align-items:center}.pgh span{font-size:12px;font-weight:600;color:#BDBDB8;text-transform:uppercase;letter-spacing:1px}
+.pgh button{width:auto!important;margin:0!important;padding:4px 0!important;border:0;background:none!important;color:#fff!important;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline}
+.pgn{font-family:"Space Grotesk",Inter,sans-serif;font-size:44px;font-weight:700;letter-spacing:-2px;line-height:1}.pgn span{font-size:16px;letter-spacing:0;color:#BDBDB8}
+.pgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pgs span{display:block;font-size:11px;color:#BDBDB8}.pgs b{font-family:"Space Grotesk",Inter,sans-serif;font-size:16px}
+.pdo{border-radius:24px;padding:12px 16px;margin-top:10px}
+.prl{border-radius:24px;padding:2px 16px;margin-top:10px}.prl>details{border-top:1px solid var(--bd)}.prl>details:first-child{border-top:0}
+.prl summary{display:flex;align-items:center;gap:10px;padding:13px 0;list-style:none;cursor:pointer;font-size:14px;font-weight:500}.prl summary::-webkit-details-marker{display:none}
+.prl summary span{flex:1}.prl summary em{font-style:normal;font-size:13px;color:var(--mu);text-align:right}
+.prl summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(-45deg);margin:0 3px 0 2px;transition:transform .2s}
+.prl details[open] summary::after{transform:rotate(45deg)}.prl .in{padding:0 0 14px}
+.pvz{border-radius:24px;padding:14px 16px;margin-top:10px;display:flex;flex-direction:column;gap:10px}.pvz>b{font-size:14px;font-weight:600}
+.pth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);border-radius:20px;padding:4px}
+.pth button{height:36px;border-radius:16px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:13px;font-weight:500;cursor:pointer;margin:0!important;padding:0!important;width:auto!important}
+.pth button.on{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.prl .chips{display:flex;flex-wrap:wrap;gap:6px}.prl .chip{width:auto!important;margin:0!important}.pft{text-align:center;font-size:12px;margin-top:14px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--card);border-radius:24px;padding:4px;box-shadow:var(--sh);margin:4px 0 6px}
 .seg button{height:40px;border-radius:20px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .seg button.on{background:var(--ac);color:var(--bg);font-weight:600}
@@ -248,30 +264,17 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 <div class="st kst">Týdenní přehled</div><div class="card" id="wk"></div>
 <p class="sub" style="margin-top:12px">B = bílkoviny, S = sacharidy, T = tuky, Vl. = vláknina. Hodnoty jsou orientační průměry na 100 g, spálené kalorie se počítají z MET a tvé váhy. Nejde o zdravotní poradenství. Data se ukládají jen v tomto prohlížeči.</p></section>
 
-<section class="sec" id="profile"><h2>Můj profil</h2>
-<div class="card" id="ps"></div>
-<details class="acc"><summary>Záloha dat</summary><div class="in"><div class="sub" style="margin-bottom:8px">Všechna data (profil, záznamy kalorií, plán, seznam) jsou jen v tomto prohlížeči. Stáhni si zálohu a na novém telefonu ji nahraj.</div><div class="row" style="gap:8px"><button class="btn sm" style="width:auto" onclick="bkExp()">⬇ Stáhnout zálohu</button><label class="btn sm ghost" style="width:auto;cursor:pointer">⬆ Nahrát zálohu<input type="file" accept=".json,application/json" style="display:none" onchange="bkImp(this)"></label></div><div class="sub" id="bkm" style="margin-top:6px"></div></div></details>
-<details class="acc"><summary>Účet a přihlášení</summary><div class="in">
-<div id="aout"><p class="sub" style="margin:0 0 4px">Přihlas se a profil bude na všech tvých zařízeních.</p>
-<button class="btn ghost" style="width:100%;margin-top:8px" onclick="lo('google')">Pokračovat přes Google</button>
-<button class="btn ghost" style="width:100%;margin-top:8px" onclick="lo('apple')">Pokračovat přes Apple</button>
-<div class="sub" style="text-align:center;margin:12px 0 4px">nebo e-mailem</div>
-<div class="row"><input id="aue" type="email" placeholder="E-mail" autocomplete="email" style="flex:1;min-width:170px"><input id="aup" type="password" placeholder="Heslo (min. 6 znaků)" autocomplete="current-password" style="flex:1;min-width:150px"></div>
-<div class="row" style="margin-top:8px"><button class="btn" style="flex:1" onclick="le('in')">Přihlásit se</button><button class="btn ghost" style="flex:1" onclick="le('up')">Vytvořit účet</button></div>
-<div class="sub" id="aum" style="margin-top:8px"></div>
-<div class="sub" id="aus" style="margin-top:8px">Přihlášení se zapne po připojení služby (viz README). Do té doby se data ukládají jen v tomto prohlížeči.</div></div>
-<div id="ain" style="display:none"><div id="aun"></div><div class="sub">Profil se synchronizuje mezi zařízeními.</div><button class="btn ghost" style="width:100%;margin-top:8px" onclick="lg()">Odhlásit se</button></div></div></details>
-<details class="acc"><summary>Osobní údaje a denní cíl</summary><div class="in"><div class="row"><label class="sub">Pohlaví<br><select id="psx" onchange="up()"><option value="m">Muž</option><option value="f">Žena</option></select></label>
+<section class="sec" id="profile"><h2>Profil</h2>
+<div class="card pgc" id="pgc"></div>
+<div class="card pdo" id="pdo" hidden><div class="nsh"><b>Osobní údaje a cíl</b><button class="kx" onclick="pEd()">Hotovo</button></div><div class="row"><label class="sub">Pohlaví<br><select id="psx" onchange="up()"><option value="m">Muž</option><option value="f">Žena</option></select></label>
 <label class="sub">Věk<br><input id="pag" type="number" min="14" max="100" style="width:80px" onchange="up()"></label>
 <label class="sub">Výška (cm)<br><input id="phh" type="number" min="120" max="230" style="width:90px" onchange="up()"></label></div>
 <div class="row" style="margin-top:8px"><label class="sub">Aktivita<br><select id="pac" onchange="up()"><option value="1.2">Sedavá</option><option value="1.375">Lehká (1–3× týdně)</option><option value="1.55">Střední (3–5× týdně)</option><option value="1.725">Vysoká (6–7× týdně)</option></select></label>
-<label class="sub">Cíl<br><select id="pgo" onchange="up()"><option value="-1">Zhubnout</option><option value="0">Udržet váhu</option><option value="1">Nabrat</option></select></label></div><div id="pr" style="margin-top:12px"></div></div></details>
-<details class="acc"><summary>Váha</summary><div class="in" id="pw"></div></details>
-<details class="acc"><summary>Rozpočet na jídlo</summary><div class="in"><div class="row"><input id="pbu" type="number" min="0" step="50" style="width:110px" onchange="up()"> <span>Kč týdně</span></div><p class="sub" style="margin:6px 0 0">Použije se v části Rozpočet při skládání nákupu.</p></div></details>
-<details class="acc"><summary>Alergie na potraviny</summary><div class="in"><p class="sub" style="margin:0 0 8px">Potraviny a recepty s těmito alergeny skryjeme. Určujeme je podle názvu, na obalu si vždy ověř složení.</p><div class="chips" id="pa" style="margin:0"></div></div></details>
-<details class="acc"><summary>Oblíbené potraviny</summary><div class="in"><ul class="list" id="pff"></ul></div></details>
-<details class="acc"><summary>Oblíbené recepty</summary><div class="in"><ul class="list" id="pfr"></ul></div></details>
-<details class="acc"><summary>Vzhled</summary><div class="in"><div class="chips" id="pt" style="margin:0"></div></div></details></section>
+<label class="sub">Cíl<br><select id="pgo" onchange="up()"><option value="-1">Zhubnout</option><option value="0">Udržet váhu</option><option value="1">Nabrat</option></select></label></div><div id="pr" style="margin-top:12px"></div></div>
+<div class="card prl"><details><summary><span>Váha a pokrok</span><em id="pv1"></em></summary><div class="in" id="pw"></div></details><details><summary><span>Rozpočet na jídlo</span><em id="pv2"></em></summary><div class="in"><div class="row"><input id="pbu" type="number" min="0" step="50" style="width:110px" onchange="up()"> <span>Kč týdně</span></div><p class="sub" style="margin:6px 0 0">Průvodce jídelníčkem ho použije, když zvolíš pevný rozpočet. Jinak skládá co nejlevněji.</p></div></details><details><summary><span>Alergie a co nejím</span><em id="pv3"></em></summary><div class="in"><p class="sub" style="margin:0 0 8px">Potraviny a recepty s těmito alergeny skryjeme. Určujeme je podle názvu, na obalu si vždy ověř složení.</p><div class="chips" id="pa" style="margin:0"></div></div></details><details><summary><span>Obchody</span><em id="pv4"></em></summary><div class="in"><p class="sub" style="margin:0 0 8px">Kde nakupuješ. Akce a jídelníček počítají jen s vybranými obchody.</p><div class="chips" id="pso" style="margin:0"></div></div></details><details><summary><span>Oblíbené potraviny a recepty</span><em id="pv5"></em></summary><div class="in"><b class="sub">Potraviny</b><ul class="list" id="pff"></ul><b class="sub">Recepty</b><ul class="list" id="pfr"></ul></div></details><details><summary><span>Ušetřeno s EatMaxing</span><em id="pv6"></em></summary><div class="in" id="ps"></div></details></div>
+<div class="card pvz"><b>Vzhled</b><div class="pth" id="pt" role="group" aria-label="Vzhled"></div></div>
+<div class="card prl"><details><summary><span>Záloha dat</span><em>stáhnout / nahrát</em></summary><div class="in"><div class="sub" style="margin-bottom:8px">Všechna data (profil, záznamy kalorií, plán, seznam) jsou jen v tomto prohlížeči. Stáhni si zálohu a na novém telefonu ji nahraj.</div><div class="row" style="gap:8px"><button class="btn sm" style="width:auto" onclick="bkExp()">⬇ Stáhnout zálohu</button><label class="btn sm ghost" style="width:auto;cursor:pointer">⬆ Nahrát zálohu<input type="file" accept=".json,application/json" style="display:none" onchange="bkImp(this)"></label></div><div class="sub" id="bkm" style="margin-top:6px"></div></div></details><details><summary><span>AI funkce</span><em id="pv7"></em></summary><div class="in"><div class="sub" style="margin-bottom:8px">Zápis jídla z fotky a čtení účtenek používají Claude API s tvým vlastním klíčem z console.anthropic.com (platí se podle použití). Klíč se uloží jen v tomto prohlížeči.</div><div class="row"><input id="pak" type="password" placeholder="sk-ant-…" aria-label="Vlastní API klíč" style="flex:1;min-width:140px"><button class="btn sm" style="width:auto" onclick="pAk()">Uložit</button></div></div></details></div>
+<p class="sub pft" id="pft"></p></section>
 
 <section class="sec" id="cart">
 <h2>Nákupní seznam</h2><p class="sub">Rozdělený podle obchodů. V obchodě jen odškrtáváš.</p>
@@ -280,7 +283,6 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 
 <footer>Nutriční hodnoty jsou orientační průměry, nejde o zdravotní poradenství. Ceny z letáků jsou orientační, závazné jsou ceny v prodejně. EatMaxing je nezávislý na obchodních řetězcích.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var S=["Albert","Lidl","Billa"];
 var D=[
@@ -452,23 +454,30 @@ function fillP(){$("psx").value=P.sex;$("pag").value=P.age;$("phh").value=P.h;$(
 var AC={url:"",key:""},SB=null,US=null,TM="system",ST=0;
 function ath(){var r=document.documentElement;if(TM=="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",TM)}
 function st(t){TM=t;try{localStorage.setItem("em_theme",t)}catch(e){}ath();rp()}
-function aum(t){$("aum").textContent=t}
-function lo(p){if(!SB){aum("Přihlášení ještě není připojené (viz README).");return}SB.auth.signInWithOAuth({provider:p,options:{redirectTo:location.href.split("#")[0]}})}
-async function le(m){if(!SB){aum("Přihlášení ještě není připojené (viz README).");return}var e=$("aue").value.trim(),p=$("aup").value;if(!e||p.length<6){aum("Zadej e-mail a heslo (min. 6 znaků).");return}var r=m=="up"?await SB.auth.signUp({email:e,password:p}):await SB.auth.signInWithPassword({email:e,password:p});aum(r.error?r.error.message:(m=="up"?"Účet vytvořen. Zkontroluj e-mail a potvrď registraci.":"Přihlášeno."))}
-function lg(){if(SB)SB.auth.signOut()}
 function au(s){US=s?s.user:null;var m=US&&US.user_metadata&&US.user_metadata.profile;if(m){for(var k in m)P[k]=m[k];G=cg().g;fillP();kd()}rp();mpSync()}
 async function auInit(){if(!AC.url||!AC.key||!window.supabase)return;SB=window.supabase.createClient(AC.url,AC.key);var r=await SB.auth.getSession();au(r.data.session);SB.auth.onAuthStateChange(function(e,s){au(s)})}
-function acr(){$("aout").style.display=US?"none":"block";$("ain").style.display=US?"block":"none";$("aus").style.display=SB?"none":"block";if(US)$("aun").innerHTML="<b>Přihlášen jako</b> "+US.email;
- $("pt").innerHTML=[["system","Systém"],["light","Světlý"],["dark","Tmavý"]].map(function(x){return '<button class="chip '+(TM==x[0]?'on':'')+'" onclick="st(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
+function acr(){$("pt").innerHTML=[["light","Světlý"],["dark","Tmavý"],["system","Podle systému"]].map(function(x){return '<button class="'+(TM==x[0]?'on':'')+'" aria-pressed="'+(TM==x[0])+'" onclick="st(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
+function pEd(){var e=$("pdo");e.hidden=!e.hidden;if(!e.hidden)e.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function pAk(){try{localStorage.setItem("em_ai_key",$("pak").value.trim())}catch(e){}rp();fxText("✓ Klíč uložen",innerWidth/2,innerHeight*.45)}
+function ts(s){sel.has(s)?sel.delete(s):sel.add(s);if(!sel.size)sel.add(s);P.sel=Array.from(sel);sp();draw()}
 function rp(){acr();var c=cg(),W=P.wh,f=W[0],l=W[W.length-1],df=Math.round((l.w-f.w)*10)/10,mo=TD.slice(0,7),sm=0;
  P.sv.h.forEach(function(x){if(x.d.slice(0,7)==mo)sm+=x.s});
  $("pr").innerHTML='<b>Tvůj denní cíl</b><div class="pr">'+c.g+' kcal</div><div class="sub">Bazální metabolismus '+c.bmr+' kcal · celková spotřeba '+c.tdee+' kcal · '+(P.goal==-1?'hubnutí (−500 kcal)':P.goal==1?'nabírání (+300 kcal)':'udržení váhy')+'. Výpočet podle Mifflin–St Jeor, jde o odhad.</div><div class="sub" style="margin-top:6px">Cíl bílkovin: asi <b>'+protT()+' g</b> denně ('+(P.goal==0?'1,4':'1,8')+' g na kg váhy).</div>';
  $("pw").innerHTML='<div class="row" style="justify-content:center;gap:8px;margin:10px 0"><button class="chip" onclick="wd(-.5)">−0,5</button><button class="chip" onclick="wd(-.1)">−0,1</button><b style="font-size:28px">'+String(P.w).replace(".",",")+' kg</b><button class="chip" onclick="wd(.1)">+0,1</button><button class="chip" onclick="wd(.5)">+0,5</button></div><div class="sub" style="text-align:center">Od začátku: '+(df>0?"+":"")+String(df).replace(".",",")+' kg · poslední záznamy: '+W.slice(-4).map(function(x){return String(x.w).replace(".",",")}).join(" → ")+'</div>';
+ var wk2=null;W.forEach(function(e){if(e.d<=ymd(new Date(new Date(TD+"T12:00").getTime()-7*864e5)))wk2=e});
+ $("pgc").innerHTML='<div class="pgh"><span>Denní cíl · '+(P.goal==-1?'zhubnout':P.goal==1?'nabrat':'udržet váhu')+'</span><button onclick="pEd()">Upravit</button></div><div class="pgn">'+nk(c.g)+' <span>kcal</span></div><div class="pgs">'+[["Věk",P.age],["Výška",P.h+" cm"],["Váha",String(P.w).replace(".",",")+" kg"],["Bílkoviny",protT()+" g"]].map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("")+'</div>';
+ var al=P.al.map(function(a){return a.replace("Mléko a laktóza","Laktóza").replace("Ořechy a arašídy","Ořechy")});
+ $("pv1").textContent=wk2?((l.w-wk2.w)>0?"+":"")+String(Math.round((l.w-wk2.w)*10)/10).replace(".",",")+" kg/týden":String(P.w).replace(".",",")+" kg";
+ $("pv2").textContent=P.bud?nk(P.bud)+" Kč/týden":"co nejlevněji";$("pv3").textContent=al.length?al.slice(0,2).join(", ")+(al.length>2?" +"+(al.length-2):""):"nic";
+ $("pv4").textContent=Array.from(sel).join(", ");$("pv5").textContent=String(P.fv.f.length+P.fv.r.length+(P.ff||[]).length);$("pv6").textContent=nk(P.sv.tot)+" Kč";
+ var ak="";try{ak=localStorage.getItem("em_ai_key")||""}catch(e){}$("pv7").textContent=ak?"klíč uložen":"vlastní klíč";if(ak&&!$("pak").value)$("pak").value=ak;
+ $("pso").innerHTML=S.map(function(x){return '<button class="chip '+(sel.has(x)?'on':'')+'" onclick="ts(\''+x+'\')">'+x+'</button>'}).join("");
+ $("pft").textContent="Data jsou jen v tomto zařízení · v"+APPV;
  $("pa").innerHTML=Object.keys(AL).map(function(a){return '<button class="chip '+(P.al.indexOf(a)>-1?'on':'')+'" onclick="ta(\''+a+'\')">'+a+'</button>'}).join("");
- $("ps").innerHTML='<b>Ušetřeno s EatMaxing</b><div class="pr" style="color:var(--ac)">'+kc(Math.round(P.sv.tot))+'</div><div class="sub">Tento měsíc '+kc(Math.round(sm))+' · '+P.sv.h.length+' nákupů. Počítá se rozdíl proti běžné ceně z letáku, když v nákupním seznamu klikneš na „Nakoupeno“.</div>';
+ $("ps").innerHTML='<div class="sub" style="margin:0">Tento měsíc '+kc(Math.round(sm))+' · '+P.sv.h.length+' nákupů. Počítá se rozdíl proti běžné ceně z letáku, když v nákupním seznamu klikneš na „Nakoupeno“.</div>';
  $("pff").innerHTML=P.fv.f.map(function(n,i){var j=-1;D.forEach(function(d,x){if(j<0&&d.n==n)j=x});var d=D[j];return '<li><span>'+(d?d.e+' '+d.n+'<br><span class="sub">'+d.s+' · '+kc(d.p)+(d.o>d.p?' · −'+pc(d)+' %':''):n+'<br><span class="sub">teď není v akci')+'</span></span><button class="chip" style="width:auto;margin:0" onclick="fr(\'f\','+i+')" aria-label="Odebrat">×</button></li>'}).join("")||'<li class="sub">Zatím žádné. Ťukni na ♡ u potraviny.</li>';
  $("pfr").innerHTML=P.fv.r.map(function(n,i){var k=-1;R.forEach(function(r,x){if(k<0&&r.n==n)k=x});var r=R[k];return '<li><span>'+(r?r.e+' '+r.n+'<br><span class="sub">'+kc(Math.round(rc(r).c))+' · '+Math.round(rn(r).kcal)+' kcal na porci':n+'<br><span class="sub">recept už není k dispozici')+'</span></span><button class="chip" style="width:auto;margin:0" onclick="fr(\'r\','+i+')" aria-label="Odebrat">×</button></li>'}).join("")||'<li class="sub">Zatím žádné. Ťukni na ♡ u receptu.</li>'}
-function init(){D.forEach(function(d){if(d.o>d.p&&!d.v)d.v=wk()});lp();try{TM=localStorage.getItem("em_theme")||"system"}catch(e){}ath();G=cg().g;fillP();$("bk").value=P.bud;$("sq").oninput=$("sg").oninput=rs;$("amn").oninput=aes;$("asl").onchange=aes;ldf();kd();rp();auInit()}
+function init(){D.forEach(function(d){if(d.o>d.p&&!d.v)d.v=wk()});lp();try{TM=localStorage.getItem("em_theme")||"system"}catch(e){}ath();if(P.sel&&P.sel.length){var s0=P.sel.filter(function(x){return S.indexOf(x)>-1});if(s0.length)sel=new Set(s0)}G=cg().g;fillP();$("bk").value=P.bud;$("sq").oninput=$("sg").oninput=rs;$("amn").oninput=aes;$("asl").onchange=aes;ldf();kd();rp();auInit()}
 var CT={"těstovin":["Pečivo a obiloviny", 2, [350, 12, 1.5, 72]],"tuňák":["Maso a ryby", 0, [130, 29, 1, 0]],"čočk":["Ostatní", 2, [350, 25, 1.5, 60]],"cizrn":["Ostatní", 2, [120, 8, 2.5, 18]],"fazol":["Ostatní", 2, [110, 7, 0.5, 20]],"paprik":["Zelenina", 2, [28, 1, 0.3, 6]],"okurk":["Zelenina", 2, [14, 0.7, 0.1, 3]],"cuket":["Zelenina", 2, [17, 1.2, 0.3, 3.1]],"špenát":["Zelenina", 2, [23, 2.9, 0.4, 3.6]],"mozzarell":["Mléčné výrobky a vejce", 1, [250, 18, 18, 2]],"vepřov":["Maso a ryby", 0, [190, 19, 12, 0]],"losos":["Maso a ryby", 0, [200, 20, 13, 0]],"mouk":["Pečivo a obiloviny", 2, [350, 10, 1, 73]],"džus":["Nápoje",2,[45,.5,.1,10.5]],"vloč":["Pečivo a obiloviny",2,[370,13,7,59]],"mlék":["Mléčné výrobky a vejce",1,[46,3.4,1.5,4.8]],"jabl":["Ovoce",2,[52,.3,.2,14]],"vejce":["Mléčné výrobky a vejce",1,[143,12.6,9.5,.7]],"chléb":["Pečivo a obiloviny",2,[250,8,2,49]],"rohl":["Pečivo a obiloviny",2,[280,9,2,55]],"rajč":["Zelenina",2,[18,.9,.2,3.9]],"jogurt":["Mléčné výrobky a vejce",1,[60,4,3,4.5]],"banán":["Ovoce",2,[89,1.1,.3,23]],"špaget":["Pečivo a obiloviny",2,[350,12,1.5,72]],"mlet":["Maso a ryby",0,[250,17,20,0]],"kuř":["Maso a ryby",0,[110,23,1.5,0]],"smetan":["Mléčné výrobky a vejce",1,[330,2,33,3]],"rýž":["Pečivo a obiloviny",2,[350,7,.6,78]],"žampion":["Zelenina",2,[22,3,.3,3.3]],"mrkev":["Zelenina",2,[41,.9,.2,9.6]],"brambor":["Zelenina",2,[77,2,.1,17]],"cibul":["Zelenina",2,[40,1.1,.1,9]],"eidam":["Mléčné výrobky a vejce",1,[270,28,17,0]],"šunk":["Maso a ryby",0,[110,18,4,1]],"tvaroh":["Mléčné výrobky a vejce",1,[100,12,4,3.5]],"sušen":["Sladkosti a snacky",1,[470,6,18,70]],"hrozn":["Ovoce",2,[69,.7,.2,18]],"ořech":["Sladkosti a snacky",2,[600,18,52,12]],"pomeran":["Ovoce",2,[47,.9,.1,12]],"čokol":["Sladkosti a snacky",1,[540,6,32,57]],"tofu":["Ostatní",2,[120,13,7,2]]};
 var CATS=["Ovoce","Zelenina","Pečivo a obiloviny","Maso a ryby","Mléčné výrobky a vejce","Sladkosti a snacky","Nápoje","Ostatní"],F={diet:0,disc:0,cat:"",nut:0};
 function cl(n){n=n.toLowerCase();for(var k in CT)if(n.indexOf(k)>-1)return CT[k];return["Ostatní",0,null]}
@@ -588,14 +597,13 @@ function fvn(){var el=$("fvn");if(!el)return;var fav=(P.fv&&P.fv.f||[]).concat(P
  hit.sort(function(a,b){return b.o/b.p-a.o/a.p});
  el.innerHTML=hit.length?'<div class="card" style="margin:10px 0"><b>🔔 Tvoje oblíbené v akci</b><ul class="list">'+hit.slice(0,6).map(function(d){return '<li><span>'+d.e+' '+d.n+' <span class="sub">· '+d.s+'</span></span><span><b>'+kc(d.p)+'</b> <span class="sub">−'+Math.round((1-d.p/d.o)*100)+' %</span></span></li>'}).join("")+'</ul></div>':""}
 function tk(k){P.ck=P.ck||{};if(P.ck[k])delete P.ck[k];else P.ck[k]=1;sp();draw()}
-function ts(s){sel.has(s)?sel.delete(s):sel.add(s);draw()}
 function ar(k){var n=0;rc(R[k]).ix.forEach(function(i){if(!cart[i])n++;cart[i]=1});draw();if(n)fxCart(n)}
 function plan(){var lim=+$("bk").value,tot=0,pk=[];
  R.map(function(r,k){return {k:k,c:rc(r).c,m:rc(r).m}}).filter(function(x){return x.m==R[x.k].i.length}).sort(function(a,b){return a.c-b.c}).forEach(function(x){if(tot+x.c<=lim){tot+=x.c;pk.push(x.k)}});
  $("bo").innerHTML=pk.length?'<div class="card"><b>Vejde se '+pk.length+' recept'+(pk.length>1?(pk.length<5?'y':'ů'):'')+' za '+kc(tot)+' z '+kc(lim)+'</b><ul class="list">'+pk.map(function(k){return '<li><span>'+R[k].e+' '+R[k].n+'</span></li>'}).join("")+'</ul><button class="btn sm" onclick="pk.forEach(ar)">+ Vše na seznam</button></div>':'<p class="sub">Za tuto částku se nic nevejde, zkus víc.</p>';
  window.pk=pk}
 
-var APPV="4.7";
+var APPV="4.8";
 function protT(){return Math.round(P.w*(P.goal==0?1.4:1.8))}
 
 
