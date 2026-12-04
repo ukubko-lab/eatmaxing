@@ -186,6 +186,14 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 .pth button{height:36px;border-radius:16px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:13px;font-weight:500;cursor:pointer;margin:0!important;padding:0!important;width:auto!important}
 .pth button.on{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .prl .chips{display:flex;flex-wrap:wrap;gap:6px}.prl .chip{width:auto!important;margin:0!important}.pft{text-align:center;font-size:12px;margin-top:14px}
+#rg .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rcc{position:relative;border-radius:22px;padding:0;margin:0}.rcc.open{grid-column:1/-1}
+.rch{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%!important;margin:0!important;padding:14px!important;border:0;background:none!important;color:var(--tx)!important;font:inherit;text-align:left;cursor:pointer;border-radius:22px}
+.rce{font-size:22px;line-height:1}.rch b{font-size:14px;font-weight:600;padding-right:22px;line-height:1.3}.rcp{font-size:12px;color:var(--mu)}
+.rcm{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:6px;margin-top:2px}.rcc2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:17px;white-space:nowrap}.rcc2 small{font-family:Inter,sans-serif;font-size:11px;font-weight:500;color:var(--mu)}.rck{font-size:12px;color:var(--mu);white-space:nowrap}
+.rcc .heart{position:absolute;top:10px;right:10px;font-size:18px;color:var(--tx)}
+.rcd{display:none;padding:0 14px 14px;font-size:14px}.rcc.open .rcd{display:block}.rcd ul,.rcd ol{margin:4px 0 8px;padding-left:20px}
+#rt{margin-top:8px}#rt .chip,#rft{border:0;box-shadow:var(--sh);height:38px;padding:0 14px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--card);border-radius:24px;padding:4px;box-shadow:var(--sh);margin:4px 0 6px}
 .seg button{height:40px;border-radius:20px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .seg button.on{background:var(--ac);color:var(--bg);font-weight:600}
@@ -215,7 +223,7 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 </section>
 
 <section class="sec" id="recipes">
-<h2>Recepty z akcí</h2><p class="sub">Jídla, jejichž suroviny jsou právě ve slevě.</p><p class="sub" id="ru"></p>
+<h2>Recepty z akcí</h2><p class="sub">Jídla, jejichž suroviny jsou právě ve slevě. Ťukni na recept pro postup.</p><p class="sub" id="ru" hidden></p>
 <button class="chip" id="rft" onclick="rtf()" style="margin:4px 0 8px">Filtry ▾</button><div id="rfb" style="display:none"></div>
 <div class="tabs" id="rt"></div><div class="pager" id="rg"></div>
 </section>
@@ -498,7 +506,7 @@ var mi=0;
 function tabs(){$("mt").innerHTML=MS.map(function(s,m){return '<button class="chip '+(m==mi?'on':'')+'" onclick="mp('+m+')">'+s[1]+' '+s[0]+'</button>'}).join("")}
 function mp(m){var p=$("meals");p.scrollTo({left:p.children[m].offsetLeft,behavior:"smooth"})}
 function art(r){return '<svg viewBox="0 0 200 100" style="width:100%;height:110px;border-radius:12px;background:'+MC[r.m]+'" aria-hidden="true"><circle cx="30" cy="25" r="14" fill="#fff" opacity=".6"/><circle cx="175" cy="20" r="9" fill="#fff" opacity=".5"/><ellipse cx="100" cy="84" rx="62" ry="11" fill="#fff" stroke="#0002" stroke-width="2"/><path d="M85 14q-6 8 0 14M100 10q-6 8 0 14M115 14q-6 8 0 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="100" y="76" font-size="46" text-anchor="middle">'+r.e+'</text></svg>'}
-function rcard(k){var r=R[k],x=rc(r);return '<div class="card rec">'+art(r)+'<div class="tr"><b>'+r.n+'</b>'+heart('r',k)+'</div><div class="sub">'+r.p+'</div><div class="pr">'+(x.m?kc(Math.round(x.c)):"–")+'</div><div class="sub">'+x.m+' z '+r.i.length+' surovin v akci</div><div class="sub"><b>'+kn(r)+'</b></div><details><summary>'+(r.s.length?"Suroviny a postup":"Kde je nejlevnější")+'</summary><ul>'+r.i.map(function(g,j){var l=x.ls[j];return '<li>'+g.t+' · '+(l?l.d.s+' · '+kc(Math.round(l.u*10)/10):'není v akci')+'</li>'}).join("")+'</ul><ol>'+r.s.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ol></details><button class="btn sm ghost" onclick="eat('+k+')">✓ Snědl jsem porci</button><button class="btn sm" onclick="ar('+k+')">+ Přidat suroviny z akcí</button></div>'}
+function rcard(k){var r=R[k],x=rc(r),o=rn(r),po=r.p.match(/(\d+) porc/);po=po?+po[1]:1;return '<div class="card rec rcc"><button class="rch" onclick="this.parentNode.classList.toggle(\'open\')" aria-label="'+r.n.replace(/"/g,"")+' – detail"><span class="rce">'+r.e+'</span><b>'+r.n+'</b><span class="rcp">'+r.p+'</span><span class="rcm"><span class="rcc2">'+(x.m?nk(x.c/po)+' Kč<small> /porce</small>':'–')+'</span><span class="rck">'+nk(o.kcal)+' kcal</span></span></button>'+heart('r',k)+'<div class="rcd"><div class="sub">'+x.m+' z '+r.i.length+' surovin v akci · '+kn(r)+'</div><b class="sub">Suroviny</b><ul>'+r.i.map(function(g,j){var l=x.ls[j];return '<li>'+g.t+' <span class="sub">· '+(l?l.d.s+' · '+kc(Math.round(l.u*10)/10):'není v akci')+'</span></li>'}).join("")+'</ul>'+(r.s.length?'<b class="sub">Postup</b><ol>'+r.s.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ol>':'')+'<div class="mpx"><button class="btn sm" onclick="eat('+k+')">✓ Snědl jsem porci</button><button class="btn sm ghost" onclick="ar('+k+')">+ Suroviny do seznamu</button></div></div></div>'}
 var sel=new Set(S),cart={},cur="home";
 function $(i){return document.getElementById(i)}
 function pc(d){return d.o>d.p?Math.round((1-d.p/d.o)*100):0}
@@ -603,7 +611,7 @@ function plan(){var lim=+$("bk").value,tot=0,pk=[];
  $("bo").innerHTML=pk.length?'<div class="card"><b>Vejde se '+pk.length+' recept'+(pk.length>1?(pk.length<5?'y':'ů'):'')+' za '+kc(tot)+' z '+kc(lim)+'</b><ul class="list">'+pk.map(function(k){return '<li><span>'+R[k].e+' '+R[k].n+'</span></li>'}).join("")+'</ul><button class="btn sm" onclick="pk.forEach(ar)">+ Vše na seznam</button></div>':'<p class="sub">Za tuto částku se nic nevejde, zkus víc.</p>';
  window.pk=pk}
 
-var APPV="4.8";
+var APPV="4.9";
 function protT(){return Math.round(P.w*(P.goal==0?1.4:1.8))}
 
 
@@ -691,15 +699,15 @@ function fxText(t,x,y,col,fs){x=Math.min(Math.max(x,60),innerWidth-60);var e=doc
 function fxBurst(x,y,n,cols){if(FXR)return;var l=fxL();for(var i=0;i<n;i++){var e=document.createElement("div");e.className="fxp";e.style.left=x+"px";e.style.top=y+"px";e.style.background=cols[i%cols.length];l.appendChild(e);var a=Math.random()*Math.PI*2,d=30+Math.random()*50;
  (function(e){var an=e.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(a)*d+"px),calc(-50% + "+(Math.sin(a)*d-10)+"px)) scale(.3)",opacity:0}],{duration:550+Math.random()*250,easing:"cubic-bezier(.2,.8,.3,1)"});an.onfinish=function(){e.remove()}})(e)}}
 function fxPulse(el){if(!el||!el.animate||FXR)return;el.animate([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],{duration:420,easing:"cubic-bezier(.3,1.6,.5,1)"})}
-function fxFood(k){fxText("+"+Math.round(k)+" kcal 🍽️",FXX,FXY-10);fxBurst(FXX,FXY,12,["#2e7d32","#66bb6a","#ffca28","#ff8a65"]);fxVib(15);setTimeout(function(){fxPulse($("dn2"));fxPulse($("dn"))},120)}
+function fxFood(k){fxText("+"+Math.round(k)+" kcal 🍽️",FXX,FXY-10);fxBurst(FXX,FXY,12,["#2F6FEB","#E8833A","#ffca28","#ff8a65"]);fxVib(15);setTimeout(function(){fxPulse($("dn2"));fxPulse($("dn"))},120)}
 function fxCart(n){var nb=[].filter.call(document.querySelectorAll("#nav button"),function(b){return b.textContent.indexOf("Seznam")==0})[0];fxVib(10);
  if(!nb||FXR||!document.body.animate){fxText("＋ na seznam",FXX,FXY-10);return}var r2=nb.getBoundingClientRect(),tx=r2.left+r2.width/2,ty=r2.top+r2.height/2,e=document.createElement("div");e.className="fxt";e.textContent="🛒";e.style.fontSize="26px";e.style.left=FXX+"px";e.style.top=FXY+"px";fxL().appendChild(e);
  var dx=tx-FXX,dy=ty-FXY;e.animate([{transform:"translate(-50%,-50%) scale(.6)",opacity:.9},{transform:"translate(calc(-50% + "+dx*.45+"px),calc(-50% + "+(dy*.45-70)+"px)) scale(1.3)",opacity:1,offset:.45},{transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.4)",opacity:.6}],{duration:650,easing:"cubic-bezier(.4,0,.6,1)"}).onfinish=function(){e.remove();var b2=[].filter.call(document.querySelectorAll("#nav button"),function(b){return b.textContent.indexOf("Seznam")==0})[0];if(b2&&b2.animate)b2.animate([{transform:"scale(1)"},{transform:"scale(1.25) rotate(-4deg)"},{transform:"scale(.95) rotate(3deg)"},{transform:"scale(1)"}],{duration:450});fxText(n>1?"+"+n:"+1",tx,ty-6)}}
-function fxPlan(){var o=$("mpo");if(o){[].forEach.call(o.children,function(c,i){c.classList.remove("fxin");void c.offsetWidth;c.style.animationDelay=Math.min(i*70,700)+"ms";c.classList.add("fxin")})}fxText("✨ Jídelníček hotový",innerWidth/2,Math.min(FXY,innerHeight*.6),"#2e7d32");fxBurst(innerWidth/2,Math.min(FXY,innerHeight*.6),18,["#2e7d32","#66bb6a","#ffca28","#42a5f5","#ff8a65"]);fxVib([10,40,10])}
+function fxPlan(){var o=$("mpo");if(o){[].forEach.call(o.children,function(c,i){c.classList.remove("fxin");void c.offsetWidth;c.style.animationDelay=Math.min(i*70,700)+"ms";c.classList.add("fxin")})}fxText("✨ Jídelníček hotový",innerWidth/2,Math.min(FXY,innerHeight*.6),"#2F6FEB");fxBurst(innerWidth/2,Math.min(FXY,innerHeight*.6),18,["#2F6FEB","#E8833A","#ffca28","#42a5f5","#ff8a65"]);fxVib([10,40,10])}
 function fxBought(sv,tot,n){var o=document.createElement("div");o.className="fxo";o.innerHTML='<canvas></canvas><div class="fxc fxin"><div class="em">'+(sv>0?"🎉":"🛍️")+'</div><div style="font-weight:800;font-size:20px;margin-top:6px">Nakoupeno!</div>'+(sv>0?'<div class="sub" style="margin-top:6px">Díky akcím jsi ušetřil</div><div class="big" id="fxn">0 Kč</div>':'<div class="sub" style="margin-top:6px">Tentokrát bez slevy, příště to vyjde.</div>')+'<div class="sub">'+n+' '+(n==1?'položka':n<5?'položky':'položek')+'<br>Celkem ušetřeno s EatMaxing: <b id="fxt">'+kc(tot-sv)+'</b></div><button class="btn" style="margin-top:16px;width:100%">Super!</button></div>';document.body.appendChild(o);
  var done=false;function close(){if(done)return;done=true;if(o.animate)o.animate([{opacity:1},{opacity:0}],{duration:250}).onfinish=function(){o.remove()};else o.remove()}o.querySelector("button").onclick=close;o.onclick=function(e){if(e.target==o)close()};setTimeout(close,6000);fxVib([20,60,20,60,40]);
  var t0=performance.now(),D2=1400,ne=o.querySelector("#fxn"),te=o.querySelector("#fxt");(function cnt(t){var f=Math.min(1,(t-t0)/D2),e2=1-Math.pow(1-f,3);if(ne)ne.textContent=kc(sv*e2);te.textContent=kc(tot-sv+sv*e2);if(f<1)requestAnimationFrame(cnt)})(t0);
- if(FXR||sv<=0)return;var cv=o.querySelector("canvas"),cx=cv.getContext("2d"),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,ps=[],cols=["#2e7d32","#66bb6a","#ffca28","#ff8a65","#42a5f5","#ab47bc"],em=["🪙","💰","🥦","🍎"];
+ if(FXR||sv<=0)return;var cv=o.querySelector("canvas"),cx=cv.getContext("2d"),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,ps=[],cols=["#2F6FEB","#E8833A","#ffca28","#ff8a65","#42a5f5","#ab47bc"],em=["🪙","💰","🥦","🍎"];
  for(var i=0;i<140;i++)ps.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:(Math.random()-.5)*3*devicePixelRatio,vy:(2+Math.random()*4)*devicePixelRatio,r:(4+Math.random()*5)*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[i%cols.length],e:i%9==0?em[i%4]:null});
  var st=performance.now();(function fr(t){if(done||!o.isConnected)return;cx.clearRect(0,0,W,H);var alive=0;ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.04*devicePixelRatio;p.a+=p.va;if(p.y<H+20)alive++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);if(p.e){cx.font=(p.r*4)+"px serif";cx.fillText(p.e,-p.r*2,p.r*2)}else{cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r)}cx.restore()});if(alive&&t-st<5000)requestAnimationFrame(fr)})(st)}
 
@@ -744,7 +752,7 @@ function owQm(i){var q=P.qm[i];q.it.forEach(function(x){var g=x.g||100;OWF.items
 function owSave(){var o=OWF;if(!o.n.trim()){$("owm").textContent="Doplň název jídla.";return}if(!o.items.length){$("owm").textContent="Přidej aspoň jednu surovinu.";return}
  var miss=o.items.filter(function(it){return!it.k&&!(it.p>0)}).length;if(miss&&!confirm(miss+" surovin nemá cenu – započítají se jako 0 Kč. Uložit i tak?"))return;
  var rec={id:o.id||String(Date.now()),n:o.n.trim(),m:o.m,por:o.por||1,whole:!!o.whole,pref:!!o.pref,items:o.items,steps:o.steps||""};P.own=P.own||[];if(o.ix!=null)P.own[o.ix]=rec;else P.own.push(rec);
- OWF=null;sp();rbR();owr();if(MP)mpDraw();draw();mpEstQ();fxText("⭐ Jídlo uloženo",innerWidth/2,innerHeight*.45);fxBurst(innerWidth/2,innerHeight*.45,12,["#ffd54f","#2e7d32","#66bb6a"])}
+ OWF=null;sp();rbR();owr();if(MP)mpDraw();draw();mpEstQ();fxText("⭐ Jídlo uloženo",innerWidth/2,innerHeight*.45);fxBurst(innerWidth/2,innerHeight*.45,12,["#ffd54f","#2F6FEB","#E8833A"])}
 
 /* ===== Ulozene jidelnicky ===== */
 function mpSnap(name){var M=MP,sl=MPS[M.n],days=[],d=0;mpFit(M);
@@ -754,7 +762,7 @@ function mpSnap(name){var M=MP,sl=MPS[M.n],days=[],d=0;mpFit(M);
   days.push({dt:mpAdd(M.start,d),g:mpGD(M,d),ms:ms})}});
  var pk=mpPack(M);return{id:String(Date.now()),name:name,created:TD,start:M.start,dn:M.dn,total:pk.total,bu:M.bu,days:days,shop:pk.list.map(function(x){return{n:x.d.n,s:x.d.fb?"Mimo leták (běžná cena)":x.d.s,e:x.d.e,p:x.d.p,o:!x.d.fb&&x.d.o>x.d.p?x.d.o:0,q:x.n}}),home:pk.home,eat:{}}}
 function mpStore(){if(!MP||!MP.blocks)return;var a=mpAdd(MP.start||TD,0),z=mpAdd(MP.start||TD,MP.dn-1),df=function(k){return k.slice(8,10)+". "+k.slice(5,7)+"."};var n=prompt("Název jídelníčku:","Jídelníček "+df(a)+"–"+df(z));if(n==null)return;
- var sn=mpSnap(n.trim()||"Jídelníček");P.plans=P.plans||[];P.plans.unshift(sn);P.plans=P.plans.slice(0,20);P.planA=sn.id;sp();fxText("💾 Jídelníček uložen",innerWidth/2,innerHeight*.45);fxBurst(innerWidth/2,innerHeight*.45,18,["#2e7d32","#66bb6a","#ffca28","#42a5f5"]);fxVib([10,40,10]);setTimeout(function(){go("plans")},650)}
+ var sn=mpSnap(n.trim()||"Jídelníček");P.plans=P.plans||[];P.plans.unshift(sn);P.plans=P.plans.slice(0,20);P.planA=sn.id;sp();fxText("💾 Jídelníček uložen",innerWidth/2,innerHeight*.45);fxBurst(innerWidth/2,innerHeight*.45,18,["#2F6FEB","#E8833A","#ffca28","#42a5f5"]);fxVib([10,40,10]);setTimeout(function(){go("plans")},650)}
 function plA(){var P2=P.plans||[];return P2.filter(function(x){return x.id==P.planA})[0]||P2[0]}
 function plDf(k){return new Date(k+"T12:00").toLocaleDateString("cs-CZ",{weekday:"short",day:"numeric",month:"numeric"})}
 function plMeal(pl,di,mi,small){var m=pl.days[di].ms[mi],key=pl.days[di].dt+"|"+mi,ate=pl.eat&&pl.eat[key];
@@ -1018,7 +1026,7 @@ function mpFindR(){var el=$("mpqs");if(!el||!MPQ)return;MPQ.q=el.value;var q=nm(
  var all=[];[0,1,2,3].forEach(function(m){mpOpt(m,pc).forEach(function(o){if(!all.some(function(z){return z.k==o.k}))all.push(o)})});
  MPRR=all.filter(function(o){return!q||nm(R[o.k].n).indexOf(q)>-1}).sort(function(a,b){var ra=R[a.k],rb=R[b.k];return(ra.m==sm?0:1)-(rb.m==sm?0:1)||(rb.own?1:0)-(ra.own?1:0)||a.c/Math.max(a.kc,1)-b.c/Math.max(b.kc,1)}).slice(0,10);
  ul.innerHTML=MPRR.length?MPRR.map(function(o,i){var r=R[o.k];return '<li class="mpl"><span class="mpt">'+r.e+' '+r.n+'<br><span class="sub">'+MS[r.m][0]+' · '+Math.round(o.kc)+' kcal · '+kc(o.c)+(r.own?' · moje jídlo':'')+'</span></span><span class="mpa"><button class="btn sm" style="width:auto" onclick="mpPickR('+i+')">Vybrat</button></span></li>'}).join(""):'<li class="sub">Nic nenalezeno.</li>'}
-function mpPickR(i){var o=MPRR[i];if(!o||!MPQ)return;var K=MPQ.k;MP.ov=MP.ov||{};MP.ov[K]={k:o.k,x:o.x,pw:o.pw};delete MP.skip[K];if(MP.cus)delete MP.cus[K];MPQ=null;MP.dirty=1;mpSave();mpDraw();var d=+K.split("_")[0],dd=mpDays2(MP)[d];fxText("✓ "+Math.round(dd.k)+" z "+dd.g+" kcal",FXX,FXY-10);fxBurst(FXX,FXY,10,["#2e7d32","#66bb6a","#ffca28"])}
+function mpPickR(i){var o=MPRR[i];if(!o||!MPQ)return;var K=MPQ.k;MP.ov=MP.ov||{};MP.ov[K]={k:o.k,x:o.x,pw:o.pw};delete MP.skip[K];if(MP.cus)delete MP.cus[K];MPQ=null;MP.dirty=1;mpSave();mpDraw();var d=+K.split("_")[0],dd=mpDays2(MP)[d];fxText("✓ "+Math.round(dd.k)+" z "+dd.g+" kcal",FXX,FXY-10);fxBurst(FXX,FXY,10,["#2F6FEB","#E8833A","#ffca28"])}
 function mpOpen(K){MPQ={k:K,q:"",g:100,focus:1};mpDraw()}
 function mpClose(){MPQ=null;mpDraw()}
 function mpFind(){var el=$("mpqs");if(!el||!MPQ)return;MPQ.q=el.value;MPQ.g=+$("mpqg").value||100;var q=nm(el.value.trim()),ul=$("mpqr");if(q.length<2){MPR=[];ul.innerHTML='<li class="sub">Začni psát název potraviny.</li>';return}
