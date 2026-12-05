@@ -17,26 +17,34 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.9** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.10** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
 | `albert_pdf.py` | parser PDF letáku Albertu (pdfplumber + scipy) |
+| `leaflet_pdf.py` | parser PDF letákov Lidl a Billa (`parse_pdf(cesta, "lidl"/"billa")`) |
 | `build_foods_dump.py` | stiahne oficiálny CSV export Open Food Facts, vyfiltruje ČR → `foods.json` |
 | `build_foods.py` | starý builder cez OFF API – **nepoužíva sa** (OFF blokuje IP GitHub runnerov: HTTP 401/503), dá sa zmazať |
 | `sw.js`, `icon-192.png`, `icon-512.png` | PWA (inštalácia na plochu, offline; sw je network-first) |
-| `manifest.webmanifest` | **v repe chýba**, hoci naň odkazuje `index.html` aj `sw.js` → 404 a `cache.addAll()` v sw zlyhá, offline cache sa nenainštaluje. Treba doplniť. |
+| `manifest.webmanifest` | PWA manifest (názov, ikony, farby); je aj v offline cache `sw.js` |
 | `update.yml` (v koreni) | stará kópia workflowu, GitHub ju nespúšťa – dá sa zmazať |
 | `.github/workflows/update.yml` | „Update leaflets“ |
 | `.github/workflows/foods.yml` | „Update food database“ |
+| `.github/workflows/test.yml` | „Testy“ – pri každom pushe a PR |
+| `tests/` | `app.spec.js` (Playwright, appka v prehliadači), `test_scraper.py` (pytest: filter potravín, ceny, výber letákov, dáta, manifest) |
+| `package.json`, `package-lock.json`, `playwright.config.js` | len pre testy (appka npm nepotrebuje) |
 | `README.md` | starší popis |
 
-Nie je tu build, npm ani testy.
+Appka nemá build. Testy:
+- `python -m pytest tests` (bez internetu a prehliadača),
+- `npm ci && npx playwright install chromium && npx playwright test` – súbory appky sa servírujú priamo z disku cez `context.route` na `https://app.local/` (https kvôli service workeru), cudzie adresy sa blokujú. Testy zlyhajú aj pri akejkoľvek JS chybe na stránke.
+- Nová funkcia appky = pridať test do `tests/app.spec.js`.
 
 ## Automatizácia (GitHub Actions)
-- **update.yml**: cron `0 5 * * *` (denne 05:00 UTC). `scrape.py` reálne obnoví dáta len ak sú staršie ako 40 h (`MAX_AGE`), teda každý 2. deň. Ručné spustenie posiela `--force`. Inštaluje `playwright pdfplumber scipy numpy`, nahráva `debug/` ako artefakt, commituje `deals.json` (user `leaflet-bot`) **priamo do `main`**.
+- **update.yml**: cron `0 5 * * *` (denne 05:00 UTC). `scrape.py` reálne obnoví dáta len ak sú staršie ako 40 h (`MAX_AGE`), teda každý 2. deň. Ručné spustenie posiela `--force`. Inštaluje `playwright pdfplumber scipy numpy pytest`, nahráva `debug/` ako artefakt, pred commitom spustí `pytest tests` (pri chybe sa nič neuloží), commituje `deals.json` (user `leaflet-bot`) **priamo do `main`**.
 - **foods.yml**: cron `0 3 1 * *` (1. deň v mesiaci) + ručne, spúšťa `python build_foods_dump.py`, commituje `foods.json`.
-- Pozor: keď workflow beží a zároveň sa commituje do `main`, `git push` vo workflow môže zlyhať. Odporúčané pridať `git pull --rebase` pred push. Aj pred vlastným pushom do `main` treba najprv stiahnuť commity bota.
+- **test.yml**: pri každom pushe a PR dva joby – pytest a Playwright (`npx playwright test`, pri chybe nahrá `playwright-report`).
+- update.yml robí `git pull --rebase` pred push. Aj pred vlastným pushom do `main` treba najprv stiahnuť commity bota.
 
 ## Ako funguje scrape.py
 1. Ak je `deals.json.run` mladší ako 40 h a nie je `--force`, skončí.
@@ -45,22 +53,27 @@ Nie je tu build, npm ani testy.
    - zo zachytených **JSON odpovedí** XHR/fetch (`walk()`, `find_price()` – názov + cena + pôvodná cena),
    - prejde nájdené odkazy na akcie (`KEY`, `PRIORITY`, `SKIP`, max `MAX_PAGES`).
    - **Albert** (`pdf: True`): z `GetLeaflets` JSON vyberie PDF aktuálnych letákov (`pdf_urls()`) a prečíta ich cez `albert_pdf.parse_pdf()`. Záloha: `leaflets/albert.pdf` v repe (priečinok zatiaľ neexistuje).
-   - **Billa** (`viewer: True`): v prehliadači Publitas len **loguje** nájdené PDF odkazy, nič neparsuje.
-3. Filter potravín: DOM/JSON položky musia zodpovedať regexu `FOOD`; pri PDF sa naopak vyradia len zjavné nepotraviny (`NONFOOD`).
+   - **Lidl a Billa** (`leaflet: "lidl"/"billa"`): `leaflet_pdfs()` nájde PDF aktuálnych letákov a prečíta ich cez `leaflet_pdf.parse_pdf()`.
+     - Lidl: slug letáku z odkazov `/letak/<slug>` na lidl.cz → API `endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=<slug>&region_id=0` → `pdfUrl` + `relatedFlyers`; berú sa len „akcni-letak-…“ (nie „Spotřební zboží“).
+     - Billa: prehliadače `view.publitas.com/billa-cz/<slug>` (z `spreads.json` v sieti alebo odkazov) → v HTML `downloadPdfUrl`; berú sa „…letak…“/„…klub…“, nie `special-*` (iné mestá).
+     - `pick()` vyberie letáky platné dnes alebo začínajúce do 2 dní (dátumy zo slugu, `span()`), platnosť `v` = „do 6.12.“ alebo „od 7.12. do 9.12.“.
+     - Záloha: `leaflets/lidl.pdf`, `leaflets/billa.pdf`.
+3. Filter potravín: `NONFOOD` (nepotraviny, aj značky Lidlu ako Parkside, Silvercrest…) vyradí vždy; DOM/JSON položky navyše musia zodpovedať `FOOD` (kmeň musí byť na **začiatku slova**, inak „rukávy“ obsahuje „kávy“). `add_item()` zahodí akciu, ak `o > 4 × p` alebo `o ≤ p` (zle spárovaná pôvodná cena).
 4. Ochrana: < 5 položiek alebo < 50 % predošlého počtu (pri ≥ 20) → nechajú sa staré dáta, `status: "error"`.
 5. `update_prices()` doplní históriu bežných cien. `run` sa zapíše len ak aspoň jeden obchod uspel.
 6. Diagnostika ide do `debug/` (screenshoty, HTML, prehľad JSON odpovedí).
 
-Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install chromium && python scrape.py --force`. PDF parser samostatne: `python albert_pdf.py letak.pdf [čísla strán]`.
+Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install chromium && python scrape.py --force`. PDF parser samostatne: `python albert_pdf.py letak.pdf [čísla strán]`, `python leaflet_pdf.py lidl|billa letak.pdf [čísla strán]`. Lokálne s iným Chromiom: premenná `CHROMIUM_PATH`.
 
 ## Dáta
 ### deals.json
 `{"run": ISO, "stores": {"Albert": {"status": "ok", "updated": ISO, "valid": "aktuální", "deals": [...]}, "Lidl": {...}, "Billa": {...}}, "prices": [...]}`
 - deal: `n` názov (s gramážou, ak je), `p` akciová cena, `o` pôvodná cena, `e` emoji, `v` platnosť napr. `"do 17.11."`, `img` (nepovinné)
 - `prices`: história bežných cien `{s, n, p, t}` (cena pred zľavou z letákov, drží sa 150 dní, max 4000)
-- **Albert**: z `GetLeaflets` JSON sa nájde Publitas PDF → `albert_pdf.py` (ceny font `Draft22…`, názvy `…BoldCondensed`; párovanie cien a názvov Hungarian algoritmom). Funguje, ~600–740 akcií. Cena je cena s appkou Můj Albert. Občas zle spáruje pôvodnú cenu (napr. „Merci 250 g“ 89,9 Kč z 2 999 Kč) – appka to od v4.7 odfiltruje, ale parser treba opraviť.
-- **Lidl**: zachytávanie JSON XHR + DOM kariet, bežne ~70–80 potravín. **Posledný beh (3. 12.) dal len 6 položiek, väčšinou nepotraviny** – napr. „Dámské triko s dlouhými rukávy“ prešlo regexom `FOOD`, lebo „ruk*ávy*“ obsahuje „kávy“. Treba sprísniť filter (hranice slov) a zistiť, prečo počet klesol.
-- **Billa**: leták je Publitas s obrázkami, zatiaľ len ~7–13 produktov a pôvodné ceny sú zle spárované (napr. viac produktov s `o: 197.29`). **Nevyriešené** – treba PDF alebo inú cestu. Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
+- **Albert**: z `GetLeaflets` JSON sa nájde Publitas PDF → `albert_pdf.py` (ceny font `Draft22…`, názvy `…BoldCondensed`; párovanie cien a názvov Hungarian algoritmom). Funguje, ~600–900 akcií. Cena je cena s appkou Můj Albert. Opravené: vedľajšia cena musí mať aspoň 20 % veľkosti hlavnej (`MIN_ALT`) – drobné čísla z náhľadov iných letákov („Merci 250 g“ z 2 999 Kč) sa už nepárujú.
+- **Lidl** (od v4.10): akcie z PDF letákov (`leaflet_pdf.lidl_page`): názov `LidlFontCondPro-Bold`, popis `CondPro-Book` (gramáž), akciová cena `LidlFontPrice` (veľká), pôvodná `LidlFontPro-Book` vpravo od nej; názov je v rovnakom stĺpci nad cenou. ~140 potravín z 2 letákov (5. 12.). DOM/JSON z lidl.cz dáva hlavne nepotraviny.
+- **Billa** (od v4.10): PDF z Publitas (`leaflet_pdf.billa_page`): akciová cena `PoliticaCrossed` ≥ 18 pt, pôvodná malým `PoliticaCrossed` pod/vpravo od nej („22,90/“), názvy `Axiforma-Black` (centrované, viacriadkové), popis `Axiforma-Medium`; párovanie Hungarian algoritmom + kontrola ceny za 100 g. Viackusové akcie („při koupi 1 ks“) a „NAŠE CENA“ bez pôvodnej ceny sa preskočia. ~130 potravín.
+Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 
 ### foods.json
 `[{"n","b","k","p","t","s","f","c"}]` = názov, značka, kcal, bielkoviny, tuky, sacharidy, vláknina na 100 g, čiarový kód. Licencia ODbL (Open Food Facts) – v appke musí byť uvedený zdroj.
@@ -95,13 +108,12 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
 
 ## Známe problémy a obmedzenia
 - **Kód je jeden veľký súbor**, do ktorého sa funkcie pridávali záplatami. Treba ho rozdeliť na moduly.
-- **Testy nie sú v repozitári.** Predtým sa testovalo cez Playwright skripty mimo repa – treba spraviť testy v `tests/` a GitHub Action.
 - Recepty (43) nikto nevaril, porcie sú malé (plánovač preto dáva „2,5 porce“). Nutričné hodnoty sú hrubé priemery.
 - Párovanie produktov podľa názvu sa občas mýli (na to je `NEG` a tlačidlo „vyloučit“).
 - `FBD` bežné ceny sú odhady. Presnejšie ceny prídu z `prices` histórie a z účteniek.
 - Prihlásenie bolo odstránené (v4.8). Funkcie `au`/`auInit` a `var AC` ostali v kóde nečinné, kým nebude skutočný backend.
 - AI funkcie fungujú len s vlastným API kľúčom používateľa (pre bežných ľudí nepoužiteľné bez backendu).
-- Lidl je momentálne pokazený (pozri vyššie), Billa takmer chýba, chýba `manifest.webmanifest`.
+- Parsery letákov závisia od písma v PDF – keď obchod zmení grafiku, počet akcií klesne (ochrana nechá staré dáta, `status: "error"`); vtedy pozri `debug/` a uprav `leaflet_pdf.py` / `albert_pdf.py`.
 - Právne: skontrolovať podmienky obchodov, uviesť ODbL zdroj, disclaimer „nejde o zdravotné poradenstvo“.
 
 ## Dohodnutý nový dizajn (zatiaľ len návrh na canvase, v kóde ešte nie je)
@@ -129,10 +141,10 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
 - CSS nových obrazoviek je v `<style>` pred `.seg{display:grid;` (prefixy `wz*`, `ja*`, `k*`, `n*`, `p*`, `rc*`).
 
 ## Navrhovaný postup
-1. ~~Pridať `CLAUDE.md`~~ (hotové), nastaviť testy (Playwright) a GitHub Action na testy.
+1. ~~Pridať `CLAUDE.md`, testy a GitHub Action~~ (hotové v4.10).
 2. Rozdeliť `index.html` na moduly (čisté ES moduly bez buildu, alebo Vite s buildom do Pages – GitHub Pages musí ostať jednoduché).
-3. ~~Odstrániť atrapu prihlásenia~~ (hotové v4.8), zmazať nepoužívaný `build_foods.py`; doplniť `manifest.webmanifest`, zmazať starý `update.yml` v koreni.
+3. ~~Odstrániť atrapu prihlásenia~~ (hotové v4.8), ~~doplniť `manifest.webmanifest`~~ (v4.10); zmazať nepoužívaný `build_foods.py` a starý `update.yml` v koreni.
 4. Implementovať nový dizajn a 5 záložiek, Průvodce → Shrnutí → Nákup. Prenášať funkcie postupne, zachovať dáta v `localStorage`.
 5. Recepty s reálnymi porciami, prípadne fotkami.
-6. Opraviť Lidl, vyriešiť Billu.
+6. ~~Opraviť Lidl, vyriešiť Billu~~ (v4.10, PDF letáky). Ďalej: obrázky produktov, presnejšie kategórie.
 7. Test s 5–10 ľuďmi, až potom backend (účty, synchronizácia, AI bez vlastného kľúča).

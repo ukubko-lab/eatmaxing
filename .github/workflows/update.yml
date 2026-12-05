@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install playwright pdfplumber scipy numpy && playwright install --with-deps chromium
+      - run: pip install playwright pdfplumber scipy numpy pytest && playwright install --with-deps chromium
       - run: python scrape.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -20,8 +20,10 @@ jobs:
           name: debug
           path: debug/
           if-no-files-found: ignore
+      - name: Kontrola dat (pri chybe se nic neulozi)
+        run: python -m pytest tests -q
       - run: |
           git config user.name "leaflet-bot"
           git config user.email "bot@users.noreply.github.com"
           git add deals.json
-          git diff --cached --quiet || (git commit -m "Update leaflets" && git push)
+          git diff --cached --quiet || (git commit -m "Update leaflets" && git pull --rebase && git push)

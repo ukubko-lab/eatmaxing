@@ -446,7 +446,7 @@ function kd(){setTimeout(gCheck,0);wkr();apr();setTimeout(function(){if(typeof m
  $("tb").innerHTML=L.length?'<table class="tbl"><tr><th>Položka</th><th>kcal</th><th>B</th><th>S</th><th>T</th><th>Vl.</th><th></th></tr>'+rows+'<tr class="tot"><td>Celkem (jídlo)</td><td>'+Math.round(T.kcal)+'</td><td>'+r1(T.b)+'</td><td>'+r1(T.s)+'</td><td>'+r1(T.t)+'</td><td>'+r1(T.f)+'</td><td></td></tr>'+(B?'<tr class="tot"><td>Spáleno aktivitou</td><td style="color:var(--ac)">−'+Math.round(B)+'</td><td colspan="5"></td></tr>':'')+'</table>':'<p class="sub" style="padding:10px 4px">Zatím nic nezapsáno. Ťukni na „Zapsat jídlo“ nebo „Zapsat aktivitu“.</p>'}
 var P={ap:[],ad:{},bl:[],xl:[],ck:{},sex:"m",age:30,h:175,w:75,act:1.375,goal:0,bud:1000,al:[],fv:{f:[],r:[]},sv:{tot:0,h:[]},wh:[],ff:[],rc:[]};
 var AL={"Lepek":["mouk","chléb","špaget","vloč","rohl","těst","müsli","sušen","pšen"],"Mléko a laktóza":["mozzarell","mlék","mléč","jogurt","smetan","eidam","tvaroh","sýr","mozzarella","kefír","máslo","čokol"],"Vejce":["vejce"],"Ořechy a arašídy":["ořech","arašíd"],"Ryby":["losos","tuňák","ryb"],"Sója":["tofu","sój"]};
-function lp(){try{var j=JSON.parse(localStorage.getItem("em_prof")||"{}");for(var k in j)P[k]=j[k]}catch(e){}if(!P.wh.length)P.wh.push({d:TD,w:P.w})}
+function lp(){try{var j=JSON.parse(localStorage.getItem("em_prof")||"{}");for(var k in j){var d=P[k];if(d&&typeof d=="object"&&(!j[k]||typeof j[k]!="object"||Array.isArray(d)!=Array.isArray(j[k])))continue;P[k]=j[k]}}catch(e){}if(!P.wh.length)P.wh.push({d:TD,w:P.w})}
 function sp(){try{localStorage.setItem("em_prof",JSON.stringify(P))}catch(e){}if(SB&&US){clearTimeout(ST);ST=setTimeout(function(){SB.auth.updateUser({data:{profile:P}})},800)}}
 function cg(){var b=10*P.w+6.25*P.h-5*P.age+(P.sex=="m"?5:-161),t=b*P.act,g=t+(P.goal==-1?-500:P.goal==1?300:0),mn=P.sex=="m"?1500:1200;return{bmr:Math.round(b),tdee:Math.round(t),g:Math.round(Math.max(g,mn)/10)*10}}
 function ab(n){n=n.toLowerCase();return Object.keys(AL).filter(function(a){return P.al.indexOf(a)>-1&&AL[a].some(function(k){return n.indexOf(k)>-1})})}
@@ -611,7 +611,7 @@ function plan(){var lim=+$("bk").value,tot=0,pk=[];
  $("bo").innerHTML=pk.length?'<div class="card"><b>Vejde se '+pk.length+' recept'+(pk.length>1?(pk.length<5?'y':'ů'):'')+' za '+kc(tot)+' z '+kc(lim)+'</b><ul class="list">'+pk.map(function(k){return '<li><span>'+R[k].e+' '+R[k].n+'</span></li>'}).join("")+'</ul><button class="btn sm" onclick="pk.forEach(ar)">+ Vše na seznam</button></div>':'<p class="sub">Za tuto částku se nic nevejde, zkus víc.</p>';
  window.pk=pk}
 
-var APPV="4.9";
+var APPV="4.10";
 function protT(){return Math.round(P.w*(P.goal==0?1.4:1.8))}
 
 
