@@ -117,3 +117,21 @@ def test_zdroj_a_upozorneni_v_appce():
     html = (ROOT / "index.html").read_text("utf-8")
     assert "Open Food Facts" in html
     assert re.search(r"orientační", html, re.I)
+
+
+def test_billa_pdf_z_odkazu_stahnout():
+    scrape.HREFS.clear()
+    scrape.HREFS.update([
+        "https://view.publitas.com/1/2/pdfs/a.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27"
+        "BILLA.cz%2520-%2520Velk%25C3%25BD%2520let%25C3%25A1k%25202.%252012.%2520-%25208.%252012.%25202026.pdf",
+        "https://view.publitas.com/1/3/pdfs/b.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27"
+        "BILLA.cz%2520-%2520Speci%25C3%25A1l%2520Klatovy%25202.%252012.%2520-%25208.%252012.%25202026.pdf",
+    ])
+    real = scrape.pick
+    scrape.pick = lambda slugs: real(slugs, dt.date(2026, 12, 5))
+    try:
+        got = scrape.leaflet_pdfs("billa", [])
+    finally:
+        scrape.pick = real
+        scrape.HREFS.clear()
+    assert [(u.split("/pdfs/")[1][:5], v) for u, v in got] == [("a.pdf", "do 8.12.")]

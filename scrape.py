@@ -7,7 +7,7 @@ Skript zacne na uvodni strance obchodu, najde odkazy na akce/letaky/nabidky, pro
 a z kazde stranky vytahne potraviny s cenou a puvodni cenou. Do logu vypisuje, co nasel.
 Pri selhani ulozi do slozky debug/ screenshot, HTML a prehled JSON odpovedi (Artifact v Actions)."""
 import json, os, re, sys, pathlib, datetime as dt
-from urllib.parse import urljoin
+from urllib.parse import urljoin, unquote
 from playwright.sync_api import sync_playwright
 
 OUT = pathlib.Path("deals.json")
@@ -412,6 +412,18 @@ def leaflet_pdfs(store, log):
         # jen potravinove letaky ("Akcni letak OD PONDELI/CTVRTKA"), ne "Spotrebni zbozi"
         return [(pdfs[s], v) for s, v in pick([s for s in pdfs if "akcni" in s])]
     if store == "billa":
+        # 1) primy odkaz "Stahnout PDF" na billa.cz: .../pdfs/<id>.pdf?...filename=BILLA.cz - Velky letak 2. 12. - 8. 12. 2026.pdf
+        direct = {}
+        for h in HREFS:
+            if "publitas.com" in h and ".pdf" in h:
+                fn = unquote(unquote(h)).lower()
+                m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*-\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(20\d\d)", fn)
+                if m and re.search(r"let[aá]k|klub", fn) and "speci" not in fn:
+                    direct["-".join(m.groups()) + "|" + h] = h
+        out = [(direct[k], v) for k, v in pick(direct)]
+        if out:
+            return out
+        # 2) prohlizec Publitas -> downloadPdfUrl v HTML
         views = {u.split("/spreads.json")[0] for u, *_ in log if "publitas.com/billa" in u and "spreads.json" in u}
         views |= {h.rstrip("/") for h in HREFS if re.search(r"publitas\.com/billa-cz/[a-z0-9-]+/?$", h)}
         slugs = {v.rstrip("/").split("/")[-1]: v for v in views}
@@ -456,6 +468,7 @@ def scrape(page, name, cfg):
                 page.goto(u, wait_until="domcontentloaded", timeout=60000)
                 n = extract(page, deals, seen)
                 m = drain(js, deals, seen, page.url, log)
+                promo_links(page, cfg["origin"])          # jen kvuli HREFS (odkazy na PDF letaku)
                 print(f"   {u} -> {n} z DOM, {m} z JSON")
             except Exception as e:
                 print(f"   {u} chyba: {str(e)[:80]}")
