@@ -1,5 +1,5 @@
 // EatMaxing service worker: aplikace funguje i offline (naposledy stazena data).
-const CACHE = "eatmaxing-v4.10";
+const CACHE = "eatmaxing-v4.11";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
