@@ -1,0 +1,20 @@
+{
+  "name": "EatMaxing – jídelníček, kalorie a akce z letáků",
+  "short_name": "EatMaxing",
+  "description": "Jídelníček podle kalorií co nejlevněji z akcí Albert, Lidl a Billa v Brně. Kalorické tabulky a nákupní seznam.",
+  "lang": "cs",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F1EF",
+  "theme_color": "#F1F1EF",
+  "categories": ["food", "health", "lifestyle", "shopping"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

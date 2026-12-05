@@ -6,6 +6,7 @@ PRICE_FONT = "Draft22"
 NAME_FONT = "BoldCondensed"
 REG_FONT = "RegularCondensed"
 MEAS = re.compile(r"(?:\d+\s?[×x]\s?)?\d+(?:[,.]\d+)?\s?(?:kg|g|ml|l)\b", re.I)
+MIN_ALT = 0.2      # vedlejsi cena musi mit aspon 20 % velikosti hlavni ceny
 PRICE_WORD = re.compile(r"^(\d{1,4})(?:,(\d{2}|-))?[/,]?-?/?$")
 
 
@@ -75,7 +76,7 @@ def _tags(price_words, cutoff):
         used.add(id(w))
         if dec:
             used.add(id(dec))
-        mains.append({"p": price, "x0": min(b["x0"] for b in box), "x1": max(b["x1"] for b in box),
+        mains.append({"p": price, "size": w["size"], "x0": min(b["x0"] for b in box), "x1": max(b["x1"] for b in box),
                       "top": min(b["top"] for b in box), "bottom": max(b["bottom"] for b in box),
                       "alts": [price], "app": False, "box": list(box)})
     # ostatni ceny (preskrtnuta, bezna, bez aplikace)
@@ -103,6 +104,8 @@ def _tags(price_words, cutoff):
     for val, w in extras:
         best, bd = None, 50
         for m in mains:
+            if w["size"] < MIN_ALT * m["size"]:          # drobne pismo (napr. nahled jineho letaku) neni cena
+                continue
             g = _rect_gap(w, m)
             if g is not None and g < bd:
                 best, bd = m, g

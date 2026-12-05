@@ -6,8 +6,8 @@ starsi nez ~2 dny (nebo kdyz se pusti s --force). Kdyz jeden obchod selze, zusta
 Skript zacne na uvodni strance obchodu, najde odkazy na akce/letaky/nabidky, projde je
 a z kazde stranky vytahne potraviny s cenou a puvodni cenou. Do logu vypisuje, co nasel.
 Pri selhani ulozi do slozky debug/ screenshot, HTML a prehled JSON odpovedi (Artifact v Actions)."""
-import json, re, sys, pathlib, datetime as dt
-from urllib.parse import urljoin
+import json, os, re, sys, pathlib, datetime as dt
+from urllib.parse import urljoin, unquote
 from playwright.sync_api import sync_playwright
 
 OUT = pathlib.Path("deals.json")
@@ -17,8 +17,8 @@ FOOD_ONLY = True                   # nechat jen potraviny a napoje (False = vse)
 
 STORES = {
     "Albert": {"origin": "https://www.albert.cz", "pdf": True, "starts": ["https://www.albert.cz/aktualni-letaky", "https://www.albert.cz/", "https://www.albert.cz/shop"]},
-    "Lidl":   {"origin": "https://www.lidl.cz",   "starts": ["https://www.lidl.cz/"]},
-    "Billa":  {"origin": "https://www.billa.cz",  "viewer": True, "starts": ["https://www.billa.cz/"]},
+    "Lidl":   {"origin": "https://www.lidl.cz",   "leaflet": "lidl", "starts": ["https://www.lidl.cz/"]},
+    "Billa":  {"origin": "https://www.billa.cz",  "leaflet": "billa", "starts": ["https://www.billa.cz/"]},
 }
 CARD = "article, [class*='product'], [class*='Product'], [class*='offer'], [class*='Offer']"
 KEY = re.compile(r"akc|nab[ií]dk|slev|let[aá]k|super-cen|ceny-v-klidu|hity", re.I)
@@ -27,8 +27,9 @@ SKIP = re.compile(r"\.(pdf|jpe?g|png|zip)(\?|$)|^(mailto|tel):|login|prihlas|kos
                   r"moda|query|magazin|whatsapp|kuchyn|bydlen|sport|detsk|dilna|zahrada|nabytek|vanocni-svet", re.I)
 BAD_NAME = re.compile(r"chevron|favorite|^[a-z]+(_[a-z]+)+$|hvězdič|hodnocení|sleva|ušetř|Lidl Plus|Cenový hit|%|Kč|CZK|do vyprodání|novinka|zobrazit|"
                       r"přidat|košík|zdarma|^\(?\d|^-", re.I)
+# (?<!...) = slovo musi zacinat timto kmenem, jinak "rukávy" obsahuje "kávy" a triko proslo jako potravina
 FOOD = re.compile(
-    r"maso|kuř|vepř|hověz|krůt|šunk|salám|klobás|párek|párk|uzen|slanin|kost|řízek|mlet|ryb|losos|tuňák|krevet|"
+    r"(?<![a-zá-žA-ZÁ-Ž])(?:maso|kuř|vepř|hověz|krůt|šunk|salám|klobás|párek|párk|uzen|slanin|kost|řízek|mlet|ryb|losos|tuňák|krevet|"
     r"sýr|eidam|gouda|mozzarell|camembert|tvaroh|jogurt|mléko|mléč|smetan|máslo|margarín|vejce|kefír|pudink|šlehačk|"
     r"chléb|rohlík|houska|pečiv|bageta|croissant|koláč|buchta|dort|knedlík|těstovin|špaget|nudle|rýž|mouka|mouky|"
     r"cukr|sůl|olej|ocet|kečup|hořčic|majonéz|omáčk|polévk|konzerv|zelenin|ovoc|jabl|hrušk|banán|pomeranč|citron|"
@@ -36,7 +37,7 @@ FOOD = re.compile(
     r"květák|hub[ay]|žampion|ořech|mandl|arašíd|pistác|čokolád|sušenk|bonbon|oplatk|zmrzlin|nanuk|pizza|müsli|vločk|"
     r"cereál|káva|kávy|čaj|voda|džus|limonád|cola|pivo|víno|prosecco|med\b|džem|marmelád|nutella|pomazánk|tofu|"
     r"hummus|oliv|sardink|chips|brambůrk|tyčink|dýn|celer|kukuřic|fazol|čočk|cizrn|kapust|ředkv|pórek|petrželk|"
-    r"žervé|tavený|nugget|hranolk|lasagne|těsto|pomeranč|mandarink|kiwi|avokád|ananas|meloun|mango|hotov|jídlo",
+    r"žervé|tavený|nugget|hranolk|lasagne|těsto|pomeranč|mandarink|kiwi|avokád|ananas|meloun|mango|hotov|jídlo)",
     re.I)
 # U letaku Albertu (z PDF) opacna logika: vyradi se jen zjevne nepotraviny, vse ostatni zustane.
 NONFOOD = re.compile(
@@ -48,7 +49,11 @@ NONFOOD = re.compile(
     r"woolite|persil|perwoll|\bsilan\b|\blenor\b|\bariel\b|\bjar\b|somat|\bfinish\b|\bclin\b|\bpur\b|lovela|k2r|"
     r"air wick|glade|ambipur|dr\. devil|\bfa\b|\bdove\b|\baxe\b|old spice|gliss|elseve|nivea|astrid|palmolive|"
     r"\btepe\b|pantene|head & shoulders|\balways\b|alpa francovka|papír na pečení|colour catcher|rex prací|"
-    r"kojenecká výživa|dětské plenky|pěna|krém\*|zubní|kuchyňské|aviváž|detergent|pletivo|žárovk|nářadí", re.I)
+    r"kojenecká výživa|dětské plenky|pěna|krém\*|zubní|kuchyňské|aviváž|detergent|pletivo|žárovk|nářadí|"
+    r"livarno|parkside|silvercrest|crivit|esmara|lupilu|pepperts|ernesto|florabest|playtive|auriol|meradiso|"
+    r"miomare|sanitas|cien\b|\bw5\b|max's world|triko|tričk|mikin|kalhot|ponožk|bund[ay]\b|\bajax\b|"
+    r"akumulátor|nabíječk|svítidl|lamp[ay]\b|deska|baterie|hračk|stolní hra|puzzle|ručník|osušk|deka\b|"
+    r"(?<!na )pánev|hrnc|nádobí|talíř|sada sklenic|dóz[ay]\b|semínka na výsev|obuv\b|knížk|crelando|masterpro|dárkov[ýé]ch tašek|boxerk|figurk|pyžam|hnojiv|substrát", re.I)
 
 EMOJI = {"kuř": "🍗", "maso": "🥩", "mlet": "🥩", "sýr": "🧀", "eidam": "🧀", "mléko": "🥛", "smetan": "🥛",
          "rajč": "🍅", "brambor": "🥔", "cibul": "🧅", "mrkv": "🥕", "vejce": "🥚", "rýž": "🍚",
@@ -206,7 +211,10 @@ def add_item(deals, seen, it, base):
     name = PRO.sub("", it["n"]).strip()
     if not name or name in seen or not it.get("o"):
         return 0
-    is_food = (not NONFOOD.search(name)) if it.get("src") == "pdf" else bool(FOOD.search(name))
+    if not 0 < it["p"] < it["o"] <= 4 * it["p"]:        # sleva pres 75 % = spatne sparovana puvodni cena
+        reject("cena", f"{name} {it['p']}/{it['o']}")
+        return 0
+    is_food = not NONFOOD.search(name) and (it.get("src") == "pdf" or bool(FOOD.search(name)))
     if FOOD_ONLY and not is_food:
         dropped["nepotravina"] += 1
         reject("nepotravina", f"{name} {it['p']}/{it['o']}")
@@ -251,10 +259,14 @@ def extract(page, deals, seen):
     return n
 
 
+HREFS = set()                      # vsechny odkazy z navstivenych stranek (hledani letaku v PDF)
+
+
 def promo_links(page, origin):
     out, seen = [], {page.url.split("#")[0]}
     for l in page.evaluate(LINKS_JS):
         h = l["h"].split("#")[0]
+        HREFS.add(h)
         if not h.startswith(origin) or h in seen or SKIP.search(h):
             continue
         if KEY.search(h) or KEY.search(l["t"]):
@@ -319,33 +331,120 @@ def pdf_urls(log):
     return found[:3]
 
 
-def from_pdf(url, deals, seen):
-    """Stahne PDF letaku a precte z nej produkty (modul albert_pdf.py)."""
-    import tempfile, urllib.request
-    try:
+def fetch(url, timeout=60):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (EatMaxing leaflet bot)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def read_pdf(path, store, valid=None):
+    if store == "albert":
         import albert_pdf
-    except Exception as e:
-        print("   albert_pdf.py nejde nacist:", e)
-        return 0
-    if not url.startswith("http"):                       # mistni soubor (zaloha: leaflets/albert.pdf)
-        items = albert_pdf.parse_pdf(url)
+        return albert_pdf.parse_pdf(path)
+    import leaflet_pdf
+    return leaflet_pdf.parse_pdf(path, store, valid=valid)
+
+
+def from_pdf(url, deals, seen, store="albert", valid=None):
+    """Stahne PDF letaku a precte z nej produkty (albert_pdf.py, leaflet_pdf.py pro Lidl a Billu)."""
+    import tempfile
+    if not url.startswith("http"):                       # mistni soubor (zaloha: leaflets/<obchod>.pdf)
+        items = read_pdf(url, store, valid)
     else:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (EatMaxing leaflet bot)"})
         with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                f.write(r.read())
+            f.write(fetch(url, 180))
             f.flush()
-            items = albert_pdf.parse_pdf(f.name)
+            items = read_pdf(f.name, store, valid)
     n = 0
     for it in items:
-        n += add_item(deals, seen, {"n": it["n"], "p": it["p"], "o": it["o"], "v": it.get("v"), "src": "pdf"}, url)
+        n += add_item(deals, seen, {"n": it["n"], "p": it["p"], "o": it["o"], "v": it.get("v") or valid, "src": "pdf"}, url)
     print(f"   PDF: precteno {len(items)} cenovek, pridano {n} potravin")
     return n
+
+
+LIDL_API = "https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier={}&region_id=0"
+DATES = re.compile(r"(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})-(20\d\d)")
+
+
+def span(slug, today=None):
+    """Z nazvu letaku "...-7-12-9-12-2026" zjisti platnost. Vrati (od, do) jako date, nebo None."""
+    m = DATES.search(slug or "")
+    if not m:
+        return None
+    d1, m1, d2, m2, y = map(int, m.groups())
+    try:
+        return dt.date(y - (1 if m1 > m2 else 0), m1, d1), dt.date(y, m2, d2)
+    except ValueError:
+        return None
+
+
+def pick(slugs, today=None, ahead=2):
+    """Letaky platne dnes nebo zacinajici do 2 dnu (scraper bezi kazdy 2. den). Vrati [(slug, "do 9.12.")]."""
+    today = today or dt.date.today()
+    out = []
+    for s in slugs:
+        sp = span(s)
+        if not sp or sp[1] < today or sp[0] > today + dt.timedelta(days=ahead):
+            continue
+        v = f"do {sp[1].day}.{sp[1].month}." if sp[0] <= today else f"od {sp[0].day}.{sp[0].month}. do {sp[1].day}.{sp[1].month}."
+        out.append((s, v))
+    return out
+
+
+def leaflet_pdfs(store, log):
+    """Najde PDF aktualnich akcnich letaku. Vrati [(url, platnost)]."""
+    if store == "lidl":
+        slugs = {m.group(1) for h in HREFS for m in [re.search(r"/letak/([a-z0-9-]+)", h)] if m}
+        slugs |= {m.group(1) for u, *_ in log for m in [re.search(r"flyer_identifier=([a-z0-9-]+)", u)] if m}
+        pdfs = {}
+        for s in sorted(slugs, key=lambda s: 0 if "akcni" in s else 1)[:3]:
+            try:
+                f = json.loads(fetch(LIDL_API.format(s)))["flyer"]
+            except Exception as e:
+                print(f"   Lidl API {s}: {str(e)[:80]}")
+                continue
+            for x in [dict(f, slug=s)] + (f.get("relatedFlyers") or []):
+                if x.get("slug") and x.get("pdfUrl"):
+                    pdfs[x["slug"]] = x["pdfUrl"]
+            if pdfs:
+                break
+        # jen potravinove letaky ("Akcni letak OD PONDELI/CTVRTKA"), ne "Spotrebni zbozi"
+        return [(pdfs[s], v) for s, v in pick([s for s in pdfs if "akcni" in s])]
+    if store == "billa":
+        # 1) primy odkaz "Stahnout PDF" na billa.cz: .../pdfs/<id>.pdf?...filename=BILLA.cz - Velky letak 2. 12. - 8. 12. 2026.pdf
+        direct = {}
+        for h in HREFS:
+            if "publitas.com" in h and ".pdf" in h:
+                fn = unquote(unquote(h)).lower()
+                m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*-\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(20\d\d)", fn)
+                if m and re.search(r"let[aá]k|klub", fn) and "speci" not in fn:
+                    direct["-".join(m.groups()) + "|" + h] = h
+        out = [(direct[k], v) for k, v in pick(direct)]
+        if out:
+            return out
+        # 2) prohlizec Publitas -> downloadPdfUrl v HTML
+        views = {u.split("/spreads.json")[0] for u, *_ in log if "publitas.com/billa" in u and "spreads.json" in u}
+        views |= {h.rstrip("/") for h in HREFS if re.search(r"publitas\.com/billa-cz/[a-z0-9-]+/?$", h)}
+        slugs = {v.rstrip("/").split("/")[-1]: v for v in views}
+        out = []
+        # velky/maly letak a Billa Klub; "special-*" jsou letaky jinych mest
+        for s, v in pick([s for s in slugs if re.search(r"letak|klub", s) and not s.startswith("special")]):
+            try:
+                html = fetch(slugs[s] + "/").decode("utf-8", "replace")
+                m = re.search(r'"downloadPdfUrl":"([^"]+)"', html)
+                if m:
+                    out.append((m.group(1).replace("\\u0026", "&").replace("\\/", "/"), v))
+            except Exception as e:
+                print(f"   Billa {s}: {str(e)[:80]}")
+        return out
+    return []
 
 
 def scrape(page, name, cfg):
     deals, seen, cand, js, log = [], set(), [], [], []
     rej.clear()
+    HREFS.clear()
     on = attach(page, js)
     try:
         for i, start in enumerate(cfg["starts"]):
@@ -369,6 +468,7 @@ def scrape(page, name, cfg):
                 page.goto(u, wait_until="domcontentloaded", timeout=60000)
                 n = extract(page, deals, seen)
                 m = drain(js, deals, seen, page.url, log)
+                promo_links(page, cfg["origin"])          # jen kvuli HREFS (odkazy na PDF letaku)
                 print(f"   {u} -> {n} z DOM, {m} z JSON")
             except Exception as e:
                 print(f"   {u} chyba: {str(e)[:80]}")
@@ -386,29 +486,23 @@ def scrape(page, name, cfg):
         if not got and local.exists():                   # zaloha: PDF nahrane rucne do repozitare
             print(f"   pouzivam ulozeny PDF {local}")
             from_pdf(str(local), deals, seen)
-    if cfg.get("viewer"):                                # hledani odkazu na PDF v prohlizeci letaku (Publitas)
-        viewers = sorted({u.split("/spreads.json")[0] for u, *_ in log if "publitas.com" in u and "spreads.json" in u})
-        for v in viewers[:3]:
-            found = []
-
-            def on_pdf(resp, found=found):
-                if "pdf" in (resp.headers.get("content-type") or "").lower():
-                    found.append(resp.url)
+    if cfg.get("leaflet"):                               # Lidl, Billa: akcni letak v PDF
+        pdeals, pseen = [], set()
+        for u, v in leaflet_pdfs(cfg["leaflet"], log):
             try:
-                page.on("response", on_pdf)
-                page.goto(v + "/", wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(3000)
-                hrefs = [h for h in page.evaluate("() => [...document.querySelectorAll('a[href]')].map(a => a.href)") if ".pdf" in h]
-                try:
-                    page.get_by_role("button", name=re.compile("Stáhnout|Download|PDF", re.I)).first.click(timeout=3000)
-                    page.wait_for_timeout(3000)
-                except Exception:
-                    pass
-                print(f"   prohlizec {v}\n      pdf odkazy: {hrefs[:3]}\n      pdf v siti: {found[:3]}")
+                print(f"   leták PDF ({v}): {u[:100]}")
+                from_pdf(u, pdeals, pseen, cfg["leaflet"], v)
             except Exception as e:
-                print(f"   prohlizec {v} chyba: {str(e)[:80]}")
-            finally:
-                page.remove_listener("response", on_pdf)
+                print(f"   PDF chyba: {str(e)[:100]}")
+        local = pathlib.Path("leaflets") / f"{name.lower()}.pdf"
+        if not pdeals and local.exists():
+            print(f"   pouzivam ulozeny PDF {local}")
+            from_pdf(str(local), pdeals, pseen, cfg["leaflet"])
+        if len(pdeals) >= 20:                            # letak je spolehlivejsi nez web -> jen letak
+            print(f"   z letaku {len(pdeals)} potravin, polozky z webu ({len(deals)}) se nepouziji")
+            deals[:] = pdeals
+        else:
+            deals += [d for d in pdeals if d["n"] not in seen]
     print(f"   JSON odpovedi: {len(log)}, z nich s produkty: {sum(1 for x in log if x[2])}")
     print(f"   vyrazeno jako nepotraviny (celkem do ted): {dropped['nepotravina']}")
     for r in rej:
@@ -457,7 +551,7 @@ def main():
         print("Data jsou cerstva, preskakuji. (--force vynuti aktualizaci)")
         return
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
         ctx = browser.new_context(locale="cs-CZ", viewport={"width": 1366, "height": 900},
                                   user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                                              "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
