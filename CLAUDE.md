@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~180 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.2** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.9** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -58,7 +58,7 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
 `{"run": ISO, "stores": {"Albert": {"status": "ok", "updated": ISO, "valid": "aktuální", "deals": [...]}, "Lidl": {...}, "Billa": {...}}, "prices": [...]}`
 - deal: `n` názov (s gramážou, ak je), `p` akciová cena, `o` pôvodná cena, `e` emoji, `v` platnosť napr. `"do 17.11."`, `img` (nepovinné)
 - `prices`: história bežných cien `{s, n, p, t}` (cena pred zľavou z letákov, drží sa 150 dní, max 4000)
-- **Albert**: z `GetLeaflets` JSON sa nájde Publitas PDF → `albert_pdf.py` (ceny font `Draft22…`, názvy `…BoldCondensed`; párovanie cien a názvov Hungarian algoritmom). Funguje, ~600–740 akcií. Cena je cena s appkou Můj Albert.
+- **Albert**: z `GetLeaflets` JSON sa nájde Publitas PDF → `albert_pdf.py` (ceny font `Draft22…`, názvy `…BoldCondensed`; párovanie cien a názvov Hungarian algoritmom). Funguje, ~600–740 akcií. Cena je cena s appkou Můj Albert. Občas zle spáruje pôvodnú cenu (napr. „Merci 250 g“ 89,9 Kč z 2 999 Kč) – appka to od v4.7 odfiltruje, ale parser treba opraviť.
 - **Lidl**: zachytávanie JSON XHR + DOM kariet, bežne ~70–80 potravín. **Posledný beh (3. 12.) dal len 6 položiek, väčšinou nepotraviny** – napr. „Dámské triko s dlouhými rukávy“ prešlo regexom `FOOD`, lebo „ruk*ávy*“ obsahuje „kávy“. Treba sprísniť filter (hranice slov) a zistiť, prečo počet klesol.
 - **Billa**: leták je Publitas s obrázkami, zatiaľ len ~7–13 produktov a pôvodné ceny sú zle spárované (napr. viac produktov s `o: 197.29`). **Nevyriešené** – treba PDF alebo inú cestu. Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 
@@ -82,7 +82,7 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
   - Úpravy: `MP.skip` (vynechané), `MP.cus` (vlastné potraviny na mieste jedla), `MP.ov` (ručne vybraný recept na jeden deň), `MP.px` (vypočítané porcie).
   - `mpSnap`/`mpStore` → uložené jedálničky (`P.plans`), stránka „Jídelníček“ (`plr`), náhľad na Domov (`hpr`).
 - Ďalšie: porovnanie cien (`cmp`), čiarový kód (`bc*`, BarcodeDetector alebo ZXing z unpkg, potom OFF API), AI zápis jedla z textu alebo fotky (`ai*`, volá Anthropic API priamo z prehliadača s kľúčom používateľa, model `claude-sonnet-5-5`), účtenky cez AI (`rc*` → `P.rcp`), animácie (`fx*`), ciele so zlatými grafmi (`gCheck`, `fxGoal`), záloha (`bkExp`/`bkImp`), pripomienky (`rmdr`).
-- Prihlásenie: `var AC={url:"",key:""}` + Supabase JS z CDN – **prázdne, nefunkčné**.
+- Prihlásenie: `var AC={url:"",key:""}` – nečinné, UI aj Supabase skript odstránené (v4.8).
 
 ## Pravidlá pre úpravy
 - Kým nie je hotové rozdelenie na moduly (krok 2 nižšie), **všetko ostáva v jednom `index.html`**. Zachovaj jeho hustý štýl (`var`, `function`, krátke názvy), edituj cielene, nerob plošný refaktoring bez dohody.
@@ -99,7 +99,7 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
 - Recepty (43) nikto nevaril, porcie sú malé (plánovač preto dáva „2,5 porce“). Nutričné hodnoty sú hrubé priemery.
 - Párovanie produktov podľa názvu sa občas mýli (na to je `NEG` a tlačidlo „vyloučit“).
 - `FBD` bežné ceny sú odhady. Presnejšie ceny prídu z `prices` histórie a z účteniek.
-- **Prihlásenie (Google/Apple/e-mail) je len atrapa** – Supabase nie je nastavený. Treba odstrániť, kým nebude skutočné.
+- Prihlásenie bolo odstránené (v4.8). Funkcie `au`/`auInit` a `var AC` ostali v kóde nečinné, kým nebude skutočný backend.
 - AI funkcie fungujú len s vlastným API kľúčom používateľa (pre bežných ľudí nepoužiteľné bez backendu).
 - Lidl je momentálne pokazený (pozri vyššie), Billa takmer chýba, chýba `manifest.webmanifest`.
 - Právne: skontrolovať podmienky obchodov, uviesť ODbL zdroj, disclaimer „nejde o zdravotné poradenstvo“.
@@ -118,14 +118,20 @@ Lokálne: `pip install playwright pdfplumber scipy numpy && playwright install c
 - **Vybrané varianty ostatných záložiek** (canvas, riadok „Ostatní záložky…“): Jídelníček **A** (`JA_Jidelnicek` – týždeň po dňoch), Kalorie **A** (`KA_Kalorie` – denník dňa), Profil **A** (`RA_Profil` – nastavenia v zozname), Nákup **A aj B** ako podzáložky (`NA_Nakup` = Seznam, `NB_Nakup` = Akce + porovnanie). Průvodce `P1`–`P5` je už prekreslený do štýlu „Spojený 1“.
 
 ### Stav implementácie dizajnu
-- **v4.3 – Domov hotový** podľa `H1_Spojeny` (`hkc()`, `hsvR()`, nový `hpr()`; veľké číslo „Snědeno dnes“ má id `dn`, kvôli zlatému cieľu `gMark`).
-- **v4.2 – základ hotový:** paleta a písma „Spojený 1“ (CSS premenné v `:root`, blok `/* ===== Vzhled „Spojený 1“ */` na konci `<style>`), čierna plávajúca navigácia s 5 záložkami (`NAVG`, `navR()`), podzáložky `#snav` (Jídelníček: Jídelníček/Vytvořit/Recepty, Nákup: Seznam/Akce/Letáky). Staré id sekcií a `go(id)` ostali.
-- Ďalej: Průvodce → Jídelníček A → Kalorie A → Nákup → Profil A → tmavý režim doladiť.
+**v4.9 – celá appka je v novom dizajne „Spojený 1“** (svetlý aj tmavý režim):
+- **Domov** (v4.3): `hkc()`, `hsvR()`, `hpr()`; veľké číslo „Snědeno dnes“ má id `dn` (zlatý cieľ `gMark`).
+- **Vytvořit = Průvodce** (v4.4): `#wz`, objekt `WZ` a funkcie `wz*` (`wzR` kreslí kroky 1–4, `wzGen` zostaví plán cez `mpGen`, `wzSave` uloží a pošle nákup do zoznamu). Pôvodné polia plánovača ostali skryté v `#mpf`, celý plán a úpravy jedál v `#wzd`.
+- **Jídelníček A** (v4.5): `plr()` – pás dní (`PLD`), karta dňa, výmena jedla (`plSw` → `plPick`, porcia sa dopočíta na rovnaké kcal), detail (`plOp`), karta nákupu, uložené plány. `plShop` pridá nákup len raz (`pl.inc`). Snapshot nákupu má aj `o` (pôvodná cena) kvôli úspore.
+- **Kalorie A** (v4.6): prepínač dňa, karta „Snědeno“ (`dbig`, `kbar`), hľadanie je stále viditeľné (`#ap`, trieda `on` zobrazí výsledky `#krs`; `op(m)`, `kOpen`, `cp`), záznamy po jedlách (`kent` → `#ke`), aktivity `#kac`. Stará tabuľka `#tb` je skrytá.
+- **Nákup** (v4.7): Seznam (`#csum` súhrn, karty po obchodoch v `#cl`, `xlAdd`, `xlRm`), Akce (2 stĺpce, `card()`, hľadanie `#q` zároveň spúšťa porovnanie cien `cmp`), Letáky (`renderL`). Nezmyselné pôvodné ceny (`o > 4× p`) appka pri načítaní zahodí.
+- **Profil A** (v4.8): čierna karta cieľa (`#pgc`), osobné údaje `#pdo` („Upravit“ → `pEd`), nastavenia ako riadky `.prl`, vybrané obchody sa ukladajú do `P.sel`, vzhľad ako segment. **Atrapa prihlásenia (Supabase) je odstránená** z UI aj CDN skript.
+- **Recepty** (v4.9): kompaktné karty v 2 stĺpcoch, detail sa rozbalí ťuknutím.
+- CSS nových obrazoviek je v `<style>` pred `.seg{display:grid;` (prefixy `wz*`, `ja*`, `k*`, `n*`, `p*`, `rc*`).
 
 ## Navrhovaný postup
 1. ~~Pridať `CLAUDE.md`~~ (hotové), nastaviť testy (Playwright) a GitHub Action na testy.
 2. Rozdeliť `index.html` na moduly (čisté ES moduly bez buildu, alebo Vite s buildom do Pages – GitHub Pages musí ostať jednoduché).
-3. Odstrániť atrapu prihlásenia a nepoužívaný `build_foods.py`; doplniť `manifest.webmanifest`, zmazať starý `update.yml` v koreni.
+3. ~~Odstrániť atrapu prihlásenia~~ (hotové v4.8), zmazať nepoužívaný `build_foods.py`; doplniť `manifest.webmanifest`, zmazať starý `update.yml` v koreni.
 4. Implementovať nový dizajn a 5 záložiek, Průvodce → Shrnutí → Nákup. Prenášať funkcie postupne, zachovať dáta v `localStorage`.
 5. Recepty s reálnymi porciami, prípadne fotkami.
 6. Opraviť Lidl, vyriešiť Billu.
