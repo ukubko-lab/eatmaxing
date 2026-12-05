@@ -152,3 +152,86 @@ test('offline: manifest je v poradku a service worker ulozi appku do cache', asy
   });
   expect(cached).toEqual(expect.arrayContaining(['/index.html', '/manifest.webmanifest', '/icon-192.png']));
 });
+
+test('jidelnicek: porce v kusech, snidane a vecere bez vareni do zasoby, rozumne vareni', async ({ page }) => {
+  await open(page);
+  // pocet jidel denne se nastavuje v profilu
+  await page.evaluate(() => { go('profile'); pMn(3); });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('em_prof')).mn)).toBe(3);
+  await page.evaluate(() => pMn(4));
+  // srozumitelne mnozstvi: kusy a lzice, gramy v zavorce
+  const t = await page.evaluate(() => [ingT('vejce', 110), ingT('chléb', 100), ingT('vloč', 60), ingT('kuř', 150), ingT('banán', 60)]);
+  expect(t[0]).toBe('2 vejce');
+  expect(t[1]).toBe('2 krajíce chleba (100 g)');
+  expect(t[2]).toBe('6 lžic ovesných vloček (60 g)');
+  expect(t[3]).toBe('150 g kuřecích prsou');
+  expect(t[4]).toBe('½ banánu');
+  // snidane ani vecere se nevari do zasoby (ck 2 = jen obedy)
+  expect(await page.evaluate(() => R0.filter(r => (r.m == 0 || r.m == 2) && r.ck == 2).map(r => r.n))).toEqual([]);
+  // tyden s varenim 2-3x tydne
+  await page.evaluate(() => go('budget'));
+  await page.locator('#snav button').nth(1).click();
+  await page.getByText('Pokračovat').click();
+  await page.getByText('2–3× týdně').click();
+  await page.getByText('Pokračovat').click();
+  await page.locator('#budget button.wzc').click();
+  await page.waitForFunction(() => window.MP && MP.px, null, { timeout: 20000 });
+  const s = await page.evaluate(() => { const sn = mpSnap('t'); return { dev: mpDev(MP), days: sn.days.map(d => d.ms.map(m => ({ m: m.m, n: m.n, cook: m.cook || '', ing: m.ing, bat: !!m.bat }))) }; });
+  expect(s.dev).toBeLessThanOrEqual(0.03);
+  for (const d of s.days) {
+    expect(d.length).toBe(4);
+    for (const m of d) {
+      // zadne nesmyslne "100 g vajec" ani "0 g"
+      for (const i of m.ing) { expect(i).not.toMatch(/\d+ g vajec|^0 /); }
+    }
+  }
+  const lunches = s.days.map(d => d.find(m => m.m == 1));
+  // obed: prvni den bloku se vari do zasoby, dalsi dny jen ohrat
+  expect(lunches[0].cook).toMatch(/^Vaříš do zásoby/);
+  expect(s.days[0].find(m => m.m == 1).bat).toBe(true);
+  expect(lunches.filter(l => /jen ohřát/.test(l.cook)).length).toBeGreaterThan(0);
+  // stejna snidane neni dva dny po sobe
+  const br = s.days.map(d => d.find(m => m.m == 0).n);
+  for (let i = 1; i < br.length; i++) expect(br[i]).not.toBe(br[i - 1]);
+});
+
+test('pruvodce: jidlo jde vymenit za jine z nabidky nebo odebrat, ovoce jen cele kusy', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { go('budget'); wzD(7); });
+  await page.locator('#snav button').nth(1).click();
+  await page.getByText('Pokračovat').click();
+  await page.getByText('2–3× týdně').click();
+  await page.getByText('Pokračovat').click();
+  await page.locator('#budget button.wzc').click();
+  await page.waitForFunction(() => window.MP && MP.px, null, { timeout: 20000 });
+  const rows = page.locator('#wzed .hpr');
+  await expect(rows).toHaveCount(4);
+  // vymenit snidani za jinou z nabidky
+  const before = await rows.nth(0).locator('.mn').innerText();
+  await rows.nth(0).locator('button[aria-label="Vyměnit jídlo"]').click();
+  const opt = page.locator('#wzed .jao');
+  expect(await opt.count()).toBeGreaterThan(2);
+  const chosen = (await opt.nth(1).locator('span').first().innerText()).trim();
+  await opt.nth(1).click();
+  await expect(rows.nth(0).locator('.mn')).toHaveText(chosen);
+  expect(chosen).not.toBe(before);
+  // obed vareny do zasoby se vymeni pro cele vareni
+  await rows.nth(1).locator('button[aria-label="Vyměnit jídlo"]').click();
+  const lunch = (await page.locator('#wzed .jao').first().locator('span').first().innerText()).trim();
+  await page.locator('#wzed .jao').first().click();
+  await page.locator('.jas button').nth(1).click();
+  await expect(page.locator('#wzed .hpr').nth(1).locator('.mn')).toHaveText(lunch);
+  // odebrat vecere -> zbytek dne se dopocita na kalorie
+  await page.locator('#wzed .hpr').nth(3).locator('button[aria-label="Odebrat jídlo"]').click();
+  await expect(page.locator('#wzed .hpr').nth(3)).toContainText('Vynecháno');
+  const st = await page.evaluate(() => { const d = mpDays2(MP)[1]; return { k: d.k, g: d.g, dev: mpDev(MP) }; });
+  expect(Math.abs(st.k - st.g) / st.g).toBeLessThanOrEqual(0.03);
+  // ulozeny plan obsahuje zmeny
+  await page.getByText('Uložit a nakoupit').click();
+  await page.waitForTimeout(800);
+  const pl = await page.evaluate(() => plA().days.map(d => d.ms.map(m => ({ n: m.n, ing: m.ing }))));
+  expect(pl[0][0].n).toBe(chosen.replace(/^\S+\s/, ''));
+  expect(pl[1].length).toBe(3);
+  // zadne pul banany, jablka, pomerance ani rajcata
+  for (const d of pl) for (const m of d) for (const i of m.ing) expect(i).not.toMatch(/[¼½¾]\s*(banán|jablk|pomeranč|rajč)/);
+});

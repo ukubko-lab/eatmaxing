@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.10** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.12** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -84,13 +84,17 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - `localStorage`: `em_prof` (= objekt `P`, profil a takmer všetky nastavenia), `bh_log` (= `DL`, denník kalórií po dňoch), `em_theme`, `em_ai_key` (vlastný Anthropic API kľúč používateľa).
 - `P` obsahuje okrem iného: `sex, age, h, w, act, goal, bud, al` (alergie), `fv` (obľúbené), `sv` (úspory), `wh` (váha), `rc` (nedávne), `qm` (rýchle jedlá), `own` (vlastné jedlá), `plans` + `planA` (uložené jedálničky), `mp`/`mpl` (aktuálny plán), `pan` (zásoby doma), `rp` (vlastné ceny), `rph` (naučené bežné ceny), `rcp` (účtenky), `bl` (vylúčené produkty), `xl`/`ck` (položky zoznamu mimo letákov, odškrtnuté), `ap`/`ad` (plán aktivít), `gclk` (kliknuté ciele).
 - `D` = aktuálne akcie, `cart` = nákupný zoznam (index do `D` → počet).
-- Recepty: `R0` (43 základných) + vlastné jedlá → `R` (`rbR()`). Recept: `{m: 0 raňajky|1 obed|2 večera|3 svačina, n, e, p: "N porce · …", i: [{k:[kľúč], a: gramy, ks?, t: text}], s: kroky, f?: kus/ovocie, fix?, own?, nut?, xc?}`.
+- Recepty (v4.11, ~45, všetky na **1 porciu**): zapisujú sa krátko `{m, m2?, ck, tm, n, e, i:[["kľúč", gramy, "vlastný názov v 2. páde"?]], s:[kroky]}`, ovocie `{m:3, f:1}`; `mkR()` ich prevedie na plný tvar (`nw:1`) → `R0`, + vlastné jedlá → `R` (`rbR()`). `m` = 0 raňajky|1 obed|2 večera|3 svačina, `m2` = aj iný typ jedla, `ck` = 0 bez varenia, 1 rýchle/čerstvé, **2 varenie do zásoby (len obedy, vydrží 3 dni)**, `tm` minúty. Starý formát (`p: "N porce"`, `i:[{k,a,t}]`) ostáva pre vlastné jedlá.
+- **Množstvá pre ľudí**: `UN[kľúč] = [g na kus, krok, gramy v zátvorke?, 1, 2–4, 5+, zlomok]` (vajcia, krajíce chleba, lyžice vločiek/oleja, plátky šunky, banány…), `GN` názvy v 2. páde pre gramy, `ingT()` text („2 vejce“, „3 krajíce chleba (150 g)“, „150 g kuřecích prsou“), `mpAm(r,x)` zaokrúhlené množstvá porcie (kcal sa počítajú z nich – `mpKc`).
 - Suroviny: `N[kľúč] = [kcal,b,t,s]` na 100 g, `LB` názvy, `FB` vláknina, `FBD` záložné bežné ceny (odhady), `NEG[kľúč]` regex vylúčení (aby „smetana“ nenašla smotanový jogurt), `CT` kategórie a diéta.
 - Ceny receptu: `rc(r)` = najlacnejší produkt na surovinu podľa ceny za gram (akcia → vlastná cena → účtenka → história → odhad), `rn(r)` = výživa na porciu.
 - Kalórie: `cg()` cieľ (Mifflin–St Jeor × aktivita, −500 / +300 podľa cieľa), `G` = cieľ, `protT()` cieľ bielkovín (1,4 / 1,8 g/kg), `bn()` spálené aktivity, `dayBurn()` vrátane plánovaných aktivít, `AT` = 103 aktivít (MET).
 - **Plánovač jedálnička** (`mp*`):
-  - `mpBuild(I)`: výber receptov podľa skóre (cena, zdieľanie surovín v balení, pestrosť, vlastné jedlá s bonusom), potom zmenšovanie pod rozpočet.
-  - `mpFit(M)`: **dopočet porcií na každý deň** (uvarené jedlá 0,5–2,5 porcie podľa podielu jedla dňa, ovocie celé kusy) → každý deň ±3 % cieľa kcal.
+  - Počet jedál denne je v Profile (`P.mn`, `pMn()`, sloty `msl(M)` / `MPS`: 4 = raňajky, obed, svačina, večera). Průvodce krok 3 ho len zobrazí.
+  - **Úprava jedál v Průvodcovi (v4.12, krok 4)**: `wzEd(sn)` = pás dní + karta dňa `#wzed`; každé jedlo ⇄ vymeniť (`wzSwO` → ponuka `wzOp`, výber `wzPk`) alebo ✕ odobrať (`wzRm` = `MP.skip`, späť `wzRs`). Čerstvé jedlo sa zmení len v ten deň (`MP.dv`), obed varený do zásoby pre celé varenie (riadok bloku + `dv`); vynechaný obed v bloku dostane `MP.ov` („Uvař dnes“). Ovocie, paradajky a mozzarella sú v `UN` len celé kusy (krok 1), zelenina vo „Vaříš do zásoby“ sa zaokrúhli na celé kusy.
+  - `mpBuild(I)`: dni sa rozdelia na bloky podľa varenia (1× / 2–3× / každý deň). **Obed** v bloku ≥ 2 dni je varenie do zásoby (`ck 2`), pri bloku ≥ 4 dni striedavo 2 jedlá (druhé v `MP.dv`). **Raňajky, svačiny, večere** sú každý deň čerstvé (nie `ck 2`) a vyberajú sa po dňoch (`MP.dv["deň_slot"]`). Pravidlá pestrosti `ok()`: rovnaké jedlo nie 2 dni po sebe (pri ≥ 5 dňoch ani ob deň), max `MX`× za plán, obedy vedľa seba nie z rovnakej hlavnej suroviny (prvá surovina receptu). Skóre: cena, zdieľanie surovín v balení, pestrosť, vlastné jedlá s bonusom; potom zmenšovanie pod rozpočet (`shrink`, rešpektuje `ok()`). `mpE(M,K,e)` = jedlo dňa (`ov` > `dv` > riadok bloku).
+  - `mpFit(M)`: **dopočet porcií na každý deň** (0,5–2,5 porcie po 0,05, ovocie celé kusy, kcal zo zaokrúhlených množstiev) → každý deň ±1 % cieľa kcal (test povolí 3 %).
+  - `mpSnap`: texty varenia „Uvař dnes“ / „Vaříš do zásoby na dny 1–3“ (+ `bat` = koľko surovín uvariť celkom, `mpBat`) / „Uvařeno v den 1, jen ohřát“; Jídelníček (`plr`) to ukazuje v rámčeku „Dnes vaříš do zásoby“.
   - `mpPack(M)`: nákup v celých baleniach. `mpChk` = karta „Kontrola jídelníčku“. `mpRec`/`mpEst` = odporúčaný rozpočet.
   - Úpravy: `MP.skip` (vynechané), `MP.cus` (vlastné potraviny na mieste jedla), `MP.ov` (ručne vybraný recept na jeden deň), `MP.px` (vypočítané porcie).
   - `mpSnap`/`mpStore` → uložené jedálničky (`P.plans`), stránka „Jídelníček“ (`plr`), náhľad na Domov (`hpr`).
@@ -108,7 +112,7 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 
 ## Známe problémy a obmedzenia
 - **Kód je jeden veľký súbor**, do ktorého sa funkcie pridávali záplatami. Treba ho rozdeliť na moduly.
-- Recepty (43) nikto nevaril, porcie sú malé (plánovač preto dáva „2,5 porce“). Nutričné hodnoty sú hrubé priemery.
+- Recepty (v4.11) majú reálne porcie na 1 osobu, ale nikto ich zatiaľ nevaril. Nutričné hodnoty sú hrubé priemery. Malé suroviny (med, orechy) sa kupujú v celom balení, takže nákup môže vyzerať drahší, než je spotreba.
 - Párovanie produktov podľa názvu sa občas mýli (na to je `NEG` a tlačidlo „vyloučit“).
 - `FBD` bežné ceny sú odhady. Presnejšie ceny prídu z `prices` histórie a z účteniek.
 - Prihlásenie bolo odstránené (v4.8). Funkcie `au`/`auInit` a `var AC` ostali v kóde nečinné, kým nebude skutočný backend.
@@ -145,6 +149,6 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 2. Rozdeliť `index.html` na moduly (čisté ES moduly bez buildu, alebo Vite s buildom do Pages – GitHub Pages musí ostať jednoduché).
 3. ~~Odstrániť atrapu prihlásenia~~ (hotové v4.8), ~~doplniť `manifest.webmanifest`~~ (v4.10); zmazať nepoužívaný `build_foods.py` a starý `update.yml` v koreni.
 4. Implementovať nový dizajn a 5 záložiek, Průvodce → Shrnutí → Nákup. Prenášať funkcie postupne, zachovať dáta v `localStorage`.
-5. Recepty s reálnymi porciami, prípadne fotkami.
+5. ~~Recepty s reálnymi porciami~~ (v4.11), prípadne fotky.
 6. ~~Opraviť Lidl, vyriešiť Billu~~ (v4.10, PDF letáky). Ďalej: obrázky produktov, presnejšie kategórie.
 7. Test s 5–10 ľuďmi, až potom backend (účty, synchronizácia, AI bez vlastného kľúča).
