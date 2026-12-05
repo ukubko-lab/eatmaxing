@@ -118,6 +118,7 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 .jar{gap:10px}.jah+.jar{border-top:0}
 .jan{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none!important;border:0;padding:0!important;margin:0!important;width:auto!important;text-align:left;color:var(--tx);cursor:pointer;font:inherit}
 .jan .mn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.jaq{font-size:12px;color:var(--mu)}
+#wzed .mn{white-space:normal}#wzed .jsw{width:34px!important;height:34px}#wzed .hpr{gap:6px}
 .jsw{width:36px!important;height:36px;border-radius:18px;border:0;background:var(--bg);color:var(--tx);display:flex;align-items:center;justify-content:center;flex:none;padding:0!important;margin:0!important;cursor:pointer}.jsw.on{background:var(--ac);color:var(--bg)}
 .jax{background:var(--bg);border-radius:18px;padding:12px 14px;margin:0 0 8px;font-size:14px}.jax ul,.jax ol{margin:4px 0 8px;padding-left:20px}
 .jao .sub{white-space:nowrap;flex:none;margin:0}.jao{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%!important;margin:6px 0 0!important;padding:10px 12px!important;border-radius:14px;border:0;background:var(--card)!important;color:var(--tx)!important;font:inherit;font-size:14px;text-align:left;cursor:pointer}
@@ -241,7 +242,7 @@ nav#nav button{position:relative}nav#nav button:not(.on) .nb{position:absolute;t
 <div id="wz3x"><details class="acc" style="margin-top:12px" id="owd" ontoggle="if(this.open)owr()"><summary>⭐ Moje jídla, na která jsem zvyklý</summary><div class="in"><div class="sub" style="margin-bottom:8px">Přidej jídla, která běžně jíš. Plánovač je bude do jídelníčku zařazovat a spočítá jejich cenu i kalorie.</div><div id="owl"></div><div id="owf"></div></div></details>
 <details class="acc" style="margin-top:12px" id="igd" ontoggle="if(this.open)igr()"><summary>🧺 Suroviny: co mám doma, ceny a párování</summary><div class="in"><div class="sub" style="margin-bottom:8px">🏠 = mám doma (nekupuje se a plánovač to rád použije). U každé suroviny vidíš, který produkt appka vybrala; nevhodný vyloučíš, u běžné ceny můžeš zadat svoji.</div><input id="igq" placeholder="Hledat surovinu…" oninput="igr()" style="width:100%;margin-bottom:8px"><ul class="list" id="igl"></ul></div></details>
 </div>
-<details class="acc" id="wzd" style="margin-top:12px"><summary>Celý jídelníček a úpravy jídel</summary><div class="in"><div id="mpo"></div></div></details>
+<details class="acc" id="wzd" style="margin-top:12px"><summary>Všechny dny podrobně</summary><div class="in"><div id="mpo"></div></div></details>
 <div id="wz4x">
 <details class="acc" style="margin-top:14px"><summary>Rychlý nákup podle částky</summary><div class="in"><div class="row"><span>Rozpočet (Kč):</span> <input id="bk" type="number" value="300" min="50" step="10" style="width:110px"> <button class="btn" onclick="plan()">Navrhnout nákup</button></div><div id="bo" style="margin-top:14px"></div></div></details></div>
 </section>
@@ -307,10 +308,10 @@ var D=[
 var MS=[["Snídaně","🌅"],["Oběd","🍲"],["Večeře","🌙"],["Svačiny","🍎"]],MC=["#ffe2a8","#c9ecc1","#cfd9ff","#ffd0dc"];
 /* Jednotky pro srozumitelne porce: [g na jednotku, krok, ukazat gramy, 1, 2-4, 5+, zlomek] */
 var UN={"vejce":[55,1,0,"vejce","vejce","vajec","vejce"],"rohl":[50,1,0,"rohlík","rohlíky","rohlíků","rohlíku"],"chléb":[50,1,1,"krajíc chleba","krajíce chleba","krajíců chleba","krajíce chleba"],
-"banán":[120,.5,0,"banán","banány","banánů","banánu"],"jabl":[150,.5,0,"jablko","jablka","jablek","jablka"],"pomeranč":[180,.5,0,"pomeranč","pomeranče","pomerančů","pomeranče"],
-"rajč":[100,.5,0,"rajče","rajčata","rajčat","rajčete"],"paprik":[150,.5,0,"paprika","papriky","paprik","papriky"],"okurk":[300,.25,1,"salátová okurka","salátové okurky","salátových okurek","salátové okurky"],
+"banán":[120,1,0,"banán","banány","banánů","banánu"],"jabl":[150,1,0,"jablko","jablka","jablek","jablka"],"pomeranč":[180,1,0,"pomeranč","pomeranče","pomerančů","pomeranče"],
+"rajč":[100,1,0,"rajče","rajčata","rajčat","rajčete"],"paprik":[150,.5,0,"paprika","papriky","paprik","papriky"],"okurk":[300,.25,1,"salátová okurka","salátové okurky","salátových okurek","salátové okurky"],
 "cibul":[100,.25,0,"cibule","cibule","cibulí","cibule"],"mrkev":[80,.5,0,"mrkev","mrkve","mrkví","mrkve"],"cuket":[300,.25,1,"cuketa","cukety","cuket","cukety"],
-"jogurt":[150,.5,1,"kelímek bílého jogurtu","kelímky bílého jogurtu","kelímků bílého jogurtu","kelímku bílého jogurtu"],"mozzarell":[125,.5,0,"mozzarella","mozzarelly","mozzarell","mozzarelly"],
+"jogurt":[150,.5,1,"kelímek bílého jogurtu","kelímky bílého jogurtu","kelímků bílého jogurtu","kelímku bílého jogurtu"],"mozzarell":[125,1,0,"mozzarella","mozzarelly","mozzarell","mozzarelly"],
 "šunk":[20,1,1,"plátek šunky","plátky šunky","plátků šunky","plátku šunky"],"eidam":[20,1,1,"plátek sýra","plátky sýra","plátků sýra","plátku sýra"],
 "vloč":[10,1,1,"lžíce ovesných vloček","lžíce ovesných vloček","lžic ovesných vloček","lžíce ovesných vloček"],"olej":[10,.5,0,"lžíce oleje","lžíce oleje","lžic oleje","lžíce oleje"],
 "másl":[5,1,1,"lžička másla","lžičky másla","lžiček másla","lžičky másla"],"med":[7,1,0,"lžička medu","lžičky medu","lžiček medu","lžičky medu"],
@@ -578,7 +579,7 @@ function wzAl(k){k=decodeURIComponent(k);P.al=P.al||[];var i=P.al.indexOf(k);if(
 function wzPan(k){k=decodeURIComponent(k);P.pan=P.pan||[];var i=P.pan.indexOf(k);if(i>-1)P.pan.splice(i,1);else P.pan.push(k);sp();wzR()}
 function wzPanK(){var u={},c={};R.forEach(function(r){r.i.forEach(function(g){var k=g.k[0];c[k]=(c[k]||0)+1})});var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}).slice(0,10);(P.pan||[]).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k)});return ks}
 function wzLb(k){var l=LB[k]||k;return l.charAt(0).toUpperCase()+l.slice(1)}
-function wzGen(){$("mpk").checked=true;var I=mpIn(),pc={};R.forEach(function(r,k){pc[k]=rc(r)});MPQUIET=1;
+function wzGen(){WZD=0;WZW=null;$("mpk").checked=true;var I=mpIn(),pc={};R.forEach(function(r,k){pc[k]=rc(r)});MPQUIET=1;
  if(WZ.cheap){var Q=mpRec(I,pc);$("mpb").value=Math.ceil(Q.rec);mpGen(Math.round(Q.bx),Q.sh)}else{$("mpb").value=WZ.bu||700;mpGen()}
  MPQUIET=0;if(MP){MP.start=wzStart();mpSave();mpDraw()}WZ.s=4;wzR();window.scrollTo(0,0);fxText("Jídelníček hotový",innerWidth/2,innerHeight*.4);fxBurst(innerWidth/2,innerHeight*.4,18,["#111","#2F6FEB","#E8833A","#BDBDB8"])}
 function wzSave(){if(!MP||!MP.blocks)return;var a=mpAdd(MP.start||TD,0),z=mpAdd(MP.start||TD,MP.dn-1),df=function(k){return +k.slice(8,10)+". "+(+k.slice(5,7))+"."};var sn=mpSnap("Jídelníček "+df(a)+"–"+df(z));P.plans=P.plans||[];P.plans.unshift(sn);P.plans=P.plans.slice(0,20);P.planA=sn.id;sp();hpr();plShop(sn.id)}
@@ -603,10 +604,34 @@ function wzR(){var el=$("wz");if(!el)return;if(!WZ.s)WZ.s=MP&&MP.blocks?4:1;var 
   var wk=[],d0=0;MP.blocks.forEach(function(B){var nm=[];B.row.forEach(function(e,j){if(e&&msl(MP)[j]!=0&&msl(MP)[j]!=3)nm.push(R[e.k].n)});var a=new Date(mpAdd(MP.start,d0)+"T12:00"),z=new Date(mpAdd(MP.start,d0+B.len-1)+"T12:00"),f=function(x){var t=x.toLocaleDateString("cs-CZ",{weekday:"short"});return t.charAt(0).toUpperCase()+t.slice(1)};wk.push([B.len>1?f(a)+"–"+f(z):f(a),nm.join(" · ")||"—"]);d0+=B.len});
   h=wzPg(4)+'<h1 class="wzh">Jídelníček je hotový</h1><div class="card wzs"><div class="wzkr"><b>Kalorie každý den</b><span class="sub" style="margin:0">cíl '+nk(G)+' · ±'+Math.max(1,Math.round(dev*100))+' %</span></div><div class="wzch" style="grid-template-columns:repeat('+dd.length+',minmax(0,1fr))">'+dd.map(function(d){return '<i style="height:'+Math.max(10,Math.round(18+56*(d.k-lo)/Math.max(1,mx-lo)))+'px'+(d.g>G?';background:var(--pb)':'')+'" title="'+nk(d.k)+' kcal"></i>'}).join("")+'</div><div class="wzdl" style="grid-template-columns:repeat('+dd.length+',minmax(0,1fr))">'+dd.map(function(d){var t=new Date(d.dt+"T12:00").toLocaleDateString("cs-CZ",{weekday:"short"});return '<span>'+t.charAt(0).toUpperCase()+t.slice(1,2)+'</span>'}).join("")+'</div><div class="sub" style="margin:0">'+(dd.some(function(d){return d.g>G})?'<span class="dot" style="background:var(--pb)"></span>Ve dnech s plánovaným pohybem je víc jídla. ':'')+'Bílkoviny v průměru '+pr+' g.</div></div>'+
   '<div class="wz3">'+[["Nákup",kc(Math.round(pk.total))],["Ušetříš",kc(Math.round(svd))],["Vaření",MP.blocks.length+"×"]].map(function(x){return '<div class="card"><div class="sub" style="margin:0;font-size:12px">'+x[0]+'</div><b>'+x[1]+'</b></div>'}).join("")+'</div>'+
-  '<div class="card wzw">'+wk.map(function(w){return '<div><span>'+w[0]+'</span><b>'+w[1]+'</b></div>'}).join("")+'</div><a href="#" class="wza" onclick="var d=$(\'wzd\');d.open=true;d.scrollIntoView({behavior:\'smooth\'});return false">Zobrazit celý jídelníček a upravit jídla</a>'+
+  wzEd(sn)+
   '<div class="row wzf"><button class="btn" onclick="wzSave()">Uložit a nakoupit</button><button class="ib wzre" aria-label="Vytvořit znovu" onclick="wzS(1)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button></div>'}
  el.innerHTML=h}
 function wzD(v){wzSet("dn",v)}
+/* uprava jidel v pruvodci (krok 4): vymenit, odebrat, vratit */
+var WZD=0,WZW=null,WZO=[];
+function wzDay(i){WZD=i;WZW=null;wzR()}
+function wzSwO(K){WZW=WZW==K?null:K;wzR()}
+function wzBl(d){var d0=0;for(var b=0;b<MP.blocks.length;b++){var B=MP.blocks[b];if(d<d0+B.len)return{b:b,B:B,d0:d0};d0+=B.len}return{b:0,B:MP.blocks[0],d0:0}}
+function wzBt(d,j){return wzBl(d).B.len>1&&msl(MP)[j]==1}
+function wzEd(sn){var n=sn.days.length,di=Math.min(WZD,n-1),sl=msl(MP),w=wzBl(di),dd=sn.days[di],tk=0,mi=0,h;dd.ms.forEach(function(m){tk+=m.kcal});
+ h='<div class="wzl">Uprav jídla <span class="sub" style="font-weight:400">– vyměň nebo odeber, co nechceš</span></div><div class="jas">'+sn.days.map(function(x,i){var t=plWd(x.dt);return '<button class="'+(i==di?'on':'')+'" onclick="wzDay('+i+')" aria-label="'+plWd(x.dt,1)+'"><span>'+t.slice(0,2)+'</span><b>'+(+x.dt.slice(8,10))+'</b></button>'}).join("")+'</div>';
+ h+='<div class="card jad" id="wzed"><div class="jah"><b>'+plWd(dd.dt,1)+'</b><span><b>'+nk(tk)+'</b> / '+nk(dd.g)+' kcal</span></div>';
+ w.B.row.forEach(function(e,j){if(!e)return;var K=di+"_"+j,m=sl[j],sk=MP.skip&&MP.skip[K],ms=sk&&!(MP.cus&&MP.cus[K])?null:dd.ms[mi++],r;
+  if(!ms)r='<div class="hpr jar wzx0"><span class="ml">'+MS[m][0]+'</span><span class="jan"><span class="mn" style="color:var(--mu)">Vynecháno</span><span class="jaq">Ostatní jídla dne se dopočítají na kalorie.</span></span><button class="jsw'+(WZW==K?' on':'')+'" aria-label="Vybrat jiné jídlo" onclick="wzSwO(\''+K+'\')">＋</button><button class="jsw" aria-label="Vrátit jídlo" onclick="wzRs('+di+','+j+')">↩</button></div>';
+  else r='<div class="hpr jar"><span class="ml">'+MS[m][0]+'</span><span class="jan"><span class="mn">'+ms.e+' '+ms.n+'</span><span class="jaq">'+ms.q+(ms.cook?' · '+ms.cook.replace(/^Uvařeno v den (\d+), jen ohřát/,"uvařeno v den $1").replace(/^Vaříš/,"vaříš").replace(/^Uvař/,"uvař"):'')+'</span></span><span class="mk">'+nk(ms.kcal)+'</span><button class="jsw'+(WZW==K?' on':'')+'" aria-label="Vyměnit jídlo" onclick="wzSwO(\''+K+'\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button><button class="jsw" aria-label="Odebrat jídlo" onclick="wzRm('+di+','+j+')">✕</button></div>';
+  if(WZW==K)r+=wzOp(K,m,ms);h+=r});
+ return h+'</div>'}
+function wzOp(K,m,ms){var d=+K.split("_")[0],j=+K.split("_")[1],w=wzBl(d),bt=wzBt(d,j)&&ms,pc={},cur=ms&&!ms.cu?ms.n:"";R.forEach(function(z,i){pc[i]=rc(z)});
+ WZO=mpOpt(m,pc,bt?"b":(m==1&&w.B.len==1?null:"f")).filter(function(z,i,A){return R[z.k].n!=cur&&A.findIndex(function(y){return y.k==z.k})==i}).sort(function(a,b){return(R[b.k].own?1:0)-(R[a.k].own?1:0)||a.c/Math.max(a.kc,1)-b.c/Math.max(b.kc,1)}).slice(0,12);
+ return '<div class="jax"><b>'+(ms?'Vyměnit za':'Vybrat jídlo')+'</b><div class="sub" style="margin:2px 0 0">'+(bt?'Oběd se vaří do zásoby – změní se pro celé vaření (dny '+(w.d0+1)+'–'+(w.d0+w.B.len)+').':'Porce se dopočítá, aby den seděl na kalorie.')+'</div>'+
+  (WZO.length?WZO.map(function(z,i){var rr=R[z.k],po=rr.p.match(/(\d+) porc/);po=po?+po[1]:1;return '<button class="jao" onclick="wzPk(\''+K+'\','+i+')"><span>'+rr.e+' '+rr.n+(rr.own?' <span class="sub">· moje</span>':'')+'</span><span class="sub">'+kc((pc[z.k].c+(rr.xc||0))/po)+'/porce</span></button>'}).join(""):'<div class="sub">Pro toto jídlo teď nemám jinou možnost.</div>')+'</div>'}
+function wzPk(K,i){var o=WZO[i];if(!o||!MP)return;var M=MP,d=+K.split("_")[0],j=+K.split("_")[1],w=wzBl(d),ne={k:o.k,x:o.x,pw:o.pw};M.dv=M.dv||{};M.skip=M.skip||{};M.ov=M.ov||{};
+ if(wzBt(d,j)&&!M.skip[K]&&!M.ov[K]){var old=mpE(M,K,w.B.row[j]).k;for(var q=0;q<w.B.len;q++){var K2=(w.d0+q)+"_"+j;if(!M.ov[K2]&&M.dv[K2]&&M.dv[K2].k==old)M.dv[K2]=ne}if(w.B.row[j].k==old)w.B.row[j]=ne}
+ else{var sk=M.skip[K];delete M.skip[K];if(M.cus)delete M.cus[K];delete M.ov[K];if(wzBt(d,j)&&sk)M.ov[K]=ne;else M.dv[K]=ne}
+ WZW=null;M.dirty=1;mpSave();try{mpDraw()}catch(e){}wzR();var dd=mpDays2(M)[d];if(dd)fxText("✓ "+nk(dd.k)+" z "+nk(dd.g)+" kcal",innerWidth/2,innerHeight*.45)}
+function wzRm(d,j){mpRm(d,j);WZW=null;wzR()}
+function wzRs(d,j){mpRs(d,j);WZW=null;wzR()}
 function wzN(v){wzSet("n",v)}
 function go(s){cur=s;try{kd()}catch(e){}draw();if(s=="plans")plr();if(s=="budget"){var od=$("owd");if(od&&od.open)owr();wzR()}window.scrollTo(0,0)}
 function draw(){
@@ -643,7 +668,7 @@ function plan(){var lim=+$("bk").value,tot=0,pk=[];
  $("bo").innerHTML=pk.length?'<div class="card"><b>Vejde se '+pk.length+' recept'+(pk.length>1?(pk.length<5?'y':'ů'):'')+' za '+kc(tot)+' z '+kc(lim)+'</b><ul class="list">'+pk.map(function(k){return '<li><span>'+R[k].e+' '+R[k].n+'</span></li>'}).join("")+'</ul><button class="btn sm" onclick="pk.forEach(ar)">+ Vše na seznam</button></div>':'<p class="sub">Za tuto částku se nic nevejde, zkus víc.</p>';
  window.pk=pk}
 
-var APPV="4.11";
+var APPV="4.12";
 function protT(){return Math.round(P.w*(P.goal==0?1.4:1.8))}
 
 
@@ -794,12 +819,12 @@ function mpMs(e,x,m){var r=R[e.k],i=mpInfo(e,x),po=r.p.match(/(\d+) porc/);po=po
 function mpBat(M,b,j){var d0=0;for(var i=0;i<b;i++)d0+=M.blocks[i].len;var B=M.blocks[b],G2={},o=[];
  for(var q=0;q<B.len;q++){var K=(d0+q)+"_"+j;if(M.skip&&M.skip[K])continue;var e=mpE(M,K,B.row[j]);if(!e)continue;(G2[e.k]=G2[e.k]||{k:e.k,d:[],x:[]}).d.push(d0+q);G2[e.k].x.push(mpX(M,d0+q,j,e))}
  Object.keys(G2).forEach(function(k){var g=G2[k],r=R[k],sum=null;g.x.forEach(function(x){var a=r.nw?mpAm(r,x):null;if(!a)return;if(!sum)sum=a.map(function(z){return 0});a.forEach(function(z,ii){sum[ii]+=z.g})});
-  g.ing=sum?r.i.map(function(it,ii){return it.k[0]=='chléb'||it.k[0]=='rohl'?'':ingT(it.k[0],it.ks?Math.round(sum[ii]/55):sum[ii],it.n,it.ks)}).filter(function(t){return t}):r.i.map(function(it){return it.t});o.push(g)});return o}
+  g.ing=sum?r.i.map(function(it,ii){var u0=UN[it.k[0]],sg=sum[ii];if(u0&&!it.n&&!it.ks&&u0[0]>=80)sg=Math.max(1,Math.round(sg/u0[0]))*u0[0];return it.k[0]=='chléb'||it.k[0]=='rohl'?'':ingT(it.k[0],it.ks?Math.round(sg/55):sg,it.n,it.ks)}).filter(function(t){return t}):r.i.map(function(it){return it.t});o.push(g)});return o}
 function mpSnap(name){var M=MP,sl=msl(M),days=[],d=0;mpFit(M);
  M.blocks.forEach(function(B,b){var BT={};for(var q=0;q<B.len;q++,d++){var ms=[];B.row.forEach(function(e,j){if(!e)return;var K=d+"_"+j,m=sl[j];e=mpE(M,K,e);var ovr=M.ov&&M.ov[K];
    if(M.skip[K]){var cu=(M.cus||{})[K];cu=cu?(Array.isArray(cu)?cu:[cu]):[];if(cu.length){var t={kcal:0,b:0,t:0,s:0,f:0};cu.forEach(function(x){for(var z in t)t[z]+=x[z]||0});ms.push(Object.assign({m:m,n:cu.map(function(x){return x.n}).join(", "),e:"🍽️",q:cu.map(function(x){return Math.round(x.g)+" g"}).join(" + "),c:0,ing:cu.map(function(x){return Math.round(x.g)+" g "+x.n}),st:[],cu:1,it:cu},t))}return}
    var x=mpX(M,d,j,e),it=mpMs(e,x,m),bat=B.len>1&&!ovr&&(M.v2?m==1:1);
-   if(M.v2&&m==1&&B.len==1&&!ovr&&R[e.k].ck==2)it.cook="Uvař dnes";
+   if(M.v2&&m==1&&(B.len==1||ovr)&&R[e.k].ck==2)it.cook="Uvař dnes";
    if(bat){var bb=BT[j]||(BT[j]=mpBat(M,b,j)),g=bb.filter(function(z){return z.d.indexOf(d)>-1})[0];
     if(g){var a0=bb[0].d[0],ld=0;bb.forEach(function(z){ld=Math.max(ld,z.d[z.d.length-1])});
      it.cook=d==a0?"Vaříš do zásoby na dny "+(a0+1)+"–"+(ld+1):"Uvařeno v den "+(a0+1)+", jen ohřát";

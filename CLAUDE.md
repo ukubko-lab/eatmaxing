@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.11** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.12** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -91,6 +91,7 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Kalórie: `cg()` cieľ (Mifflin–St Jeor × aktivita, −500 / +300 podľa cieľa), `G` = cieľ, `protT()` cieľ bielkovín (1,4 / 1,8 g/kg), `bn()` spálené aktivity, `dayBurn()` vrátane plánovaných aktivít, `AT` = 103 aktivít (MET).
 - **Plánovač jedálnička** (`mp*`):
   - Počet jedál denne je v Profile (`P.mn`, `pMn()`, sloty `msl(M)` / `MPS`: 4 = raňajky, obed, svačina, večera). Průvodce krok 3 ho len zobrazí.
+  - **Úprava jedál v Průvodcovi (v4.12, krok 4)**: `wzEd(sn)` = pás dní + karta dňa `#wzed`; každé jedlo ⇄ vymeniť (`wzSwO` → ponuka `wzOp`, výber `wzPk`) alebo ✕ odobrať (`wzRm` = `MP.skip`, späť `wzRs`). Čerstvé jedlo sa zmení len v ten deň (`MP.dv`), obed varený do zásoby pre celé varenie (riadok bloku + `dv`); vynechaný obed v bloku dostane `MP.ov` („Uvař dnes“). Ovocie, paradajky a mozzarella sú v `UN` len celé kusy (krok 1), zelenina vo „Vaříš do zásoby“ sa zaokrúhli na celé kusy.
   - `mpBuild(I)`: dni sa rozdelia na bloky podľa varenia (1× / 2–3× / každý deň). **Obed** v bloku ≥ 2 dni je varenie do zásoby (`ck 2`), pri bloku ≥ 4 dni striedavo 2 jedlá (druhé v `MP.dv`). **Raňajky, svačiny, večere** sú každý deň čerstvé (nie `ck 2`) a vyberajú sa po dňoch (`MP.dv["deň_slot"]`). Pravidlá pestrosti `ok()`: rovnaké jedlo nie 2 dni po sebe (pri ≥ 5 dňoch ani ob deň), max `MX`× za plán, obedy vedľa seba nie z rovnakej hlavnej suroviny (prvá surovina receptu). Skóre: cena, zdieľanie surovín v balení, pestrosť, vlastné jedlá s bonusom; potom zmenšovanie pod rozpočet (`shrink`, rešpektuje `ok()`). `mpE(M,K,e)` = jedlo dňa (`ov` > `dv` > riadok bloku).
   - `mpFit(M)`: **dopočet porcií na každý deň** (0,5–2,5 porcie po 0,05, ovocie celé kusy, kcal zo zaokrúhlených množstiev) → každý deň ±1 % cieľa kcal (test povolí 3 %).
   - `mpSnap`: texty varenia „Uvař dnes“ / „Vaříš do zásoby na dny 1–3“ (+ `bat` = koľko surovín uvariť celkom, `mpBat`) / „Uvařeno v den 1, jen ohřát“; Jídelníček (`plr`) to ukazuje v rámčeku „Dnes vaříš do zásoby“.

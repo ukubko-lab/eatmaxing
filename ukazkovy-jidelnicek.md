@@ -3,32 +3,32 @@
 Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim „co nejlevněji, ať sedí kalorie“ · nákup podle akcí z letáků (5. 12. 2026)
 
 
-## Den 1 (So 5. 12.) – 2344 kcal, bílkoviny 99 g
+## Den 1 (So 5. 12.) – 2340 kcal, bílkoviny 102 g
 
-**Snídaně: 🥣 Ovesná kaše s banánem** – 615 kcal  
+**Snídaně: 🥣 Ovesná kaše s banánem** – 585 kcal  
 - 8 lžic ovesných vloček (80 g)
-- 300 ml mléka
-- 1½ banánu
+- 350 ml mléka
+- 1 banán
 - 1 lžička medu
 
-**Oběd: 🍛 Čočkový dal s rýží** – 868 kcal · _Vaříš do zásoby na dny 1–3_  
-- 100 g čočky (suché)
+**Oběd: 🍛 Čočkový dal s rýží** – 903 kcal · _Vaříš do zásoby na dny 1–3_  
+- 110 g čočky (suché)
 - 90 g rýže (suché)
 - 225 g krájených rajčat (konzerva)
 - ¾ cibule
 - 1½ lžíce oleje
 
 > 🍳 **Dnes uvař do zásoby: Čočkový dal s rýží – 3 porce celkem**
-> 310 g čočky (suché) · 270 g rýže (suché) · 675 g krájených rajčat (konzerva) · 2¼ cibule · 4½ lžíce oleje
+> 320 g čočky (suché) · 270 g rýže (suché) · 675 g krájených rajčat (konzerva) · 2 cibule · 4½ lžíce oleje
 
 **Svačiny: 🍌 Banán** – 107 kcal  
 - 1 banán
 
-**Večeře: 🍳 Míchaná vejce s chlebem** – 754 kcal  
+**Večeře: 🍳 Míchaná vejce s chlebem** – 745 kcal  
 - 4 vejce
 - 1 lžička másla (5 g)
 - 3 krajíce chleba (150 g)
-- 1½ rajčete
+- 1 rajče
 
 
 ## Den 2 (Ne 6. 12.) – 2332 kcal, bílkoviny 130 g
@@ -59,12 +59,12 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 - 2 krajíce chleba (100 g)
 
 
-## Den 3 (Po 7. 12.) – 2343 kcal, bílkoviny 93 g
+## Den 3 (Po 7. 12.) – 2317 kcal, bílkoviny 95 g
 
-**Snídaně: 🍌 Jogurt s vločkami, banánem a ořechy** – 607 kcal  
+**Snídaně: 🍌 Jogurt s vločkami, banánem a ořechy** – 554 kcal  
 - 1½ kelímku bílého jogurtu (225 g)
 - 6 lžic ovesných vloček (60 g)
-- 1½ banánu
+- 1 banán
 - ½ hrsti ořechů (15 g)
 
 **Oběd: 🍛 Čočkový dal s rýží** – 978 kcal · _Uvařeno v den 1, jen ohřát_  
@@ -77,8 +77,8 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 **Svačiny: 🍎 Jablko** – 78 kcal  
 - 1 jablko
 
-**Večeře: 🥗 Fazolový salát s vejcem** – 680 kcal  
-- 275 g fazolí z konzervy (okapaných)
+**Večeře: 🥗 Fazolový salát s vejcem** – 707 kcal  
+- 300 g fazolí z konzervy (okapaných)
 - 1 vejce
 - ½ papriky
 - ½ cibule
@@ -86,12 +86,12 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 - 1 krajíc chleba (50 g)
 
 
-## Den 4 (Út 8. 12.) – 2349 kcal, bílkoviny 104 g
+## Den 4 (Út 8. 12.) – 2347 kcal, bílkoviny 105 g
 
-**Snídaně: 🥣 Ovesná kaše s banánem** – 615 kcal  
-- 8 lžic ovesných vloček (80 g)
-- 300 ml mléka
-- 1½ banánu
+**Snídaně: 🥣 Ovesná kaše s banánem** – 622 kcal  
+- 9 lžic ovesných vloček (90 g)
+- 350 ml mléka
+- 1 banán
 - 1 lžička medu
 
 **Oběd: 🥘 Bramborový guláš s vepřovým** – 874 kcal · _Vaříš do zásoby na dny 4–5_  
@@ -108,11 +108,11 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 **Svačiny: 🍌 Banán** – 107 kcal  
 - 1 banán
 
-**Večeře: 🍳 Míchaná vejce s chlebem** – 754 kcal  
+**Večeře: 🍳 Míchaná vejce s chlebem** – 745 kcal  
 - 4 vejce
 - 1 lžička másla (5 g)
 - 3 krajíce chleba (150 g)
-- 1½ rajčete
+- 1 rajče
 
 
 ## Den 5 (St 9. 12.) – 2345 kcal, bílkoviny 136 g
@@ -144,12 +144,12 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 - 2 krajíce chleba (100 g)
 
 
-## Den 6 (Čt 10. 12.) – 2340 kcal, bílkoviny 96 g
+## Den 6 (Čt 10. 12.) – 2337 kcal, bílkoviny 94 g
 
-**Snídaně: 🍌 Jogurt s vločkami, banánem a ořechy** – 607 kcal  
+**Snídaně: 🍌 Jogurt s vločkami, banánem a ořechy** – 554 kcal  
 - 1½ kelímku bílého jogurtu (225 g)
 - 6 lžic ovesných vloček (60 g)
-- 1½ banánu
+- 1 banán
 - ½ hrsti ořechů (15 g)
 
 **Oběd: 🥣 Čočková polévka s chlebem** – 948 kcal · _Vaříš do zásoby na dny 6–7_  
@@ -161,13 +161,13 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 - 2 krajíce chleba (100 g)
 
 > 🍳 **Dnes uvař do zásoby: Čočková polévka s chlebem – 2 porce celkem**
-> 210 g čočky (suché) · 350 g brambor · 3½ mrkve · 1 cibule · 2 lžíce oleje
+> 210 g čočky (suché) · 350 g brambor · 4 mrkve · 1 cibule · 2 lžíce oleje
 
-**Svačiny: 🍎 Jablko** – 78 kcal  
-- 1 jablko
+**Svačiny: 🍎 Jablko** – 156 kcal  
+- 2 jablka
 
-**Večeře: 🥗 Fazolový salát s vejcem** – 707 kcal  
-- 300 g fazolí z konzervy (okapaných)
+**Večeře: 🥗 Fazolový salát s vejcem** – 680 kcal  
+- 275 g fazolí z konzervy (okapaných)
 - 1 vejce
 - ½ papriky
 - ½ cibule
@@ -175,11 +175,11 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 - 1 krajíc chleba (50 g)
 
 
-## Den 7 (Pá 11. 12.) – 2339 kcal, bílkoviny 116 g
+## Den 7 (Pá 11. 12.) – 2352 kcal, bílkoviny 116 g
 
-**Snídaně: 🍎 Ovesná kaše s jablkem a ořechy** – 468 kcal  
-- 5 lžic ovesných vloček (50 g)
-- 250 ml mléka (1 hrnek)
+**Snídaně: 🍎 Ovesná kaše s jablkem a ořechy** – 565 kcal  
+- 7 lžic ovesných vloček (70 g)
+- 300 ml mléka
 - 1 jablko
 - ½ hrsti ořechů (15 g)
 
@@ -191,17 +191,17 @@ Cíl: **2340 kcal/den** · vaření 2–3× týdně · 4 jídla denně · režim
 - 1 lžíce oleje
 - 2 krajíce chleba (100 g)
 
-**Svačiny: 🥛 Tvaroh s banánem a medem** – 200 kcal  
+**Svačiny: 🥛 Tvaroh s banánem a medem** – 253 kcal  
 - ½ vaničky tvarohu (125 g)
-- ½ banánu
+- 1 banán
 - 1 lžička medu
 
-**Večeře: 🍄 Míchaná vejce se žampiony** – 782 kcal  
+**Večeře: 🍄 Míchaná vejce se žampiony** – 645 kcal  
 - 4 vejce
-- 130 g žampionů
-- ½ cibule
+- 120 g žampionů
+- ¼ cibule
 - ½ lžíce oleje
-- 3 krajíce chleba (150 g)
+- 2 krajíce chleba (100 g)
 
 
 ## Nákup – 1142 Kč
