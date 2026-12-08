@@ -6,7 +6,7 @@ Claude Code tento súbor načíta na začiatku každej session.
 - Píšem po slovensky, odpovedaj po slovensky. **Texty v appke sú v češtine** (appka je pre Brno, ceny v Kč). Komentáre v Python skriptoch sú po česky bez diakritiky.
 - Nie som programátor. Vysvetľuj stručne, čo si zmenil a čo mám skontrolovať. Pri dizajne mi vždy daj **viac návrhov na výber**.
 - Doteraz som súbory nahrával ručne cez GitHub web („Add file → Upload files“). V Claude Code môžeš commitovať priamo.
-- Po každej zmene appky zvýš verziu `APPV` v `index.html` (zobrazuje sa pri logu, podľa nej viem, že mám novú verziu). Keď sa mení obsah offline cache, zvýš aj `CACHE` v `sw.js`.
+- Po každej zmene appky zvýš verziu `APPV` v `index.html` (zobrazuje sa dole v Profile, podľa nej viem, že mám novú verziu). Keď sa mení obsah offline cache, zvýš aj `CACHE` v `sw.js`.
 
 ## Čo appka je
 Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa + kalorické tabuľky + tvorba jedálnička podľa kalórií a rozpočtu + nákupný zoznam.
@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.12** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.13** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -142,6 +142,13 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Nákup** (v4.7): Seznam (`#csum` súhrn, karty po obchodoch v `#cl`, `xlAdd`, `xlRm`), Akce (2 stĺpce, `card()`, hľadanie `#q` zároveň spúšťa porovnanie cien `cmp`), Letáky (`renderL`). Nezmyselné pôvodné ceny (`o > 4× p`) appka pri načítaní zahodí.
 - **Profil A** (v4.8): čierna karta cieľa (`#pgc`), osobné údaje `#pdo` („Upravit“ → `pEd`), nastavenia ako riadky `.prl`, vybrané obchody sa ukladajú do `P.sel`, vzhľad ako segment. **Atrapa prihlásenia (Supabase) je odstránená** z UI aj CDN skript.
 - **Recepty** (v4.9): kompaktné karty v 2 stĺpcoch, detail sa rozbalí ťuknutím.
+**v4.13 – presne podľa predlohy, „čistá“ appka:**
+- Hlavička EatMaxing je skrytá, každá záložka má nadpis `.pht` (malý podnadpis `.phs` + veľký `.phh`); podzáložky `#snav` sa presúvajú do `.snp` aktuálnej sekcie. Jídelníček: Týden / Recepty / Uložené (`#saved`, `svr()`), Nákup: Seznam / Akce / Porovnat (`#compare`, `cmpQ`).
+- Průvodce je na celú obrazovku (`body.wzon`, bez navigácie), otvára ho `wzNew()`. Krok 1 má ✕, tlačidlo dole je „sticky“ (`WZSP` medzera). Predvolene 7 dní a varenie 2–3×. Krok 3: jedál denne (`pMn`), moje jedlá so zaškrtnutím (`o.off` → `r.off`, `mpOpt` ich preskočí, `wzOwn`), „Mám doma“ 4 + „+ další“ (`WZ.pm`). Krok 4: prehľad obedov po blokoch + odkaz „Zobrazit celý týden a upravit jídla“ (`WZ.ed` → `wzEd`). **Krok 5** „Nákup na týden“ (`WZ.s=5`, po `wzSave`; `plShop(id,1)` pridá nákup bez prechodu do Seznamu).
+- Funkcie navyše sú v Profile → „Další funkce“ (`#pxf`): obľúbené v akcii a pripomienky, účtenky, plán aktivít, týždenný prehľad, suroviny/ceny/párovanie, rýchly nákup podľa sumy, letáky.
+- Kalorie: bez vlákniny; ťuknutie na záznam = zmeniť gramy (0 = zmazať), ťuknutie na hlavičku jedla = pridať; aktivita sa maže ťuknutím.
+- Seznam: `cartM()`, režim úprav `CE` („Upravit seznam“). Akce: čipy obchodov + „Jen potraviny“ (`JP`, vyradí kategóriu Domácnost a zahrada), karta bez srdiečka/ceny za kg, cena `pn()` bez „Kč“; radenie a filtre sú skryté (`#srt`, `#ft`).
+- `mI(k)` = hlavná surovina receptu (vlastné jedlo bez rozpoznanej suroviny už neshodí plánovač).
 - CSS nových obrazoviek je v `<style>` pred `.seg{display:grid;` (prefixy `wz*`, `ja*`, `k*`, `n*`, `p*`, `rc*`).
 
 ## Navrhovaný postup
