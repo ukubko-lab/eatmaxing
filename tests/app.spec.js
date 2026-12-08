@@ -57,8 +57,7 @@ test('vsech 5 zalozek dole funguje a nic nepreteka do strany', async ({ page }) 
 
 test('pruvodce vytvori jidelnicek, ktery sedi na kalorie, a posle nakup do seznamu', async ({ page }) => {
   await open(page);
-  await page.evaluate(() => go('budget'));
-  await page.locator('#snav button').nth(1).click();
+  await page.evaluate(() => wzNew());
   await page.getByText('Pokračovat').click();
   await page.getByText('Pokračovat').click();
   await page.locator('#budget button.wzc').click();
@@ -70,6 +69,10 @@ test('pruvodce vytvori jidelnicek, ktery sedi na kalorie, a posle nakup do sezna
   expect(fit.dev).toBeLessThanOrEqual(0.05);
   await page.getByText('Uložit a nakoupit').click();
   await page.waitForTimeout(800);
+  // krok 5: nakup na tyden primo v pruvodci
+  await expect(page.locator('#wz h1')).toHaveText('Nákup na týden');
+  await expect(page.locator('#wz .wz5s')).toContainText('Zaplatíš');
+  await expect(page.locator('#wz .nsc').first()).toBeVisible();
   const st = await page.evaluate(() => ({ plans: (P.plans || []).length, cart: Object.keys(cart).length + (P.xl || []).length }));
   expect(st.plans).toBe(1);
   expect(st.cart).toBeGreaterThan(0);
@@ -169,8 +172,7 @@ test('jidelnicek: porce v kusech, snidane a vecere bez vareni do zasoby, rozumne
   // snidane ani vecere se nevari do zasoby (ck 2 = jen obedy)
   expect(await page.evaluate(() => R0.filter(r => (r.m == 0 || r.m == 2) && r.ck == 2).map(r => r.n))).toEqual([]);
   // tyden s varenim 2-3x tydne
-  await page.evaluate(() => go('budget'));
-  await page.locator('#snav button').nth(1).click();
+  await page.evaluate(() => wzNew());
   await page.getByText('Pokračovat').click();
   await page.getByText('2–3× týdně').click();
   await page.getByText('Pokračovat').click();
@@ -197,13 +199,13 @@ test('jidelnicek: porce v kusech, snidane a vecere bez vareni do zasoby, rozumne
 
 test('pruvodce: jidlo jde vymenit za jine z nabidky nebo odebrat, ovoce jen cele kusy', async ({ page }) => {
   await open(page);
-  await page.evaluate(() => { go('budget'); wzD(7); });
-  await page.locator('#snav button').nth(1).click();
+  await page.evaluate(() => { wzNew(); wzD(7); });
   await page.getByText('Pokračovat').click();
   await page.getByText('2–3× týdně').click();
   await page.getByText('Pokračovat').click();
   await page.locator('#budget button.wzc').click();
   await page.waitForFunction(() => window.MP && MP.px, null, { timeout: 20000 });
+  await page.getByText('Zobrazit celý týden a upravit jídla').click();
   const rows = page.locator('#wzed .hpr');
   await expect(rows).toHaveCount(4);
   // vymenit snidani za jinou z nabidky
@@ -219,7 +221,7 @@ test('pruvodce: jidlo jde vymenit za jine z nabidky nebo odebrat, ovoce jen cele
   await rows.nth(1).locator('button[aria-label="Vyměnit jídlo"]').click();
   const lunch = (await page.locator('#wzed .jao').first().locator('span').first().innerText()).trim();
   await page.locator('#wzed .jao').first().click();
-  await page.locator('.jas button').nth(1).click();
+  await page.locator('#wz .jas button').nth(1).click();
   await expect(page.locator('#wzed .hpr').nth(1).locator('.mn')).toHaveText(lunch);
   // odebrat vecere -> zbytek dne se dopocita na kalorie
   await page.locator('#wzed .hpr').nth(3).locator('button[aria-label="Odebrat jídlo"]').click();
@@ -234,4 +236,36 @@ test('pruvodce: jidlo jde vymenit za jine z nabidky nebo odebrat, ovoce jen cele
   expect(pl[1].length).toBe(3);
   // zadne pul banany, jablka, pomerance ani rajcata
   for (const d of pl) for (const m of d) for (const i of m.ing) expect(i).not.toMatch(/[¼½¾]\s*(banán|jablk|pomeranč|rajč)/);
+});
+
+test('dizajn: pruvodce bez navigace, vypnute vlastni jidlo, cista karta akce, mazani zaznamu klepnutim', async ({ page }) => {
+  await page.addInitScript(() => { window.prompt = () => '0'; window.confirm = () => true; });
+  await open(page);
+  await page.evaluate(() => { P.own = [{ id: 'o1', n: 'Moje testovací jídlo', m: 0, por: 1, items: [{ n: 'tvaroh', g: 250, v: [100, 12, 4, 4, 0] }] }]; sp(); rbR(); wzNew(); });
+  // pruvodce je na celou obrazovku: bez spodni navigace, krok 1 ma zavrit
+  await expect(page.locator('nav#nav')).toBeHidden();
+  await expect(page.locator('#wz button[aria-label="Zavřít"]')).toBeVisible();
+  await page.getByText('Pokračovat').click();
+  await page.getByText('Pokračovat').click();
+  // krok 3: vlastni jidlo jde vypnout -> planovac ho nepouzije
+  const cb = page.locator('#wz .wzmi input');
+  await expect(cb).toBeChecked();
+  await cb.click();
+  expect(await page.evaluate(() => P.own[0].off)).toBe(1);
+  await page.locator('#budget button.wzc').click();
+  await page.waitForFunction(() => window.MP && MP.px, null, { timeout: 20000 });
+  const used = await page.evaluate(() => mpSnap('t').days.some(d => d.ms.some(m => m.n == 'Moje testovací jídlo')));
+  expect(used).toBe(false);
+  await page.locator('#wz button[aria-label="Zpět"]').click();
+  await page.evaluate(() => go('home'));
+  await expect(page.locator('nav#nav')).toBeVisible();
+  // akce: cena bez "Kč", jen potraviny
+  await page.evaluate(() => go('deals'));
+  await expect(page.locator('#jpc')).toHaveClass(/on/);
+  await expect(page.locator('#dg .ndp b').first()).not.toContainText('Kč');
+  await expect(page.locator('#dg .ndh')).toHaveCount(0);
+  // kalorie: klepnuti na zaznam a 0 g = smazat
+  await page.evaluate(() => { day().push({ m: 0, n: 'Test', g: 100, kcal: 100, b: 1, t: 1, s: 1, f: 0 }); sv(); go('kcal'); kd(); });
+  await page.locator('#ke .ken').first().click();
+  expect(await page.evaluate(() => day().length)).toBe(0);
 });
