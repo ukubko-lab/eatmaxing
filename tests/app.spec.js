@@ -269,3 +269,27 @@ test('dizajn: pruvodce bez navigace, vypnute vlastni jidlo, cista karta akce, ma
   await page.locator('#ke .ken').first().click();
   expect(await page.evaluate(() => day().length)).toBe(0);
 });
+
+test('pohyb: posuvny prepinac, nastaveni animaci a vibraci v profilu', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => go('plans'));
+  await expect(page.locator('#snav .sgi')).toHaveCount(1);
+  await page.locator('#snav button').nth(1).click();
+  await expect(page.locator('#recipes')).toBeVisible();
+  expect(await page.evaluate(() => document.querySelector('#snav .sgi').style.transform)).toContain('translateX');
+  // spodni navigace se neprekresluje, jen meni stav
+  const b0 = await page.evaluate(() => { window.__nb = document.querySelector('nav#nav button'); go('kcal'); return document.querySelector('nav#nav button') === window.__nb; });
+  expect(b0).toBe(true);
+  // profil: animace vypnout, vibrace vypnout
+  await page.evaluate(() => go('profile'));
+  await page.locator('#pmo button', { hasText: 'Vypnuté' }).click();
+  await expect(page.locator('body')).toHaveClass(/mo0/);
+  await page.locator('#phv').uncheck();
+  expect(await page.evaluate(() => [P.mo, P.hp])).toEqual([0, 0]);
+  await page.evaluate(() => { hap('s'); fxVib(10); });
+  await page.reload();
+  await page.waitForFunction(() => window.P);
+  await page.evaluate(() => go('profile'));
+  await expect(page.locator('body')).toHaveClass(/mo0/);
+  await expect(page.locator('#phv')).not.toBeChecked();
+});
