@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.13** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.14** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -149,7 +149,28 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Kalorie: bez vlákniny; ťuknutie na záznam = zmeniť gramy (0 = zmazať), ťuknutie na hlavičku jedla = pridať; aktivita sa maže ťuknutím.
 - Seznam: `cartM()`, režim úprav `CE` („Upravit seznam“). Akce: čipy obchodov + „Jen potraviny“ (`JP`, vyradí kategóriu Domácnost a zahrada), karta bez srdiečka/ceny za kg, cena `pn()` bez „Kč“; radenie a filtre sú skryté (`#srt`, `#ft`).
 - `mI(k)` = hlavná surovina receptu (vlastné jedlo bez rozpoznanej suroviny už neshodí plánovač).
+**v4.14 – pohyb a vibrácie (štýl iOS, striedmo):**
+- `mo(el,k,d)` = krátka animácia cez Web Animations API (`in` zdola, `r`/`l` zboku, `fd`, `up`, `pop`), krivka `EZ` = `cubic-bezier(.32,.72,0,1)`. `goA` pri `go()`: podzáložky sa posúvajú podľa smeru, hlavné záložky jemne vyjdú zdola, Průvodce vyjde zdola. `moBar` = pruhy makier narastú. `moRm` = položka zoznamu sa zroluje pri odobratí.
+- Spodná navigácia sa už neprekresľuje (`navR` mení len triedy), aktívna „pilulka“ sa plynulo rozšíri. Podzáložky `#snav` majú posuvný ukazovateľ `.sgi` (`SGI`). `draw()` volá `navR()` až po zobrazení sekcie (inak by prechod nebežal).
+- Stlačenie tlačidiel `:active` = zmenšenie na 0,96 (`:where(button)`, karty s `onclick` 0,98).
+- Vibrácie `hap("l"|"s")`: Android `navigator.vibrate`, iPhone (iOS 18+) trik so skrytým `<input type=checkbox switch>`. Len pri: odškrtnutí v nákupnom zozname, pridaní jedla/do zoznamu, hotovom jedálničku, „Nakoupeno“, splnenom cieli (`fxVib` → `hap`).
+- Profil → Vzhled: „Animace“ Výrazné / Jemné (predvolené) / Vypnuté (`P.mo` 2/1/0, `moSet`, trieda `body.mo0`) a prepínač „Vibrace“ (`P.hp`, 0 = vypnuté). Rešpektuje sa aj systémové „obmedziť pohyb“ (`FXR`).
 - CSS nových obrazoviek je v `<style>` pred `.seg{display:grid;` (prefixy `wz*`, `ja*`, `k*`, `n*`, `p*`, `rc*`).
+
+## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
+1. **Funkcie navyše** (v4.13 dočasne v Profil → „Další funkce“, `#pxf`) – používateľ ešte nerozhodol, kam natrvalo. Návrh (A = nenápadne, B = bližšie k použitiu):
+   - Účtenky (AI): A Profil / B po „Nakoupeno“ ponúknuť „Vyfotiť účtenku“
+   - Obľúbené v akcii a pripomienky: A Profil / B Domov, malá karta len keď je niečo v akcii
+   - Plán aktivít: A Profil / B Kalorie pod „+ Zapsat aktivitu“
+   - Týždenný prehľad + váha: A Profil → „Váha a pokrok“ / B Kalorie, ťuknutie na „Snědeno“
+   - Suroviny, ceny, párovanie: A Profil / B detail jedla v Jídelníčku
+   - Rýchly nákup podľa sumy: A zmazať / B Nákup → Akce dole
+   - Letáky (stav): A Profil / B odkaz pri „aktualizováno“ v Akciách
+   - Radenie/filtre akcií, srdiečko, cena za kg, platnosť: A nechať skryté / B jeden čip „Filtry“
+   - Vláknina: A skrytá / B po ťuknutí na makrá v Kaloriách
+   - „Všechny dny podrobně“ (starý editor `#wzd`): A zmazať (nahrádza ho krok 4)
+   - Odporúčanie Claude: A pri účtenkách, filtroch, starom editore; B pri pripomienkach, pláne aktivít, týždennom prehľade.
+2. **Kaufland** – čaká na voľbu používateľa: (a) ručné nahranie PDF letáku, (b) Kaufland bez akcií (len bežné ceny/odhady), (c) požiadať kupi.cz o písomný súhlas. Kaufland.cz blokuje roboty (WAF) – neobchádzať; obsah kupi.cz sa bez súhlasu nesmie preberať. Do prostredia Claude Code boli pridané hosty www.kaufland.cz, leaflets.kaufland.com, kaufland.leaflets.schwarz, www.kupi.cz – ponúknuť ich odstránenie.
 
 ## Navrhovaný postup
 1. ~~Pridať `CLAUDE.md`, testy a GitHub Action~~ (hotové v4.10).
