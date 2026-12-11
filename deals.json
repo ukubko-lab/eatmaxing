@@ -1,7 +1,7 @@
 {
  "stores": {
   "Albert": {
-   "updated": "2026-12-09T18:46:18.328683+00:00",
+   "updated": "2026-12-11T21:50:57.987573+00:00",
    "valid": "aktuální",
    "status": "ok",
    "deals": [
@@ -4406,7 +4406,7 @@
   "Lidl": {
    "updated": "2026-12-09T18:46:18.328683+00:00",
    "valid": "aktuální",
-   "status": "ok",
+   "status": "error",
    "deals": [
     {
      "n": "Paprika červená špičatá 500 g",
@@ -5279,7 +5279,7 @@
    ]
   },
   "Billa": {
-   "updated": "2026-12-09T18:46:18.328683+00:00",
+   "updated": "2026-12-11T21:50:57.987573+00:00",
    "valid": "aktuální",
    "status": "ok",
    "deals": [
@@ -6322,5407 +6322,5407 @@
    ]
   }
  },
- "run": "2026-12-09T18:46:18.328683+00:00",
+ "run": "2026-12-11T21:50:57.987573+00:00",
  "prices": [
   {
    "s": "Albert",
    "n": "Pomeranče volné 1 kg",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kunín Smetana ke šlehání 31% 200 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kofola 2 l",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Franz Josef Tuňák – steak 170 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dobrá voda 1,5 l",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Radegast Ryze hořká 0,5 l",
    "p": 25.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Viña Tarapacá 0,75 l",
    "p": 209.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Velkopopovický Kozel 0,5 l",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hera 500 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Figaro Čokoláda na vaření 90 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Okurka salátová hadovka",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Droždí čerstvé 100 g",
    "p": 11.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tatra Salko tradiční 397 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Perníčky 450 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Orion Čokoláda na vaření 90 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Božkov Na pečení 0,5 l",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kiwi",
    "p": 13.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Paprika sladká",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kedlubna bílá",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kuřecí debrecínka 100 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kostelecké uzeniny Poctivá řemeslná šunka 100 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sládkův salám 100 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pařížský salát 100 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Česneková pomazánka se sýrem 100 g",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zmrzlina Míša 55 ml",
    "p": 25.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "BeBe Sušenky 130 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mila Oplatka 50 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Marilky 33 g",
    "p": 10.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dolce Gusto Kapsle",
    "p": 249.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tassimo Kapsle",
    "p": 174.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bonduelle Zlatá kukuřice 340 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Pomazánka 120 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Knorr Jíška 250 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Masox 110 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Buldak Instantní pálivé ramen nudle 140 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Santa Maria Tortilla Wrap 371 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Rýže loupaná 800 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mattoni 1,5 l",
    "p": 16.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tiger 0,5 l",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Magnesia red 1,5 l",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Poděbradka Prolinie 1,5 l",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pepsi 1,5 l",
    "p": 38.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Coca-Cola 4pack 4× 330 ml",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Birell 0,5 l",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Krušovice 0,5 l",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Braník 2 l",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hello Ovocná svačinka 100 g",
    "p": 13.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sunar do ručičky Ovocné pyré 100 g",
    "p": 33.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamánek Ovocné pyré 100 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "HiPP Bio Ovocná oplatka 23 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hami Mléčná kaše 210 g",
    "p": 96.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Savo Original 1,2 l",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Klikva – brusinka 500 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Švestky 500 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Krémová náplň 65 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cibule Bistro Vývar 1 l",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Instantní polévka 27 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Orbit Žvýkačky 64 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Losos čerstvý – filet s kůží 100 g",
    "p": 53.5,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Caro 200 g",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Fernet Stock 0,5 l",
    "p": 209.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Hrozny bílé bezsemenné 500 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Borůvky 250 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Rajčata cherry oválná 500 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hovězí přední bez kosti – kližka 1 kg",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Retro pochoutkový salát 100 g",
    "p": 16.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Omega 250 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hellmann's Tatarská omáčka/ Majonéza 100 ml",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Poctivá polévka 134 g",
    "p": 43.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "YumYum Instantní nudlová polévka 70 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kotányi Mlýnek Pepř čtyřbarevný 35 g",
    "p": 87.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Starobrno Medium 0,5 l",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zlatý Bažant 0,5 l",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Staropramen 0,5 l",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "La Bohéma Vaječný likér 0,5 l",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Grant's Triple Wood Whisky 0,7 l",
    "p": 489.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu inspirace Bramborové hranolky 1 kg",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Banány 1 kg",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jogobella 150 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Müller MIX 130 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Panzani Těstoviny 500 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Krolewski 45% – plátky 100 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Giana Tuňákový salát 185 g",
    "p": 67.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bohemia Chips 130 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Rozinky 500 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Linecká směs 300 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Danette Harry Potter 115 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Müller Riso Vegan 160 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lučina Nadýchaná 140 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Paprika červená 1 kg",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Salát ledový",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Kokos strouhaný 500 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vepřová euro šunka 100 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Anglická slanina 100 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Krahulík Duo trvanlivých salámů 75 g",
    "p": 45.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vepřová panenská svíčková – v celku 1 kg",
    "p": 279.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Madeta Balkánský sýr 115 g",
    "p": 35.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sýr Philadelphia 125 g",
    "p": 63.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Madeta Jihočeská niva 45% 100 g",
    "p": 38.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bohemilk Opočenské čerstvé mléko 3,5% 750 ml",
    "p": 45.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Milko Můj skyr 130 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bohemilk Smetana ke šlehání 33% 250 ml",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Vepřové maso ve vlastní šťávě 400 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zátkovy vaječné těstoviny 500 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lay's Chips 60 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "KK Arašídy 100 g",
    "p": 43.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mentos Bonbony 38 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kit Kat Tyčinka 42 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zlaté sušenky 220 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Milka Čokopiškoty 147 g",
    "p": 47.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kolonáda Oplatky 140 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kofola 4pack 4× 2 l",
    "p": 159.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gemerka 1,5 l",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Schweppes 1,5 l",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jupí Sirup 3 l",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Krušovice Hořké nealko 0,5 l",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Březňák 2 l",
    "p": 57.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Kysaná smetana 16% 200 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Tradiční pomazánkové 150 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mini Babybel 5× 20 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nekton Sardinky 125 g",
    "p": 43.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bonduelle Good Lunch 250 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hello Sirup 0,7 l",
    "p": 68.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Ondrášovka 1,5 l",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bohemia Sekt 0,75 l",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Sněhové vločky 38 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Vanilínový cukr 100 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kuřecí párky 200 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Perníková chaloupka 280 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Jahody 250 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Horácký sýr – plátky 100 g",
    "p": 42.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kunín Termix 90 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kinder Mléčný řez 28 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Actimel 8× 100 g",
    "p": 134.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jihočeské pomazánkové tradiční 150 g",
    "p": 38.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pikantní sýrová pomazánka 100 g",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hellmann's Majonézová omáčka 250 ml",
    "p": 84.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Směs ořechů natural 500 g",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nestlé Dětské cereálie 400 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Giana Sardinky 125 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Franz Josef Olivy 300 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Franz Josef Sušená rajčata v oleji 180 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mattoni Esence 1,5 l",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zlatopramen Soulad 0,5 l",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Havlík Tyčinky 90 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Rexona Antiperspirant sprej 150 ml",
    "p": 76.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Crazy CHIC Nehtové studio",
    "p": 749.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zacapa Solera Gran Reserva 0,7 l",
    "p": 1899.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Krajanka 130 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Frisco 330 ml",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dino AZ Kvíz Junior – Nové otázky",
    "p": 389.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dino Bing Dětská hra",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pamper Petz Psí doktor",
    "p": 749.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Výroba dekorační koule dino",
    "p": 499.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "ROCK BUGGY Auto antigravitační RC s laserem",
    "p": 699.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dráha svítící ve tmě",
    "p": 499.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Maňásek zvířátko",
    "p": 249.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tefal Sada pánví Excell'cook",
    "p": 1599.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Krušovice Bohém 0,5 l",
    "p": 26.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Paprika červená špičatá 500 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Vídeňské mini párky 200 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Eidam 100 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ALLINI Prosecco Treviso 0,75 l",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PANZANI Těstoviny 1 kg",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "GAMBRINUS 10 Originál 0,5 l",
    "p": 16.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Cherry rajčata keříková koktejlová 500 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Granátové jablko",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Mango",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Česnek",
    "p": 16.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Ředkvičky",
    "p": 13.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Cereální kaiserka 90 g",
    "p": 6.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Česneková bageta 175 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Pizza kapsa 90 g",
    "p": 11.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Donuty s posypem 220 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MILBONA SELECTION Švýcarské sýry 100 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Sýrové tyčinky 4 x 20 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Kořeněný sýr 125 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Camembert 120 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "VITA D´OR Bio panenský kokosový olej 450 ml",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FAVORINA Čokoládové bonbony 200 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FAVORINA Vánoční cukrovinka 225 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FAVORINA Mléčná čokoláda 100 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FAVORINA Pralinky s pistáciovou náplní 200 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "DELUXE Tiramisu s mascarpone 1 kg",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "DELUXE Svařené víno s jamajským rumem 0,75 l",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "DELUXE Datle Medjool 180 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "DELUXE Křupavé ovoce v čokoládě 100 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MARIBEL Dárkové balení medů 4 x 60 g",
    "p": 249.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Křivoklátská medovina Zlatá 0,5 l",
    "p": 159.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK TRADIČNÍ Zauzený špek s kůží 100g",
    "p": 16.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK TRADIČNÍ Uzený bůček /kýta bez kosti 100g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Vysočina 100 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Frankfurtské klobásky 350 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Francouzská paštika 300 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Jemný tvaroh 250 g",
    "p": 25.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "CHEF SELECT Polévka 330 ml",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MLÉKÁRNA VALAŠSKÉ MEZIŘÍČÍ Čokoládový smetanový jogurt Premium 150 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "CHEF SELECT Játrové knedlíčky 300 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FRESHONA Polévková směs 450 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "HARVEST BASKET Bramborové hranolky 1 kg",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "CHEF SELECT Easy Snack 250 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "TRATTORIA ALFREDO Pizza Margherita 300 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "HÄAGEN-DAZS Zmrzlina Häagen-Dazs 460 ml",
    "p": 199.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "KANIA Bujón 120 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "NIXE Šproty 170 g",
    "p": 26.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FRESHONA Okurky 1700 ml",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "BELLAROM Kávové kapsle",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "GOLDEN SUN Basmati rýže 1 kg",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "CROWNFIELD Ovesné vločky 500 g",
    "p": 11.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "COMBINO Těstoviny z tvrdé pšenice 500 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "SNACK DAY Tortilla Wraps 370 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "SNACK DAY Twists máslové tyčinky 150 g",
    "p": 42.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "SNACK DAY Chipsy 150 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "POM-BÄR Original 110 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ALESTO Kandovaný zázvor 200 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "TASTINO/FREE FROM Vilma 50 g",
    "p": 13.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ARGUS Nealko 0,5 l",
    "p": 11.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ARGUS 11 Premium 0,5 l",
    "p": 12.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Merlot del Veneto 1,5 l",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "se sadou bitů",
    "p": 449.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřová plec bez kosti 1 kg",
    "p": 179.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Banán 1 kg",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Mandarinka 1 kg",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřová kýta bez kosti 1 kg",
    "p": 159.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Mango zralé",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kaki persimon",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kobliha s meruňkovou náplní 65 g",
    "p": 9.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Slovanské žito 400 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Pečená klobása 100 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Milka Čokoládový mléčný nápoj 250 ml",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Dalamánek 95 g",
    "p": 10.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Avokádo",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Okurka",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jägermeister 0,7 l",
    "p": 569.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hanácká Vodka 0,5 l",
    "p": 209.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Kešu natural 500 g",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Vejce z podestýlky M",
    "p": 159.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Opavia Piškoty 220 g",
    "p": 43.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "PREMIUM Vepřová šunka* 100 g",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kladenská pečeně 100 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kuřecí prsní řízky 1 kg",
    "p": 229.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nature's Promise Bio Kuřecí spodní stehna 450 g",
    "p": 139.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Donut s polevou 57 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Grana Padano DOP 32% 100 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Activia bílá 4× 120 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nowaco Čínská směs 350 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Trolli Želé bonbony 200 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "RIO mare Insalatissime 160 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Giana Rajčata krájená 400 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Giana Jahodový kompot 400 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Špagetka 400 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Franz Josef Olivový olej extra panenský 500 ml",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Avelopa Niťovky 250 g",
    "p": 45.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Originální hospodské brambůrky 180 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Živina Pad Thai omáčka 370 g",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hello Džus a nektar 1 l",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "YO Sirup 0,7 l",
    "p": 94.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Red Bull 4pack 4× 250 ml",
    "p": 164.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Habánské sklepy 0,75 l",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Solicello Prosecco Frizzante DOC 0,75 l",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Stará žitná myslivecká 0,5 l",
    "p": 209.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tullamore D.E.W. 0,7 l",
    "p": 599.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Durex Pánská ochrana*",
    "p": 289.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gerber Bio Křupky 35 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Obložený chlebíček 125 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "World's Market Gnocchi 500 g",
    "p": 35.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Panna Cotta 2× 110 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Vanilkový lusk Bourbon",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Srdíčka 40 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu Gold Pohanka 450 g",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jägermeister Winter 0,7 l",
    "p": 569.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Avokádo Pepř barevný celý 20 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kotányi Bobkový list 5 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana MAXI Grilovací koření 90 g",
    "p": 56.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vimi Instantní nudlová polévka 50 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Velká rodinná polévka 184 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Orbit Žvýkačky sáček 50 g",
    "p": 64.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "L'OR 450 g",
    "p": 459.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nescafé Crema 200 g",
    "p": 239.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bonavita Müsli 750 g",
    "p": 104.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Rozinky sultánky 200 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pomelo",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Brokolice",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Ponnath Kapiový salám 100 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Česnekový chléb z kamenné pece 405 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Rolka gouda 92 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Président Balkánský sýr 250 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sedlčanský Hermelín duopack 2× 100 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dairly Cottage Cheese 200 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Apetito 140 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Smetana na vaření 12% 200 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pribináček 125 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Flora 400 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Manner Snack multipack 125 g",
    "p": 53.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pedro Želé bonbony 80 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Franz Josef Sardelová očka 45 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Giana Fazole 400 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bonduelle Zlatá kukuřice 170 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Barilla Těstoviny 500 g",
    "p": 64.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Barilla Omáčka na těstoviny 400 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Monster 0,5 l",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kubík Water 0,5 l",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Relax Džus 100% jablko 1 l",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lipton Ledový čaj 1,5 l",
    "p": 41.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Velkopopovický Kozel 6pack 6× 0,5 l",
    "p": 147.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Becherovka 0,5 l",
    "p": 249.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Finlandia Vodka 0,7 l",
    "p": 499.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Holandské kakao 100 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Tubičky 76 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu inspirace Brokolice 300 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu inspirace Mix coleslaw 250 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu inspirace Brambory mini s kořením 425 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Métská čajovka 140 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Davidoff 100 g",
    "p": 259.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Fuet 150 g",
    "p": 61.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Florian Smetanový jogurt 150 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Makronky mandlové 144 g",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Coca-Cola 2 l",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kaštany 45 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Božkov Originál 0,5 l",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Madeland – plátky 100 g",
    "p": 42.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gran Moravia sýr 100 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pizza Casa di Mama 415 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Le&Co Šunka Zvonařka 100 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lotus Sušenky 200 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pringles 165 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Mandle 500 g",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Ferrero Rocher 200 g",
    "p": 239.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Davidoff 1 kg",
    "p": 899.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Zeleninová směs k přípravě bramborového salátu 530 g",
    "p": 75.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "efko Okurky delikates 670 g",
    "p": 83.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Radegast Rázná 0,5 l",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bernard Sváteční ležák 0,5 l",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gillette Mach3 Náhradní hlavice",
    "p": 1199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tefal Horkovzdušná fritéza Easy Fry Max EY245310 5 l",
    "p": 2499.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Smetanový jogurt 150 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Trvanlivé mléko 3,5% 1 l",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pilsner Urquell 6pack 6× 0,5 l",
    "p": 219.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albertovo čerstvé 1 kg",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Trvanlivé mléko 1,5% 1 l",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Segafredo Intermezzo 1 kg",
    "p": 379.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Papája plátky 150 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Meruňky 200 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Arašídy pražené loupané 300 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Mák mletý 200 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Kešu příchuť lanýž a sýr 100 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Mandle hranolky blanšírované 100 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Vlašské ořechy jádra 200 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Poleva 100 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cukr krupice bílý 1 kg",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Mouka 1 kg",
    "p": 12.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Gelová barva 10 g",
    "p": 51.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Zdobení 80 g",
    "p": 38.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Darbo Džem 450 g",
    "p": 124.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "druhy bílé",
    "p": 86.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Milka Pomazánka 600 g",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Český med květový 900 g",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Česká Chuť Pařížský salát 500 g",
    "p": 62.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Česká Chuť Bramborový salát 500 g",
    "p": 56.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Lava Cake 2× 90 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Vepřové koleno bez kosti na kmínu 600 g",
    "p": 139.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Orbit Refreshers Žvýkačky 17,9 g",
    "p": 25.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Maliny 125 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Směs ořechů Natural ovoce 150 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Výběrová směs ořechů 150 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mango 100 g",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vlašské ořechy 150 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Liči 1 kg",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Česnek tuzemsko",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Žampiony čerstvé 500 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nature's Promise Healthy Life Zelí kysané bílé 700 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Klíčky mungo 180 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Brambory konzumní pozdní 2,5 kg",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Salát Rodinný mix 500 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Salát Vivace mix 180 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Polníček 100 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Horal se sýrem 100 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Královské párky 100 g",
    "p": 26.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Polický uherák 100 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kostelecké uzeniny Vepřové klobásy 220 g",
    "p": 51.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Česká chuť Šunka dušená výběrová 100 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kostelecké uzeniny Křemešník 100 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kostelecké uzeniny Uherák Mini salám 180 g",
    "p": 131.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albertovo čerstvé Kuře bez drobů a čtvrtky 1 kg",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albertovo kvalitní Kuřecí steak mletý 500 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albertovo čerstvé Kuřecí horní a spodní stehna mix 1 kg",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vinná klobása 450 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hovězí nízká roštěná 1 kg",
    "p": 469.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hovězí zadní bez kosti – kýta 1 kg",
    "p": 389.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albertovo čerstvé Vepřová krkovice bez kosti – plátky 1 kg",
    "p": 219.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tilápie – filet 100 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mořský vlk 100 g",
    "p": 33.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tuňák – steak 100 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vícezrnná houska 80 g",
    "p": 8.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mlynářský rohlík žitný 60 g",
    "p": 9.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pizza 75 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Máslový croissant 52 g",
    "p": 11.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hřeben 105 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Toustový chléb 500 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pečivo čajové 220 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Linecké kytičky 250 g",
    "p": 84.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dort Marlenka 800 g",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Gouda 48% – plátky 500 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Galbani Mozzarella 125 g",
    "p": 40.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lučina 100 g",
    "p": 62.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olomoucké tvarůžky věnečky 125 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gervais Original 150 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Président – plátky 100 g",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hochland Almette 150 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sedlčanský Hermelín 4× 80 g",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Choceňský smetanový jogurt 150 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Grand Dessert 190 g",
    "p": 37.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Madeta Jihočeské máslo 250 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kunín Zakysaná smetana 15% 190 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tatra Tvaroh polotučný 250 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Agrola Jogurt 200 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Krajanka Kefírové mléko 450 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Madeta Jihočeské čerstvé mléko 1,5% 1 l",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sýrovo- -česneková pomazánka s paprikášem 100 g",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vlašský salát 100 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Garden Gourmet 180 g",
    "p": 94.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Obložené vejce MAXI 150 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Agricol Poličanka Majonéza 230 ml",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pomazánka třená niva 100 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Surimi tyčinky 125 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Don Peppe Knedlíky 600 g",
    "p": 97.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Aviko Zig Zag Vlnky do trouby 750 g",
    "p": 74.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nowaco Rybí prsty Premium 250 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hellmann's Yofresh 405 ml",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mrkvový dort 885 g",
    "p": 311.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kim Tilapie – filé 500 g",
    "p": 134.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Opavia Tatranky 47 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Miňonky 50 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Milka Dezert 110 g",
    "p": 84.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Majestic Čaj 50 g",
    "p": 87.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lipton Yellow Label 200 g",
    "p": 139.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Teekanne Ovocný čaj 50 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jacobs Krönung 250 g",
    "p": 177.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jacobs Velvet Refill 300 g",
    "p": 279.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tchibo Espresso 1 kg",
    "p": 699.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gustona Slunečnicový olej* 1 l",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Paštika 75 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Fabio Olej ve spreji olivový 250 ml",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hellmann's Kečup jemný 477 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Riscossa Těstoviny 500 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Korunní Etera 1,5 l",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hanácká kyselka 1,5 l",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "FuzeTea 1,5 l",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kinley 1,5 l",
    "p": 45.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cappy Nápoj 1 l",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Desperados 0,5 l",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Strongbow 440 ml",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Proud 0,5 l",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lay's Chips 180 g",
    "p": 72.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vital Snack Cizrnové chipsy 65 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Heineken 0,5 l",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pražská Vodka 0,5 l",
    "p": 229.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tramini 3 l",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Brilla Prosecco 0,75 l",
    "p": 269.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Doppio Passo 0,75 l",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cavit Prosecco DOC 0,75 l",
    "p": 259.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Znovín šumivé víno/ sekt Morava 0,75 l",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kubík Ovocné pyré 100 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Colgate Ústní voda* 1 l",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dettol Náhradní náplň do bezdotykového dávkovače* 250 ml",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lactacyd Gel na intimní hygienu* 200 ml",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pepino Lubrikační gel",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Indulona Krém na ruce 75 ml",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mixa Tělový krém 400 ml",
    "p": 249.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Wilkinson Intuition Náhradní hlavice",
    "p": 319.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Abrakadabra*",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vileda Kitchen Pro Mikrohadříky",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Fino Alobal embosovaný m",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hřbitovní lucerna s vánočním motivem",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "LEIFHEIT Žehlicí prkno Classic M Black Edition*",
    "p": 1599.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sodastream Výrobník Fresh Plus 1l",
    "p": 2990.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Navlékací korále – Lesní zvířata",
    "p": 599.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Difuzér Angel Wings 100 ml",
    "p": 159.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Chytré kvízy Malý angličtinář",
    "p": 209.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bellinda Spodní prádlo*",
    "p": 249.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Make It Real Neonové náramky",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Jamón Serrano 70 g",
    "p": 64.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Víno Mikulov Sommelier Club 0,75 l",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Srnčí guláš 350 g",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Krůtí roláda 500 g",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Sváteční dezert 500 g",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Dezert 2× 90 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Panettone Al Cioccolato 500 g",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Yankee Candle střední 340 g",
    "p": 599.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu inspirace Mix pro čínskou kuchyni 400 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu inspirace Směs pro mexickou kuchyni 400 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Figaro Tatiana 172 g",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Roshen Oplatky 216 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Studentská pečeť bublinky 90 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emco Ovesná kaše multipack 5× 55 g",
    "p": 63.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Carla Hořká čokoláda 80 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Wasa Sandwich 40 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "illy 250 g",
    "p": 289.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Menu Gold Rýže vietnamská ST25 1 kg",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Senf Hořčice plnotučná 400 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Artemis Řecký olej 1 l",
    "p": 189.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bertolli Extra Virgin Olivový olej 500 ml",
    "p": 249.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Slivovice 0,5 l",
    "p": 429.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Elixír Malina 0,5 l",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Qapka 0,5 l",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "DrWitt 0,75 l",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cappy Pomeranč 1 l",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Martini Prosecco DOC 0,75 l",
    "p": 319.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Soda bicarbona 1 kg",
    "p": 74.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kyselina citronová 1 kg",
    "p": 189.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gillette Fusion*",
    "p": 899.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gillette Mach3*",
    "p": 599.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Duck Fresh Discs 36 ml",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Duck Fresh Discs 2× 36 ml",
    "p": 114.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vepřová pečeně bez kosti – v celku 1 kg",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jihlavanka Standard Mletá káva 1 kg",
    "p": 399.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Merci 210 g",
    "p": 159.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Majola Slunečnicový olej 1 l",
    "p": 65.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kuře chlazené 1 kg",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hellmann’s Majonéza 625 ml",
    "p": 116.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Rajčata cherry oválná 250 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hrozny révy vinné bílé bezsemenné 500 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Borůvky 125 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Šunka Marina 100 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Srdce domova Smetana ke šlehání 31% 200 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Actimel Zakysaný nápoj 12× 100 g",
    "p": 136.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hovězí přední žebro s kostí 1 kg",
    "p": 219.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Výrobek z mělněného masa mix 750 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřová krkovice s kostí plátky 1 kg",
    "p": 219.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřová játra 1 kg",
    "p": 99.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hovězí maso na tatarák 250 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kuřecí stehna maxi 1 kg",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Krůtí spodní stehna paličky 1 kg",
    "p": 124.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřové sádlo 500 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Pomelo",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Clever Citrony 500 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jablko Gala 1 kg",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hruška Konference 1 kg",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jahody 250 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Ananas",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Nice Bites Kešu natural 500 g",
    "p": 205.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Nice Bites Kešu pražené solené 500 g",
    "p": 215.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Celer bulva 1 kg",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BIO Zázvor 100 g",
    "p": 16.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Clever Med květový 900 g",
    "p": 144.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Paprika červená 1 kg",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Cibulka lahůdková",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Fit bagetka s kváskem 80 g",
    "p": 8.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Rohlík s anglickou slaninou 120 g",
    "p": 25.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Pizza žemle 80 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Toustový chléb máslový 500 g",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Chléb konzumní 500 g",
    "p": 26.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Strouhanka 500 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Srdce Domova Vánočka máslová s rozinkami a mandlemi",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Oskar Slunečnicový chléb, Vícezrnný chléb 505 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Selská šunka 100 g",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Dušená šunka 100 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Šunka dušená kulatá 100 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kuřecí prsní šunka 100 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Javořický točený salám 100 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Trampské cigáro 100 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vysočina 100 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Ardenská paštika se zeleným pepřem 100 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Gothajský salám 100 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Brambory konzumní pozdní 1 kg",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Máslové rohlíčky 200 g",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Ölz Zimní štola 400 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Srdce domova Vánoční cukroví 420 g",
    "p": 199.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Chorizo Ibérico 80 g",
    "p": 77.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Prosciutto di Parma 90 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Antipasty 150 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Vánoční cukroví 300 g",
    "p": 239.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Nutella Lískooříškový krém 600 g",
    "p": 188.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Hungarian salami 380 g",
    "p": 229.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Antipasto Misto 150 g",
    "p": 139.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Carpaccio s parmezánem a olivovým olejem 100 g",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Baklava 500 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Occelli in chestnut leaves 80 g",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Tiramisu 2× 90 g",
    "p": 40.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Srdce domova Acidofilní mléko 950 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Olešnický tvaroh jemný 230 g",
    "p": 47.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA High protein kapsička 120 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Bílinská kyselka 1 l",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kroměřížský speciál Lovecký salám 450 g",
    "p": 169.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Vídeňské párečky, Vídeňské párečky se sýrem 200 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Uzená kýta 1 kg",
    "p": 269.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Cibule bistro Omáčka 400 ml",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Restované nudle 300 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Pražská šunka nejvyšší jakosti",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Matjesy v oleji 200 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Flora Original 1 kg",
    "p": 199.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Sushi salmon set vánoční edice 330 g",
    "p": 239.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jihočeské Pomazánkové tradiční natur 150 g",
    "p": 40.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Měkký salám 400 g",
    "p": 45.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Pršuto panenka 100 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Camembert 120 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jihočeský Eidam 30 % Plátky 100 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jihočeská Niva 45 % t. v s. 100 g",
    "p": 38.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Gervais 80 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Lučina 120 g",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Korbáč 55 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jihočeský Cottage 150 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Gran Moravia Porce 100 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Sýýýr Gouda 48% Plátky 100 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Olma Selské mléko 3,9% 1 l",
    "p": 42.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Olma Kysaná smetana 16% 200 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Olma Klasik jogurt bílý 150 g",
    "p": 10.5,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Choceňský Smetanový jogurt 150 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Můj skyr 0% 130 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Milko Tvaroh polotučný 250 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Zott Proteinový nápoj vanilka 250 ml",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Pierot 150 g",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Srdce domova Smetana 12% 200 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Lipánek tvarohový -30 % cukru 130 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Activia Nápoj 270 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Galbani Mozzarella 125 g",
    "p": 40.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Nowaco Losos filé 300 g",
    "p": 179.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Clever Maliny 300 g",
    "p": 77.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Bask Bramborové těsto 400 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hamé Májka 192 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vitana Masox 110 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hamé Královská šunka 340 g",
    "p": 199.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Rajčatový protlak 140 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Pure Beef Sugo 400 g",
    "p": 124.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Spak Omáčka 355 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Werther’s Original 70 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Figaro Čokoláda na vaření 90 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Ferrero Rocher Diamant 300 g",
    "p": 349.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vincentka 0,7 l",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Prskavky 28 cm",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "BILLA Premium Fuet Ibérico 150 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Král sýrů Hermelín 120 g",
    "p": 56.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Ředkvičky 250 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Maliny 125 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Pfanner Ledový čaj 1,5 l",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Tyčinka sýrová 85 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Šunkový salám 100 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Opavia Zlaté Club 140 g",
    "p": 37.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Jihočeské trvanlivé mléko 1,5% 1 l",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Grilované kuře",
    "p": 165.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kaiserka natural 100 g",
    "p": 4.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Président Plátky 100 g",
    "p": 51.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Kiwi Gold",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřové koleno přední 1 kg",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vinná klobása 1 kg",
    "p": 163.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hovězí roštěná v celku Chlapská porce 100 g",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřové sádlo na škvaření 1 kg",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Hovězí mělněné na přípr. burgrů a kuliček 475 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Zabijačkový balíček 1 kg",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Billa",
    "n": "Vepřové ocásky 1 kg",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kostíci 109 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Mléko čerstvé 1,5% 1 l",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "JOJO Želé bonbony 80 g",
    "p": 25.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mattoni Imuno 0,7 l",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Poleva na vaření 90 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kladenská pečeně* 100 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Zdobení pestré 80 g",
    "p": 38.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Marcipán 200 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pór",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Štola 500 g",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Tatranky 33 g",
    "p": 11.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kávenky 50 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Templářské sklepy Čejkovice 0,75 l",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Knedlíky s burizony 400 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Král Sýrů Hermelín 120 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Kukuřice 230 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Passata 690 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jablka Gala skládaná 1 kg",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kornbageta s kváskem 115 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Burek 79 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Laktos Cottage 200 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Madeta Romadur 100 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Apetito Smetanové XXL 187 g",
    "p": 72.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Camembertová pomazánka 100 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nowaco Filé 300 g",
    "p": 114.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Cavalier 130 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Müllermilch Mléčný nápoj 382 ml",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hašlerky 90 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Manner Oplatky 75 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Roshen Oplatky 72 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Granko 400 g",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pickwick Ranní 175 g",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Paštika 120 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Heinz Kečup jemný 460 g",
    "p": 77.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cool 0,5 l",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lišácké jablko 0,5 l",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "B42V Eccentric Vodka 0,5 l",
    "p": 219.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Captain Morgan 0,7 l",
    "p": 499.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jean Claude Mas 0,75 l",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Republica Exclusive 0,5 l",
    "p": 339.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hello XXL Ovocná svačinka 200 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hami Masozeleninový příkrm 250 g",
    "p": 52.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hello Ovocná svačinka 190 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hami Sušenky Safari 180 g",
    "p": 72.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sunar Křupky 50 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sunar Mléčná kaše 210 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Ovocné pyré 90 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Olivy zelené s mandlí 355 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Gouda mladá 48% 100 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Zaanlander uleželý 48% 100 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Zaanlander mladý 48% 100 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Chorizo Iberico 200 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Salámky 105 g",
    "p": 62.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Zdobicí poleva tmavá kakaová 140 g",
    "p": 86.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Zdobení bílé 80 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Gerber Cereal Mlíčko s kaší 2× 200 ml",
    "p": 74.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sunar Ovocná kašička 120 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "L'OR Kapsle",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "L'OR 1 kg",
    "p": 699.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Fuet Extra 150 g",
    "p": 61.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Lísková jádra 500 g",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Klasik 400 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Le & Co Šunka nejvyšší jakosti* 100 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vepřová šunka dušená Idema* 100 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Šunka dušená výběrová 100 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Choceňský smetanový jogurt bílý 150 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zmrzlina Magnum pinta 440 ml",
    "p": 199.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nowaco Vlnky do trouby 750 g",
    "p": 77.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "PERLA ORIGINS 500 g",
    "p": 239.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Giana Uzené šproty v oleji 160 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lagris Rýže parboiled 400 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Korunní 1,5 l",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lobkowicz Premium 0,5 l",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "TUC Bake Rolls 80 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cielo Prosecco Frizzante DOC 0,75 l",
    "p": 189.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kubík Ovocná svačinka 100 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Spianata Romana 80 g",
    "p": 66.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Mortadella 80 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Essa Čočka červená 500 g",
    "p": 37.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Ovocná tyčinka 25 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Hamé Zeleninová směs k přípravě bramborového salátu 330 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Madeta Jihočeský tvaroh polotučný 250 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nugeta 340 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Aroma vanilkové 38 ml",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Dr. Oetker Zdobení druhy 81 g",
    "p": 86.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mandarinky Pitufo 2,3 kg 1 kg",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Salát Párty mix 180 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Salát Porsito mix 100 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Baby špenát 125 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mrkev 1 kg",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emma Klikva – brusinka kanadská 100 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sedlácký salám* 100 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "PREMIUM Vídeňské párky* ** 100 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Salám Princ* 100 g",
    "p": 43.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pikantní slanina Delikates* 100 g",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Ponnath Vídeňské minipárečky se sýrem 200 g",
    "p": 74.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Poličan 75 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kuřecí prsní šunka* 100 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Burger Angus 260 g",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albertovo čerstvé Kuřecí křídla 1 kg",
    "p": 119.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kobliha s meruň- kovou náplní 80 g",
    "p": 11.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Cereální raženka 80 g",
    "p": 8.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Česneková bagetka grahamová 67 g",
    "p": 9.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mřížka pudink jahoda 85 g",
    "p": 14.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Čajové pečivo 220 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sváteční rohlíčky 200 g",
    "p": 66.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mistrovský pecen 600 g",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Mistrovská máslová makovka 70 g",
    "p": 12.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Marlenka Dort 800 g",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Eidam 45% 500 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Veselá kráva 120 g",
    "p": 53.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Gold – plátky 150 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Kunín Mléčná krupice 150 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Florian Drink 400 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Monte Snack 29 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Tlapková patrola 105 g",
    "p": 16.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lipánek Tvarohový 130 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Don Peppe Plněné knedlíky 600 g",
    "p": 97.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pizza Ristorante 355 g",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Špenát sekaný 400 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Rama Máslová příchuť 400 g",
    "p": 84.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Salát à la krab 100 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Poctivá Majonéza 425 ml",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Paštika ve skle 125 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sommelier Collection Bordeaux Château de Saillans 0,75 l",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Emco Tyčinka 35 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Teekanne Bylinný čaj 36 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Jacobs Krönung 200 g",
    "p": 289.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "PERLA OVOCNÝ ČAJ 40 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "PERLA ORIGINS 250 g",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Halls Bonbony 33,5 g",
    "p": 17.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Wrigley's Big Red Žvýkačky 14 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Geisha Čokoláda 100 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Studentská pečeť 90 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Čokoládové pralinky 200 g",
    "p": 139.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Pringles Chips 165 g",
    "p": 64.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nutella B-ready 44 g",
    "p": 33.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zlaté polomáčené 100 g",
    "p": 25.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Manner Knuspino Oplatky 110 g",
    "p": 33.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "KK Arašídy 150 g",
    "p": 48.6,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Maggi Bujón 60 g",
    "p": 41.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Panzani Omáčka na těstoviny 400 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vitana Majoránka drhnutá 5 g",
    "p": 15.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Česká chuť Okurky sterilované 350 g",
    "p": 45.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "World's Market Olivy 235 g",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Giana Tuňák – kousky 170 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Znojmia Zelí bílé 510 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Relax Exotica 1 l",
    "p": 52.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vinařství Ludwig 0,75 l",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "La Grande Célébration Sekt 0,75 l",
    "p": 89.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Consigna 0,75 l",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Masso Antico Primitivo 0,75 l",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vinselekt Michlovský 0,75 l",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Vaječný Sen Likér 0,5 l",
    "p": 169.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Beefeater Gin 0,7 l",
    "p": 509.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Metaxa 0,7 l",
    "p": 489.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sunar Masozeleni- nové pyré 120 g",
    "p": 57.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Colgate Ústní voda 1 l",
    "p": 239.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Lucerna s vánočním designem 120 g",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Prskavky*",
    "p": 479.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Müsli 350 g",
    "p": 74.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Konzervovaná rajčata 400 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Jáhly 500 g",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Těstoviny pšeničné 500 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Ovesné vločky 500 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Celozrnná oplatka 30 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Rýžové chlebíčky v čokoládě 100 g",
    "p": 42.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Ghee 400 ml",
    "p": 229.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Javorový sirup 250 ml",
    "p": 139.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Bio Extra panenský olivový olej 500 ml",
    "p": 179.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Pure Juicy Smoothie 250 ml",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Albert Pure Juicy Ginger Shot 180 ml",
    "p": 42.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Nabídka sýrů na této straně se může na jednotlivých prodejnách lišit.",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Okurky 360 g",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Excellent Maďarská pikantní klobása 80 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Sněžný pluh",
    "p": 469.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "K-Pop Demon Hunters Flipamellows",
    "p": 299.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Auto nákladní",
    "p": 349.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "ETA Elektrický pečicí hrnec Pečenka Ceramic",
    "p": 2999.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zmrzlina Carte d'Or 1000 ml",
    "p": 184.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Asia Time Omáčka 150 ml",
    "p": 43.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zmrzlina Míša multipack 55 ml",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zmrzlina Twister multipack 8× 50 ml",
    "p": 136.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Olma Dezert pudingový 200 g",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zmrzlina Magnum multipack 330 ml",
    "p": 194.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Zmrzlina Ben & Jerry's 465 ml",
    "p": 243.0,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
    "n": "Natura 1,5 l",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FORMIL Kapsle na praní 3v1",
    "p": 159.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Prosecco Treviso 1 l",
    "p": 109.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Avokádo",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Šunka nejvyšší jakosti 100 g",
    "p": 31.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "VITA D´OR Řepkový olej 1 l",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "KOSTELECKÉ UZENINY Křemešník/Uherák 380 g",
    "p": 219.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Tučný tvaroh 250 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Smetana ke šlehání 250 ml",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Kedlubna",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Zelí bílé 1 kg",
    "p": 19.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Bio citróny 500 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Roma rajčata 500 g",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Kytice Měsíce",
    "p": 169.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Pstruh duhový lososovitý filet 100 g",
    "p": 38.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Holandský karbanátek s goudou 600 g",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "DELUXE Angus Striploin Steak 250 g",
    "p": 299.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "HATHERWOOD Irský Rump steak 250 g",
    "p": 199.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Bio Hovězí tatarský biftek 200 g",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Žitný chléb bez droždí 450 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Vícezrnný diamant 90 g",
    "p": 12.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Srbská kostka se sýrem 90 g",
    "p": 12.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ALESTO SELECTION Směs ořechů 200 g",
    "p": 79.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Kolekce cukroví Zimní pohádka s máslem 500 g",
    "p": 249.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FAVORINA Sváteční rohlíčky 230 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FAVORINA Pracny 230 g",
    "p": 69.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "FAVORINA Polomáčené rohlíčky /Kytičky s lískovými ořechy 250 g",
    "p": 129.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Panettone bez lepku 240 g",
    "p": 64.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Krájená klobása 75 g",
    "p": 27.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK PURE Farmářský pršut 80 g",
    "p": 32.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ČERSTVÁ PORCE Šunková klobása 100 g",
    "p": 21.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ČERSTVÁ PORCE Pivní salám 100 g",
    "p": 20.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MILKO Řecký jogurt bílý/ochucený 140 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "ZOTT Zottarella 200 g",
    "p": 36.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MÜLLER Mix 130 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MÜLLER Mix Crunchy 130 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MÜLLER Riso 200 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "MYLORD Filé z aljašské tresky 4 x 100 g",
    "p": 149.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "NOWACO Křupavé stripsy 4 x 100 g",
    "p": 126.5,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "DR. OETKER Ristorante pizza 320 g",
    "p": 54.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "OPAVIA Zlaté Esíčka skořicové 220 g",
    "p": 29.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "CORNY BIG 50 g",
    "p": 22.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "HARIBO Zlatí medvídci 200 g",
    "p": 37.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "NUTELLA 600 g",
    "p": 178.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "KNORR Bohatý bujón 112 g",
    "p": 57.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "SAMYANG BULDAK Carbonara/Cheese 130 g",
    "p": 59.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "YUM YUM Instantní polévka 60 g",
    "p": 18.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "METAXA 5* 0,7 l",
    "p": 449.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "BOŽKOV Vodka 0,5 l",
    "p": 168.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Eidam 250 g",
    "p": 46.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PILOS Palouček v kelímku 150 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Vepřové sádlo 250 g",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "TASTINO Vícezrnný toastový chléb 375 g",
    "p": 28.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Croissant s lískooříškovou náplní 100 g",
    "p": 44.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "SPORTYFEEL Whey protein 420 g",
    "p": 369.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "SOLEVITA Pomerančová šťáva 100% 1 l",
    "p": 39.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "NESCAFÉ Instantní káva 200 g",
    "p": 238.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Primitivo Puglia 0,75 l",
    "p": 99.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "COOL Nealko 0,5 l",
    "p": 23.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "QUEEN MARGOT Skotská whisky 0,7 l",
    "p": 279.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Nákupní taška na kolečkách 40 l",
    "p": 729.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Ananas 1 kg",
    "p": 49.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "Cibule červená 1 kg",
    "p": 34.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Lidl",
    "n": "PIKOK Kuřecí prsní šunka 100 g",
    "p": 24.9,
-   "t": "2026-12-09"
+   "t": "2026-12-11"
   },
   {
    "s": "Albert",
