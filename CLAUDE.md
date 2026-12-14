@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.15** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.16** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -163,6 +163,13 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Makrá na deň `mT(k)`: bielkoviny `protT()` 1,8 g/kg (vytrvalosť 1,6; pri chudnutí +0,4; s % tuku max 2,6 g/kg čistej hmoty), tuky 23 % (tréning) / 27 % kcal v rozmedzí 0,8–1,3 g/kg, sacharidy zvyšok (min 2,5 g/kg). Voda `spWat`.
 - Plánovač: `spRoles` označí jedlo pred/po tréningu, `sc()` v športe preferuje chudé jedlá s bielkovinami (`spq`), `shrink` nevymení jedlo za tučnejšie. `mpFitS` dopočíta porcie aj pomer príloh (`MP.cf`, `CRB`, `mpAm(r,x,cf)`) a proteínový shake (`MP.sh`, 0–2 odmerky, len keď chýbajú bielkoviny). Pseudo-recepty `PSK` (shake), `PKK` (kreatín, do nákupu). Snapshot: `sp`, deň `tg`, `tr`, `wat`, `cr`; shake je posledná položka dňa (`sup`, `lb`, `rl`).
 - UI: Průvodce krok 1 prepínač „Pravidelně trénuju“, krok 6 „Jak trénuješ?“ (`spF()`, poradie `wzOr()`), krok 4 „Makra podle dne“ (`spK4`); Profil → „Sport a trénink“ (`spPR`); Jídelníček ukazuje tréningový/voľný deň, pred/po tréningu, makrá vs. cieľ, vodu a kreatín; Domov a Kalorie berú ciele makier z `mT()`.
+
+**v4.16 – viac tréningov za deň, jedlo pred každým tréningom:**
+- `P.sp.ss` = zoznam tréningov `{t, d:[dni], mn, i, tm}` (starý jeden tréning sa prevedie v `spD()`), čas `tm` r/d/o/v (`SPTH` = 6:30/10:00/15:00/18:30), prekrývajúce sa idú po sebe (`spSes(k)`). `spTr(k)` = súčet dňa (`ss` zoznam).
+- `mH(sl)` približné časy jedál; `spPlan(k,sl)`: pred každým tréningom jedlo najviac 3 h pred ním, inak **svačina navyše** (`MP.ex[deň]`, vyberá `mpBuild` s rolou pred tréningom, porcie `px["x"+d+"_"+i]`, v nákupe aj súčtoch), jedlo po tréningu, shake hneď po hlavnom tréningu.
+- Proteín v prášku len ako shake po tréningu, len v tréningový deň: s vodou (`PSK`) alebo s mliekom (`PSM`, `P.sp.wm`), `SHK()`. Recepty s proteínom v jedle odstránené.
+- `mpBuild` v športe po dopočte vymení najslabšie jedlo dňa s málo bielkovinami (< 95 %) za bielkovinovejšie (aj obed do zásoby).
+- Snapshot: položky majú `j` (slot) a `h` (čas), sú zoradené podľa času; deň má `trl` (tréningy s časom). `wzEd` kreslí podľa času s riadkami tréningov (`trRow`), ťuknutie na jedlo = suroviny a postup (`WZI`, `mDet`). Krok 4 ukazuje hneď celý týždeň (`wzEd`), prehľad obedov „Po–St …“ je zrušený.
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 1. **Funkcie navyše** (v4.13 dočasne v Profil → „Další funkce“, `#pxf`) – používateľ ešte nerozhodol, kam natrvalo. Návrh (A = nenápadne, B = bližšie k použitiu):

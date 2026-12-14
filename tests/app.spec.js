@@ -205,9 +205,17 @@ test('pruvodce: jidlo jde vymenit za jine z nabidky nebo odebrat, ovoce jen cele
   await page.getByText('Pokračovat').click();
   await page.locator('#budget button.wzc').click();
   await page.waitForFunction(() => window.MP && MP.px, null, { timeout: 20000 });
-  await page.getByText('Zobrazit celý týden a upravit jídla').click();
+  // cely tyden je videt hned, bez prehledu obedu
+  await expect(page.getByText('Zobrazit celý týden a upravit jídla')).toHaveCount(0);
+  await expect(page.locator('#wz .wzw')).toHaveCount(0);
   const rows = page.locator('#wzed .hpr');
   await expect(rows).toHaveCount(4);
+  // klepnuti na jidlo ukaze suroviny a postup
+  await rows.nth(0).locator('.jan').click();
+  await expect(page.locator('#wzed .jax')).toContainText('Suroviny');
+  await expect(page.locator('#wzed .jax')).toContainText('Postup');
+  await rows.nth(0).locator('.jan').click();
+  await expect(page.locator('#wzed .jax')).toHaveCount(0);
   // vymenit snidani za jinou z nabidky
   const before = await rows.nth(0).locator('.mn').innerText();
   await rows.nth(0).locator('button[aria-label="Vyměnit jídlo"]').click();
@@ -294,7 +302,7 @@ test('pohyb: posuvny prepinac, nastaveni animaci a vibraci v profilu', async ({ 
   await expect(page.locator('#phv')).not.toBeChecked();
 });
 
-test('sport: trenink v pruvodci, makra podle dne, protein a kreatin v nakupu', async ({ page }) => {
+test('sport: vic treninku za den, jidlo pred kazdym treninkem, protein jen po treninku', async ({ page }) => {
   await open(page);
   await page.evaluate(() => { P.w = 80; P.goal = 0; sp(); wzNew(); });
   await page.locator('.wzsp1 .sw').check();
@@ -302,34 +310,53 @@ test('sport: trenink v pruvodci, makra podle dne, protein a kreatin v nakupu', a
   await expect(page.locator('.wzn')).toHaveText('1 / 5');
   await page.locator('#wz .wzc').click();
   await expect(page.locator('.wzh')).toHaveText('Jak trénuješ?');
-  // silovy trenink Po, St, Pa
-  await page.locator('#wz .wzv', { hasText: 'Silový' }).click();
-  expect(await page.evaluate(() => P.sp.d)).toEqual([0, 2, 4]);
+  // prvni trenink: posilovna rano Po St Pa
+  await page.locator('#wz .sps1 .wzo2', { hasText: 'Posilovna' }).click();
+  await page.locator('#wz .sps1 .wzr4 .wzo', { hasText: 'Ráno' }).click();
+  // druhy trenink: hra vecer Po Ut Ct
+  await page.locator('#wz .spad').click();
+  await expect(page.locator('#wz .sps1')).toHaveCount(2);
+  const s2 = page.locator('#wz .sps1').nth(1);
+  await s2.locator('.wzo2', { hasText: 'Hra a kontakt' }).click();
+  for (const d of ['Po', 'Út', 'Čt']) await page.locator('#wz .sps1').nth(1).locator('.wzr7 .wzo', { hasText: d }).click();
+  await page.locator('#wz .sps1').nth(1).locator('.wzr5 .wzo', { hasText: '90' }).click();
+  await page.locator('#wz .sps1').nth(1).locator('.wzr4 .wzo', { hasText: 'Večer' }).click();
+  await page.locator('#wz .wzr2 .wzo', { hasText: 'S mlékem' }).click();
+  const ss = await page.evaluate(() => P.sp.ss.map(x => x.t + x.tm + x.d.join('')));
+  expect(ss).toEqual(['sr024', 'kv013']);
   await expect(page.locator('#wz .spk')).toContainText('Tréninkový den');
   const r = await page.evaluate(() => {
-    wzS(2); wzSet('c', 2); wzGen();
+    P.mn = 4; wzS(2); wzSet('c', 2); wzGen();
     const sn = mpSnap('t');
     return {
       dev: mpDev(MP), sp: sn.sp,
-      days: sn.days.map(d => { let k = 0, b = 0, s = 0; d.ms.forEach(m => { k += m.kcal; b += m.b; s += m.s; }); return { tr: !!d.tr, k, g: d.g, b, tb: d.tg.b, s, cr: d.cr }; }),
+      days: sn.days.map(d => { let k = 0, b = 0, s = 0; d.ms.forEach(m => { k += m.kcal; b += m.b; s += m.s; });
+        return { n: (d.trl || []).length, k, g: d.g, b, tb: d.tg.b, s, ms: d.ms.map(m => ({ h: m.h, rl: m.rl || '', sup: !!m.sup, n: m.n })), trl: d.trl }; }),
       shop: sn.shop.map(x => x.n).join('|'),
+      rec: R.filter(x => !x.sup && x.i.some(g => g.k[0] == 'protein')).length,
     };
   });
   expect(r.sp).toBe(1);
+  expect(r.rec).toBe(0);
   expect(r.dev).toBeLessThanOrEqual(0.03);
-  const tr = r.days.filter(d => d.tr), rest = r.days.filter(d => !d.tr);
-  expect(tr.length).toBeGreaterThan(0);
-  expect(rest.length).toBeGreaterThan(0);
-  // treninkove dny maji vic kcal i sacharidu
+  const two = r.days.filter(d => d.n == 2), rest = r.days.filter(d => !d.n);
+  expect(two.length).toBeGreaterThan(0);
   const avg = (a, f) => a.reduce((x, d) => x + d[f], 0) / a.length;
-  expect(avg(tr, 'g')).toBeGreaterThan(avg(rest, 'g'));
-  expect(avg(tr, 's')).toBeGreaterThan(avg(rest, 's'));
-  // bilkoviny aspon 90 % cile kazdy den
-  r.days.forEach(d => expect(d.b).toBeGreaterThanOrEqual(d.tb * 0.9));
+  expect(avg(two, 'g')).toBeGreaterThan(avg(rest, 'g'));
+  for (const d of r.days) {
+    expect(d.b).toBeGreaterThanOrEqual(d.tb * 0.9);
+    // pred kazdym treninkem je jidlo (nejvys 3 h pred zacatkem)
+    for (const t of d.trl || []) expect(d.ms.some(m => !m.sup && m.h < t.h && m.h >= t.h - 3)).toBe(true);
+    // shake jen v treninkovy den a po treninku
+    for (const m of d.ms.filter(m => m.sup)) { expect(d.n).toBeGreaterThan(0); expect(m.rl).toBe('Hned po tréninku'); expect(m.n).toContain('mlékem'); }
+  }
+  // ranni trenink: jidlo pred nim navic a snidane po nem
+  const mon = r.days.find(d => d.n == 2);
+  expect(mon.ms[0].rl).toBe('Před tréninkem');
+  expect(mon.ms.some(m => /^Po tréninku/.test(m.rl))).toBe(true);
   expect(r.shop).toMatch(/kreatin/i);
-  // shrnuti ukazuje makra podle dne
   await expect(page.locator('#wz .spc')).toContainText('Trénink');
-  // profil: radek Sport a trenink
+  await expect(page.locator('#wzed .jtrr')).not.toHaveCount(0);
   await page.evaluate(() => { wzSave(); go('profile'); });
-  await expect(page.locator('#pv10')).toContainText('3× týdně');
+  await expect(page.locator('#pv10')).toContainText('6× týdně');
 });
