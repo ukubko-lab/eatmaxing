@@ -293,3 +293,43 @@ test('pohyb: posuvny prepinac, nastaveni animaci a vibraci v profilu', async ({ 
   await expect(page.locator('body')).toHaveClass(/mo0/);
   await expect(page.locator('#phv')).not.toBeChecked();
 });
+
+test('sport: trenink v pruvodci, makra podle dne, protein a kreatin v nakupu', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { P.w = 80; P.goal = 0; sp(); wzNew(); });
+  await page.locator('.wzsp1 .sw').check();
+  expect(await page.evaluate(() => spOn())).toBe(true);
+  await expect(page.locator('.wzn')).toHaveText('1 / 5');
+  await page.locator('#wz .wzc').click();
+  await expect(page.locator('.wzh')).toHaveText('Jak trénuješ?');
+  // silovy trenink Po, St, Pa
+  await page.locator('#wz .wzv', { hasText: 'Silový' }).click();
+  expect(await page.evaluate(() => P.sp.d)).toEqual([0, 2, 4]);
+  await expect(page.locator('#wz .spk')).toContainText('Tréninkový den');
+  const r = await page.evaluate(() => {
+    wzS(2); wzSet('c', 2); wzGen();
+    const sn = mpSnap('t');
+    return {
+      dev: mpDev(MP), sp: sn.sp,
+      days: sn.days.map(d => { let k = 0, b = 0, s = 0; d.ms.forEach(m => { k += m.kcal; b += m.b; s += m.s; }); return { tr: !!d.tr, k, g: d.g, b, tb: d.tg.b, s, cr: d.cr }; }),
+      shop: sn.shop.map(x => x.n).join('|'),
+    };
+  });
+  expect(r.sp).toBe(1);
+  expect(r.dev).toBeLessThanOrEqual(0.03);
+  const tr = r.days.filter(d => d.tr), rest = r.days.filter(d => !d.tr);
+  expect(tr.length).toBeGreaterThan(0);
+  expect(rest.length).toBeGreaterThan(0);
+  // treninkove dny maji vic kcal i sacharidu
+  const avg = (a, f) => a.reduce((x, d) => x + d[f], 0) / a.length;
+  expect(avg(tr, 'g')).toBeGreaterThan(avg(rest, 'g'));
+  expect(avg(tr, 's')).toBeGreaterThan(avg(rest, 's'));
+  // bilkoviny aspon 90 % cile kazdy den
+  r.days.forEach(d => expect(d.b).toBeGreaterThanOrEqual(d.tb * 0.9));
+  expect(r.shop).toMatch(/kreatin/i);
+  // shrnuti ukazuje makra podle dne
+  await expect(page.locator('#wz .spc')).toContainText('Trénink');
+  // profil: radek Sport a trenink
+  await page.evaluate(() => { wzSave(); go('profile'); });
+  await expect(page.locator('#pv10')).toContainText('3× týdně');
+});
