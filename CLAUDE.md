@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.16** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.17** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -170,6 +170,11 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Proteín v prášku len ako shake po tréningu, len v tréningový deň: s vodou (`PSK`) alebo s mliekom (`PSM`, `P.sp.wm`), `SHK()`. Recepty s proteínom v jedle odstránené.
 - `mpBuild` v športe po dopočte vymení najslabšie jedlo dňa s málo bielkovinami (< 95 %) za bielkovinovejšie (aj obed do zásoby).
 - Snapshot: položky majú `j` (slot) a `h` (čas), sú zoradené podľa času; deň má `trl` (tréningy s časom). `wzEd` kreslí podľa času s riadkami tréningov (`trRow`), ťuknutie na jedlo = suroviny a postup (`WZI`, `mDet`). Krok 4 ukazuje hneď celý týždeň (`wzEd`), prehľad obedov „Po–St …“ je zrušený.
+
+**v4.17 – tréningy v Kaloriách:**
+- Kalorie → karta „Moje tréninky“ (`#ktr`, `ktrR()`, stav formulára `KT`): aktivita z `AT` (vyhľadávanie `ktQ`), dni, dĺžka, čas → ukladá sa do `P.sp.ss` ako `{a, met, t, d, mn, i, tm}` (`t` podľa kategórie `SPC`), zapne športový režim. `spSes` použije `met` aktivity, názov `spNm()`.
+- Dnešný tréning „✓ Odcvičeno“ (`ktDo`) zapíše aktivitu s `sp` = index tréningu; `spTrK` pripočíta len neodcvičené tréningy.
+- Jedálniček si pamätá podpis tréningov (`sps` = `spSig()`); keď sa zmenia, Kalorie aj Jídelníček ukážu „Přepočítat jídelníček“ (`ktStale`, → `wzNew`).
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 1. **Funkcie navyše** (v4.13 dočasne v Profil → „Další funkce“, `#pxf`) – používateľ ešte nerozhodol, kam natrvalo. Návrh (A = nenápadne, B = bližšie k použitiu):
