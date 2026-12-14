@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.14** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.15** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -156,6 +156,13 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Vibrácie `hap("l"|"s")`: Android `navigator.vibrate`, iPhone (iOS 18+) trik so skrytým `<input type=checkbox switch>`. Len pri: odškrtnutí v nákupnom zozname, pridaní jedla/do zoznamu, hotovom jedálničku, „Nakoupeno“, splnenom cieli (`fxVib` → `hap`).
 - Profil → Vzhled: „Animace“ Výrazné / Jemné (predvolené) / Vypnuté (`P.mo` 2/1/0, `moSet`, trieda `body.mo0`) a prepínač „Vibrace“ (`P.hp`, 0 = vypnuté). Rešpektuje sa aj systémové „obmedziť pohyb“ (`FXR`).
 - CSS nových obrazoviek je v `<style>` pred `.seg{display:grid;` (prefixy `wz*`, `ja*`, `k*`, `n*`, `p*`, `rc*`).
+
+**v4.15 – športový režim plánovača:**
+- `P.sp` (`spD()` predvolené, `spOn()` zapnuté): `t` druh (s silový / v vytrvalostný / k kolektívny, `SPT` s MET podľa intenzity), `d` tréningové dni (0 = Po), `mn` minúty, `i` intenzita 1–3, `tm` čas (r/o/v), `ne` aktivita mimo tréningu (1,3/1,45/1,6), `wh` proteín, `cr` kreatín, `bf` % tuku (0 = nezadané).
+- Energia: `cg()` = BMR (Mifflin–St Jeor, s % tuku Katch-McArdle) × `ne`, cieľ −15 % / +10 %; tréning `spTr(k)` = (MET−1) × kg × h, `spTrK` ho pripočíta k dňu (len keď nie je zapísaná aktivita), `dayBurn` ho obsahuje.
+- Makrá na deň `mT(k)`: bielkoviny `protT()` 1,8 g/kg (vytrvalosť 1,6; pri chudnutí +0,4; s % tuku max 2,6 g/kg čistej hmoty), tuky 23 % (tréning) / 27 % kcal v rozmedzí 0,8–1,3 g/kg, sacharidy zvyšok (min 2,5 g/kg). Voda `spWat`.
+- Plánovač: `spRoles` označí jedlo pred/po tréningu, `sc()` v športe preferuje chudé jedlá s bielkovinami (`spq`), `shrink` nevymení jedlo za tučnejšie. `mpFitS` dopočíta porcie aj pomer príloh (`MP.cf`, `CRB`, `mpAm(r,x,cf)`) a proteínový shake (`MP.sh`, 0–2 odmerky, len keď chýbajú bielkoviny). Pseudo-recepty `PSK` (shake), `PKK` (kreatín, do nákupu). Snapshot: `sp`, deň `tg`, `tr`, `wat`, `cr`; shake je posledná položka dňa (`sup`, `lb`, `rl`).
+- UI: Průvodce krok 1 prepínač „Pravidelně trénuju“, krok 6 „Jak trénuješ?“ (`spF()`, poradie `wzOr()`), krok 4 „Makra podle dne“ (`spK4`); Profil → „Sport a trénink“ (`spPR`); Jídelníček ukazuje tréningový/voľný deň, pred/po tréningu, makrá vs. cieľ, vodu a kreatín; Domov a Kalorie berú ciele makier z `mT()`.
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 1. **Funkcie navyše** (v4.13 dočasne v Profil → „Další funkce“, `#pxf`) – používateľ ešte nerozhodol, kam natrvalo. Návrh (A = nenápadne, B = bližšie k použitiu):
