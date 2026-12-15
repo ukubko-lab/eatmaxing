@@ -360,3 +360,34 @@ test('sport: vic treninku za den, jidlo pred kazdym treninkem, protein jen po tr
   await page.evaluate(() => { wzSave(); go('profile'); });
   await expect(page.locator('#pv10')).toContainText('6× týdně');
 });
+
+test('kalorie: zapis treninku (aktivita, dny, delka, cas) se propise do jidelnicku', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { P.w = 80; sp(); go('kcal'); });
+  await page.locator('#ktr .kad').click();
+  await page.fill('#ktq', 'fotbal');
+  await page.selectOption('#ktsl', { label: 'Fotbal (7 MET)' });
+  const wd = await page.evaluate(() => wdOf(TD));
+  await page.locator('#ktr .ktf .wzr7 .wzo').nth(wd).click();
+  await page.locator('#ktr .ktf .wzr5 .wzo', { hasText: '90' }).click();
+  await page.locator('#ktr .ktf .wzr4 .wzo', { hasText: 'Večer' }).click();
+  await page.locator('#ktr button', { hasText: 'Uložit' }).click();
+  const st = await page.evaluate(() => ({ on: spOn(), ss: P.sp.ss, trk: spTrK(TD) }));
+  expect(st.on).toBe(true);
+  expect(st.ss).toEqual([{ a: 'Fotbal', met: 7, t: 'k', d: [st.ss[0].d[0]], mn: 90, i: 2, tm: 'v' }]);
+  expect(st.trk).toBeGreaterThan(600);
+  // dnesni trenink: odcviceno -> zapise se aktivita a planovany se uz nepricita
+  await page.locator('#ktr .ktd .chip').click();
+  expect(await page.evaluate(() => [spTrK(TD), bn(day())])).toEqual([0, st.trk]);
+  await expect(page.locator('#ktr .ktok')).toBeVisible();
+  // pruvodce zna trenink z Kalorii a jidelnicek ho ma
+  await page.evaluate(() => { wzNew(); wzS(6); });
+  await expect(page.locator('#wz .sps1 .spn b')).toHaveText('Fotbal');
+  const n = await page.evaluate(() => { wzS(2); wzGen(); wzSave(); const pl = plA(); return pl.days.filter(d => (d.trl || []).some(t => t.a == 'Fotbal')).length; });
+  expect(n).toBeGreaterThan(0);
+  // zmena treninku -> jidelnicek upozorni na prepocitani
+  await page.evaluate(() => { go('kcal'); ktE(0); KT.mn = 60; ktS(); });
+  await expect(page.locator('#ktr .kts')).toBeVisible();
+  await page.evaluate(() => go('plans'));
+  await expect(page.locator('#pll .kts')).toContainText('Přepočítat jídelníček');
+});
