@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.18** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.19** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -185,8 +185,15 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Profil → „O aplikaci“** (`#pab`): Přidat na plochu (`insH`, Android `beforeinstallprompt` → `BIP`, iOS návod), Napsat zpětnou vazbu (`fbSend`; `FBM` = e-mail, **zatiaľ prázdny → otvorí GitHub issue**), Soukromí a podmínky (`lgH`, aj „Smazat všechna data“ `lgDel`). Domov: karta „Přidej si EatMaxing na plochu“ (`insR`, `#hins`, skryje ✕ → `P.ins`).
 - Rýchlejší štart: `deals.json`/`foods.json` bez `?Date.now()` (`cache:"no-cache"` = len overenie zmeny), vlastné písma, meta popis + `og:*`.
 
+**v4.19 – Fáza 2 „pocit natívnej appky“:**
+- **Panel zdola** `shO(html, titulok)` / `shX()` (`SHC`, trieda `.bsh` – pozor, `.sh` už používa staré tlačidlo; pozadie `.shb`, úchyt `.shg`, obsah `.shc`), stiahnutie prstom `shDr` (nad 110 px alebo rýchlo), Esc, zatvára sa aj pri `go()`. Použitý pre: detail jedla v Jídelníčku (`plOp` – vyrenderuje `.jax` a presunie ho do panelu) a v Průvodcovi (`wzIO`), recept (`rcO`), úpravu záznamu v Kaloriách (`eg` → `egS` ±, `egU`, `egOk`, „Smazat“), vlastnú položku zoznamu (`xlAdd` → `xlOk`). Okná `prompt` pri týchto miestach sú preč.
+- **„Vrátit“ po zmazaní** `toast(text, funkcia_spat)` (`#tst`, 5 s): `dl` (záznam/aktivita), `tg` (odobratie zo zoznamu), `xlRm`, `ktX` (tréning), `qmDel`, `plDel`, `rcDel`. Potvrdzovacie okná ostali len pri zmazaní všetkých dát, nahraní zálohy, `owDel` a uložení receptu bez cien.
+- **Potiahnutie riadku doľava = zmazať**: riadky s `data-sw` (`c<index>` položka z akcie, `x<index>` vlastná položka, `d<index>` záznam v Kaloriách), `swAct`, červená vrstva `.swd`, prah 33 % šírky / 110 px; `touch-action:pan-y`. Test používa CDP `Input.dispatchTouchEvent`.
+- **Nadpis do hornej lišty** pri posunutí (`#tbar`, `tbR` na scroll), **sivé obrysy** v Akciách kým sa nenačíta `deals.json` (`DLD`, `.skc`), **potiahnutie dolu = obnoviť akcie** v Nákupe (`ptrS`, `ptrGo`, `ldd()` vracia Promise), `overscroll-behavior-y:contain` (Chrome neobnoví stránku).
+- Väčšie plochy na ťuknutie (hlavičky a záznamy v Kaloriách, „+ Přidat…“, odkazy „Týden →“, srdiečko, čipy v Profile, ⇄) a o niečo väčšie drobné písmo – blok CSS „v4.19 citelnost“ na konci hlavného `<style>`.
+
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
-0. **Ďalšie fázy z plánu** (návrh z v4.18, čaká na schválenie): **Fáza 2** = pocit natívnej appky (detaily ako panel zdola so stiahnutím, „Vrátit“ po zmazaní, potiahnutie riadku na zmazanie, zmenšujúci sa nadpis, sivé obrysy pri načítaní, potiahnutie na obnovenie, väčšie písmo a plochy na ťuknutie, kontrast). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu, strážca letákov (GitHub issue, keď obchod zlyhá). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
+0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu, strážca letákov (GitHub issue, keď obchod zlyhá). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
 - **E-mail pre spätnú väzbu** (`FBM` v `index.html`) – opýtať sa používateľa, ktorý e-mail použiť (bez súhlasu nevkladať).
 - Texty „Soukromí a podmínky“ nekontroloval právnik – pripomenúť.
 1. ~~**Funkcie navyše**~~ – rozhodnuté vo v4.18 (pozri vyššie). Pôvodný návrh (A = nenápadne, B = bližšie k použitiu):

@@ -214,9 +214,10 @@ test('pruvodce: jidlo jde vymenit za jine z nabidky nebo odebrat, ovoce jen cele
   await expect(rows).toHaveCount(4);
   // klepnuti na jidlo ukaze suroviny a postup
   await rows.nth(0).locator('.jan').click();
-  await expect(page.locator('#wzed .jax')).toContainText('Suroviny');
-  await expect(page.locator('#wzed .jax')).toContainText('Postup');
-  await rows.nth(0).locator('.jan').click();
+  await expect(page.locator('.bsh .jax')).toContainText('Suroviny');
+  await expect(page.locator('.bsh .jax')).toContainText('Postup');
+  await page.locator('.bsh .shx').click();
+  await expect(page.locator('.bsh')).toHaveCount(0);
   await expect(page.locator('#wzed .jax')).toHaveCount(0);
   // vymenit snidani za jinou z nabidky
   const before = await rows.nth(0).locator('.mn').innerText();
@@ -277,7 +278,11 @@ test('dizajn: pruvodce bez navigace, vypnute vlastni jidlo, cista karta akce, ma
   // kalorie: klepnuti na zaznam a 0 g = smazat
   await page.evaluate(() => { day().push({ m: 0, n: 'Test', g: 100, kcal: 100, b: 1, t: 1, s: 1, f: 0 }); sv(); go('kcal'); kd(); });
   await page.locator('#ke .ken').first().click();
+  await page.fill('.bsh #egg', '0');
+  await page.locator('.bsh button', { hasText: 'Uložit' }).click();
   expect(await page.evaluate(() => day().length)).toBe(0);
+  await page.locator('#tst button', { hasText: 'Vrátit' }).click();
+  expect(await page.evaluate(() => day().length)).toBe(1);
 });
 
 test('pohyb: posuvny prepinac, nastaveni animaci a vibraci v profilu', async ({ page }) => {
@@ -442,4 +447,53 @@ test('lista ma u vsech zalozek text, o aplikaci a soukromi jsou v profilu', asyn
   await page.evaluate(() => go('deals'));
   await page.locator('#stl a').click();
   expect(await page.evaluate(() => cur)).toBe('leaflets');
+});
+
+test('panel zdola, Vratit, potahnuti na smazani, nadpis v horni liste', async ({ page }) => {
+  await open(page);
+  expect(await page.evaluate(() => DLD)).toBe(1);
+  await expect(page.locator('#dg .skc')).toHaveCount(0);
+  // zaznam v Kaloriich: zmena gramu v panelu
+  await page.evaluate(() => { day().push({ m: 1, n: 'Rýže', g: 100, kcal: 130, b: 3, t: 0, s: 28, f: 0 }); sv(); go('kcal'); kd(); });
+  await page.locator('#ke .ken').first().click();
+  await expect(page.locator('.bsh')).toBeVisible();
+  await page.locator('.bsh .egb[aria-label="Více"]').click();
+  await expect(page.locator('#egg')).toHaveValue('110');
+  await page.locator('.bsh button', { hasText: 'Uložit' }).click();
+  await expect(page.locator('.bsh')).toHaveCount(0);
+  expect(await page.evaluate(() => Math.round(day()[0].kcal))).toBe(143);
+  // potahnuti radku doleva smaze zaznam, Vratit ho vrati
+  const swipe = async (sel) => {
+    const b = await page.locator(sel).first().boundingBox();
+    const cdp = await page.context().newCDPSession(page), y = b.y + b.height / 2;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: b.x + b.width - 20, y }] });
+    for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: b.x + b.width - 20 - i * 30, y }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  await swipe('#ke .ker');
+  await expect.poll(() => page.evaluate(() => day().length)).toBe(0);
+  await expect(page.locator('#tst')).toContainText('Smazáno: Rýže');
+  await page.locator('#tst button').click();
+  expect(await page.evaluate(() => day().length)).toBe(1);
+  // vlastni polozka na seznam pres panel, odebrani a Vratit
+  await page.evaluate(() => go('cart'));
+  await page.locator('.nadd', { hasText: 'Přidat vlastní položku' }).click();
+  await page.fill('#xln', 'Mýdlo'); await page.fill('#xlp', '25');
+  await page.locator('.bsh button', { hasText: 'Přidat na seznam' }).click();
+  await expect(page.locator('#cl')).toContainText('Mýdlo');
+  await swipe('#cl .nir[data-sw^="x"]');
+  await expect(page.locator('#cl')).not.toContainText('Mýdlo');
+  await page.locator('#tst button').click();
+  await expect(page.locator('#cl')).toContainText('Mýdlo');
+  // recept se otevre v panelu
+  await page.evaluate(() => go('recipes'));
+  await page.locator('#rg .rch').first().click();
+  await expect(page.locator('.bsh')).toContainText('Suroviny');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.bsh')).toHaveCount(0);
+  // velky nadpis se pri posunuti objevi v horni liste
+  await page.evaluate(() => go('profile'));
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(page.locator('#tbar')).toHaveClass(/on/);
+  await expect(page.locator('#tbar')).toHaveText('Profil');
 });
