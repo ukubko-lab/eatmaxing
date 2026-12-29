@@ -13,6 +13,8 @@ test.beforeEach(async ({ page, context }) => {
   errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('dialog', d => d.accept());
+  // uvodni nastaveni (onboarding) preskocit; test onboardingu si ho zapne pres window.name
+  await context.addInitScript(() => { if (window.name !== 'ob' && !localStorage.getItem('em_prof')) localStorage.setItem('em_prof', JSON.stringify({ obd: 1 })); });
   await context.route('**/*', route => {
     const u = new URL(route.request().url());
     if (u.host !== 'app.local') return route.abort();   // fonty, CDN, API obchodu
@@ -120,7 +122,7 @@ test('profil: tmavy rezim se pamatuje', async ({ page }) => {
 
 test('stara data uzivatele (profil a dennik) se nactou bez ztraty', async ({ page }) => {
   await page.addInitScript(() => {
-    if (localStorage.getItem('em_prof')) return;
+    if ((localStorage.getItem('em_prof') || '').indexOf('"age"') > -1) return;
     const d = new Date(), t = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
     localStorage.setItem('em_prof', JSON.stringify({ sex: 'f', age: 31, h: 168, w: 64, act: 1.375, goal: 0, bud: 900, al: [], fv: [], /* poskozena polozka nesmi shodit appku */ wh: [{ d: t, w: 64 }] }));
     const days = {}; days[t] = [{ m: 0, n: 'Ovesné vločky', g: 60, kcal: 222, b: 8, t: 4, s: 36, f: 6 }];
@@ -390,4 +392,54 @@ test('kalorie: zapis treninku (aktivita, dny, delka, cas) se propise do jidelnic
   await expect(page.locator('#ktr .kts')).toBeVisible();
   await page.evaluate(() => go('plans'));
   await expect(page.locator('#pll .kts')).toContainText('Přepočítat jídelníček');
+});
+
+test('uvodni nastaveni pri prvnim spusteni spocita cil a otevre pruvodce', async ({ page }) => {
+  await page.goto(APP + 'index.html');
+  await page.evaluate(() => { window.name = 'ob'; localStorage.clear(); });
+  await page.reload();
+  await page.waitForFunction(() => window.FJ && FJ.length > 0, null, { timeout: 20000 });
+  const ob = page.locator('#ob');
+  await expect(ob).toBeVisible();
+  await expect(page.locator('#nav')).toBeHidden();
+  await ob.getByRole('button', { name: 'Začít' }).click();
+  await ob.locator('.wzv', { hasText: 'Zhubnout' }).click();
+  await expect(ob.locator('#obn')).toBeDisabled();
+  await ob.locator('.obx button', { hasText: 'Žena' }).click();
+  await page.fill('#ob_ag', '28'); await page.fill('#ob_h', '168'); await page.fill('#ob_w', '64,5');
+  await ob.locator('.wzv', { hasText: 'Střední' }).click();
+  await expect(ob.locator('#obn')).toBeEnabled();
+  await ob.locator('#obn').click();
+  await expect(ob.locator('.obh')).toHaveText('Tvůj denní cíl');
+  const p = await page.evaluate(() => ({ sex: P.sex, age: P.age, h: P.h, w: P.w, goal: P.goal, act: P.act, G: G, wh: P.wh.length, obd: P.obd }));
+  expect(p).toMatchObject({ sex: 'f', age: 28, h: 168, w: 64.5, goal: -1, act: 1.55, wh: 1, obd: 0 });
+  // Mifflin-St Jeor: (10*64,5 + 6,25*168 - 5*28 - 161) * 1,55 - 500
+  expect(Math.abs(p.G - ((645 + 1050 - 140 - 161) * 1.55 - 500))).toBeLessThan(15);
+  await ob.getByRole('button', { name: 'Sestavit první jídelníček' }).click();
+  await expect(ob).toHaveCount(0);
+  expect(await page.evaluate(() => [cur, P.obd, JSON.parse(localStorage.getItem('em_prof')).obd])).toEqual(['budget', 1, 1]);
+  // po znovuotevreni se uz neukaze
+  await page.reload();
+  await page.waitForFunction(() => window.D && D.length > 0);
+  await expect(page.locator('#ob')).toHaveCount(0);
+});
+
+test('lista ma u vsech zalozek text, o aplikaci a soukromi jsou v profilu', async ({ page }) => {
+  await open(page);
+  const labels = await page.locator('#nav button .nl').evaluateAll(els => els.map(e => e.getBoundingClientRect().width > 0 ? e.textContent : ''));
+  expect(labels).toEqual(['Domů', 'Jídelníček', 'Kalorie', 'Nákup', 'Profil']);
+  await expect(page.locator('#home .hpb')).toHaveCount(0);
+  await page.locator('#nav button').nth(4).click();
+  await page.locator('#plg summary').click();
+  await expect(page.locator('#plgi')).toContainText('Nejde o zdravotní ani výživové poradenství');
+  await expect(page.locator('#plgi')).toContainText('Open Food Facts');
+  await expect(page.locator('#pxf')).not.toContainText('Plán aktivit');
+  await expect(page.locator('#pxf')).toContainText('Suroviny, ceny a párování');
+  // tydenni prehled je v Kaloriich, AI tlacitko bez klice schovane
+  await page.locator('#nav button').nth(2).click();
+  await expect(page.locator('#kcal .kwk')).toContainText('Týdenní přehled');
+  await expect(page.locator('#kai')).toBeHidden();
+  await page.evaluate(() => go('deals'));
+  await page.locator('#stl a').click();
+  expect(await page.evaluate(() => cur)).toBe('leaflets');
 });

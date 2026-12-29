@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.17** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.18** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -25,7 +25,9 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 | `leaflet_pdf.py` | parser PDF letákov Lidl a Billa (`parse_pdf(cesta, "lidl"/"billa")`) |
 | `build_foods_dump.py` | stiahne oficiálny CSV export Open Food Facts, vyfiltruje ČR → `foods.json` |
 | `build_foods.py` | starý builder cez OFF API – **nepoužíva sa** (OFF blokuje IP GitHub runnerov: HTTP 401/503), dá sa zmazať |
-| `sw.js`, `icon-192.png`, `icon-512.png` | PWA (inštalácia na plochu, offline; sw je network-first) |
+| `sw.js`, `icon-192.png`, `icon-512.png` | PWA (inštalácia na plochu, offline; sw je network-first, `foods.json` ide z cache `eatmaxing-data` a na pozadí sa overí ETag) |
+| `fonts/` | písma Inter a Space Grotesk (woff2, SIL OFL) – appka nenačítava nič z Google Fonts |
+| `og.png` | náhľad odkazu pri zdieľaní (1200×630, meta `og:*`) |
 | `manifest.webmanifest` | PWA manifest (názov, ikony, farby); je aj v offline cache `sw.js` |
 | `update.yml` (v koreni) | stará kópia workflowu, GitHub ju nespúšťa – dá sa zmazať |
 | `.github/workflows/update.yml` | „Update leaflets“ |
@@ -176,8 +178,18 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Dnešný tréning „✓ Odcvičeno“ (`ktDo`) zapíše aktivitu s `sp` = index tréningu; `spTrK` pripočíta len neodcvičené tréningy.
 - Jedálniček si pamätá podpis tréningov (`sps` = `spSig()`); keď sa zmenia, Kalorie aj Jídelníček ukážu „Přepočítat jídelníček“ (`ktStale`, → `wzNew`).
 
+**v4.18 – Fáza 1 „pripravené na spustenie“** (používateľ: „teraz budeš ty vývojár“, plán schválil):
+- **Úvodné nastavenie** pri prvom spustení (`#ob` overlay, `OB`, `obR`, `obGo`, `obAp`, `obDone`): Vítej → Cíl → Pár údajů (pohlavie, vek, výška, váha, aktivita `OBAC`) → Tvůj denní cíl + obchody → „Sestavit první jídelníček“ (`wzNew`) / „Zatím se jen porozhlédnu“. Zobrazí sa, keď nie je `em_prof` (`OB0`) alebo `P.obd===0`; hotovo = `P.obd=1`. Existujúci používatelia ho nevidia. **Testy** ho preskakujú cez `addInitScript` (zapíše `em_prof={"obd":1}`), test onboardingu si ho zapne `window.name='ob'`.
+- **Lišta B**: všetkých 5 záložiek má ikonu aj text (`.nl` vždy viditeľné), Kalorie majú ikonu plameňa. Na Domove už nie je druhá ikona profilu.
+- **Funkcie navyše rozhodnuté**: obľúbené v akcii a pripomienky → Domov (`#hfv`, len keď je obsah); týždenný prehľad → Kalorie (`.kwk`); **Plán aktivít zrušený** (nahradili ho tréningy, `dayBurn` už `P.ap` nepočíta, dáta ostali); Letáky → odkaz pri „aktualizováno“ v Nákupe (`#stl a`, letáky patria pod Nákup); Rýchly nákup podľa sumy skrytý; Profil → „Pro pokročilé“ = AI funkce (kľúč), Účtenky (AI), Suroviny/ceny/párovanie. AI tlačidlo fotky v Kaloriách (`#kai`) je vidieť len s kľúčom. Starý editor `#wzd` skrytý.
+- **Profil → „O aplikaci“** (`#pab`): Přidat na plochu (`insH`, Android `beforeinstallprompt` → `BIP`, iOS návod), Napsat zpětnou vazbu (`fbSend`; `FBM` = e-mail, **zatiaľ prázdny → otvorí GitHub issue**), Soukromí a podmínky (`lgH`, aj „Smazat všechna data“ `lgDel`). Domov: karta „Přidej si EatMaxing na plochu“ (`insR`, `#hins`, skryje ✕ → `P.ins`).
+- Rýchlejší štart: `deals.json`/`foods.json` bez `?Date.now()` (`cache:"no-cache"` = len overenie zmeny), vlastné písma, meta popis + `og:*`.
+
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
-1. **Funkcie navyše** (v4.13 dočasne v Profil → „Další funkce“, `#pxf`) – používateľ ešte nerozhodol, kam natrvalo. Návrh (A = nenápadne, B = bližšie k použitiu):
+0. **Ďalšie fázy z plánu** (návrh z v4.18, čaká na schválenie): **Fáza 2** = pocit natívnej appky (detaily ako panel zdola so stiahnutím, „Vrátit“ po zmazaní, potiahnutie riadku na zmazanie, zmenšujúci sa nadpis, sivé obrysy pri načítaní, potiahnutie na obnovenie, väčšie písmo a plochy na ťuknutie, kontrast). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu, strážca letákov (GitHub issue, keď obchod zlyhá). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
+- **E-mail pre spätnú väzbu** (`FBM` v `index.html`) – opýtať sa používateľa, ktorý e-mail použiť (bez súhlasu nevkladať).
+- Texty „Soukromí a podmínky“ nekontroloval právnik – pripomenúť.
+1. ~~**Funkcie navyše**~~ – rozhodnuté vo v4.18 (pozri vyššie). Pôvodný návrh (A = nenápadne, B = bližšie k použitiu):
    - Účtenky (AI): A Profil / B po „Nakoupeno“ ponúknuť „Vyfotiť účtenku“
    - Obľúbené v akcii a pripomienky: A Profil / B Domov, malá karta len keď je niečo v akcii
    - Plán aktivít: A Profil / B Kalorie pod „+ Zapsat aktivitu“
