@@ -560,3 +560,39 @@ test('treninky: jiny cas v nektere dny, dva denne, intenzita, vynechany den', as
   await expect(page.locator('#ktr .twr').nth(3)).toContainText('7:15');
   await expect(page.locator('#ktr .twr').first().locator('.twi')).toHaveCount(2);
 });
+
+test('recepty: vsechny maji suroviny s cenou a vyzivou, rozumne porce a postup', async ({ page }) => {
+  await open(page);
+  const bad = await page.evaluate(() => {
+    const lim = { 0: [250, 750], 1: [400, 900], 2: [300, 850], 3: [80, 450] }, out = [];
+    R0.forEach(r => {
+      if (r.sup) return;
+      r.i.forEach(g => { const k = g.k[0]; if (!N[k] || !LB[k] || !FBD[k]) out.push(r.n + ': surovina ' + k); if (/^0\s/.test(g.t)) out.push(r.n + ': ' + g.t); });
+      if (r.f) return;
+      const n = rn(r), L = lim[r.m];
+      if (n.kcal < L[0] || n.kcal > L[1]) out.push(r.n + ': ' + Math.round(n.kcal) + ' kcal');
+      if (r.m < 3 && n.b < 12) out.push(r.n + ': malo bilkovin ' + Math.round(n.b));
+      if (!r.s.length) out.push(r.n + ': bez postupu');
+    });
+    const names = R0.map(r => r.n);
+    if (new Set(names).size != names.length) out.push('duplicitni nazev');
+    return { out, n: R0.filter(r => !r.sup).length };
+  });
+  expect(bad.out).toEqual([]);
+  expect(bad.n).toBeGreaterThanOrEqual(70);
+});
+
+test('domov: plan dne s casy, snedeno a zruseni, detail jidla', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { wzNew(); wzS(2); wzGen(); wzSave(); go('home'); });
+  const rows = page.locator('#hpl .hpr:not(.hpt)');
+  await expect(rows.first()).toBeVisible();
+  await expect(rows.first().locator('.ml')).toContainText(/\d{1,2}:\d\d/);
+  await rows.first().locator('.ck').click();
+  expect(await page.evaluate(() => (DL[TD] || []).filter(x => x.pe).length)).toBe(1);
+  await expect(page.locator('#hpl .hps')).toContainText('Snědeno 1 z');
+  await page.locator('#hpl .hpr.done .ck').first().click();
+  expect(await page.evaluate(() => (DL[TD] || []).length)).toBe(0);
+  await rows.first().locator('.hpo').click();
+  await expect(page.locator('.bsh')).toContainText('Postup');
+});
