@@ -1,7 +1,7 @@
 {
  "stores": {
   "Albert": {
-   "updated": "2026-12-30T12:40:39.777256+00:00",
+   "updated": "2026-12-30T14:20:46.176281+00:00",
    "valid": "aktuální",
    "status": "ok",
    "deals": [
@@ -3110,497 +3110,609 @@
    ]
   },
   "Lidl": {
-   "updated": "2026-12-26T11:32:37.342922+00:00",
+   "updated": "2026-12-30T14:20:46.176281+00:00",
    "valid": "aktuální",
-   "status": "error",
+   "status": "ok",
    "deals": [
     {
-     "n": "VITA D'OR Řepkový olej 1 l",
-     "e": "🛒",
-     "p": 24.9,
-     "o": 36.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Český čerstvý kapr půlky 100 g",
-     "e": "🛒",
-     "p": 14.9,
+     "n": "PILOS Eidam 100 g",
+     "e": "🧀",
+     "p": 12.9,
      "o": 19.9,
-     "v": "do 27.12."
+     "v": "do 3.1."
     },
     {
-     "n": "ALLINI Prosecco Spumante 0,75 l",
+     "n": "Paprika červená špičatá 500 g",
      "e": "🛒",
-     "p": 99.9,
-     "o": 179.9,
-     "v": "do 27.12."
+     "p": 39.9,
+     "o": 69.9,
+     "v": "do 3.1."
     },
     {
-     "n": "PILOS Selské máslo 84% tuku 300 g",
+     "n": "PIKOK Česká šunka od kosti 100 g",
      "e": "🛒",
-     "p": 34.9,
-     "o": 49.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "PIKOK Šunka nejvyšší jakosti 300 g",
-     "e": "🛒",
-     "p": 49.9,
-     "o": 74.9,
-     "v": "do 27.12."
+     "p": 18.9,
+     "o": 31.9,
+     "v": "do 3.1."
     },
     {
      "n": "TASTINO Chlebíčková veka 360 g",
      "e": "🛒",
-     "p": 19.9,
-     "o": 27.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Mango",
-     "e": "🛒",
-     "p": 24.9,
-     "o": 34.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Mandarinky 1 kg",
-     "e": "🛒",
-     "p": 69.9,
-     "o": 129.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Pomeranče 1 kg",
-     "e": "🍊",
-     "p": 29.9,
-     "o": 59.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Jablka červená 1 kg",
-     "e": "🍎",
      "p": 17.9,
-     "o": 32.9,
-     "v": "do 27.12."
+     "o": 27.9,
+     "v": "do 3.1."
     },
     {
-     "n": "Cherry rajčata datlová 500 g",
+     "n": "PILOS Tradiční pomazánkové 200 g",
+     "e": "🛒",
+     "p": 19.9,
+     "o": 29.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ALLINI Secco Bianco/Rosato 200 ml",
+     "e": "🛒",
+     "p": 13.27,
+     "o": 19.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Cherry rajčata mix 500 g",
      "e": "🍅",
-     "p": 34.9,
-     "o": 69.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Paprika mix 500 g",
-     "e": "🛒",
      "p": 39.9,
-     "o": 59.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Hrozny stolní mix 500 g",
-     "e": "🍇",
-     "p": 49.9,
      "o": 79.9,
-     "v": "do 27.12."
+     "v": "do 3.1."
     },
     {
-     "n": "Brambory salátové 5kg",
-     "e": "🥔",
-     "p": 49.9,
-     "o": 99.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Hovězí morkové kosti 1 kg",
+     "n": "Ředkvičky",
      "e": "🛒",
-     "p": 99.9,
-     "o": 129.9,
-     "v": "do 27.12."
+     "p": 9.9,
+     "o": 14.9,
+     "v": "do 3.1."
     },
     {
-     "n": "Kuřecí hřbety na polévku 1 kg",
-     "e": "🍗",
-     "p": 42.9,
-     "o": 62.9,
-     "v": "do 27.12."
+     "n": "Tmavé hrozny stolní 1 kg",
+     "e": "🍇",
+     "p": 59.9,
+     "o": 69.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Rukola 125 g",
+     "e": "🛒",
+     "p": 19.9,
+     "o": 29.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Křen 100 g",
+     "e": "🛒",
+     "p": 11.9,
+     "o": 19.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Český česnek",
+     "e": "🛒",
+     "p": 9.9,
+     "o": 16.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Hovězí carpaccio 100 g",
+     "e": "🛒",
+     "p": 59.9,
+     "o": 79.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Hovězí burger Premium 330 g",
+     "e": "🛒",
+     "p": 84.9,
+     "o": 99.9,
+     "v": "do 3.1."
     },
     {
      "n": "ODKOLEK Mistr zrna 450 g",
      "e": "🛒",
      "p": 39.9,
      "o": 49.9,
-     "v": "do 27.12."
+     "v": "do 3.1."
     },
     {
-     "n": "Mini koblížek s nugátovou náplní 24 g",
+     "n": "Kornbageta 110 g",
      "e": "🛒",
-     "p": 5.27,
-     "o": 7.9,
-     "v": "do 27.12."
+     "p": 6.9,
+     "o": 9.9,
+     "v": "do 3.1."
     },
     {
-     "n": "Francouzská bageta 125 g",
-     "e": "🛒",
-     "p": 5.9,
-     "o": 7.5,
-     "v": "do 27.12."
-    },
-    {
-     "n": "KOFOLA 2 l",
-     "e": "🛒",
-     "p": 19.9,
-     "o": 29.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "DELUXE Sada koření na gin tonik 40 g",
-     "e": "🛒",
-     "p": 119.9,
-     "o": 149.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "J.D. GROSS Pralinky 130 g",
-     "e": "🛒",
-     "p": 74.9,
-     "o": 99.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "DELUXE Máslové sušenky v čokoládě 100 g",
-     "e": "🍫",
-     "p": 39.9,
-     "o": 49.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "DELUXE Matcha 30 g",
-     "e": "🛒",
-     "p": 189.9,
-     "o": 229.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "VITA D’OR Olej z ořechů 250 ml",
-     "e": "🛒",
-     "p": 74.9,
-     "o": 99.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "DELUXE Pistáciový krém 190 g",
-     "e": "🛒",
-     "p": 69.9,
-     "o": 99.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "CHEF SELECT Listové těsto 400 g",
-     "e": "🍝",
-     "p": 16.9,
-     "o": 21.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Čerstvé droždí 42 g",
-     "e": "🛒",
-     "p": 2.9,
-     "o": 4.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "SEDLČANSKÝ HERMELÍN Duopack 2 x 100 g",
-     "e": "🛒",
-     "p": 49.9,
-     "o": 59.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "PIKOK Paprikáš/Poličan 100 g",
-     "e": "🛒",
-     "p": 19.9,
-     "o": 29.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "CHEF SELECT Pikantní pomazánka 150 g",
-     "e": "🛒",
-     "p": 21.9,
-     "o": 27.5,
-     "v": "do 27.12."
-    },
-    {
-     "n": "CHEF SELECT Lahůdkový salát 400 g",
-     "e": "🛒",
-     "p": 34.9,
-     "o": 49.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "NIXE Tuňák ve vlastní šťávě /slunečnicovém oleji 100 g",
-     "e": "🛒",
-     "p": 39.9,
-     "o": 49.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "PIKOK PURE Kuřecí prsní šunka 100 g",
-     "e": "🍗",
-     "p": 21.9,
-     "o": 29.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "FLORA Gold margarín 400 g",
-     "e": "🛒",
-     "p": 49.9,
-     "o": 119.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "PILOS Bílý jogurt 500 g",
-     "e": "🥛",
-     "p": 16.9,
-     "o": 21.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "MILBONA Ementál 150 g",
-     "e": "🛒",
-     "p": 26.9,
-     "o": 36.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "OLMA Florian smetanový jogurt 150 g",
-     "e": "🥛",
-     "p": 7.9,
-     "o": 15.5,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Parmigiano Reggiano 200 g",
-     "e": "🛒",
-     "p": 124.9,
-     "o": 159.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "KANIA Majonéza Premium 380 ml",
-     "e": "🛒",
-     "p": 34.9,
-     "o": 44.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "OCEAN SEA Aljašská treska 500 g",
-     "e": "🛒",
-     "p": 84.9,
-     "o": 109.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "FRESHONA Hrášek 450 g",
-     "e": "🛒",
-     "p": 19.9,
-     "o": 27.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "NOWACO Krokety 300 g",
-     "e": "🛒",
-     "p": 19.9,
-     "o": 39.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "NOWACO Obalovaný sýr 200 g",
-     "e": "🧀",
-     "p": 39.9,
-     "o": 72.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "TASTINO Světlý toustový chléb 500 g",
-     "e": "🍞",
-     "p": 21.9,
-     "o": 29.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "COMBINO Semolinové těstoviny 500 g",
-     "e": "🍝",
-     "p": 12.9,
-     "o": 15.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "VESEKO Vepřové maso ve vlastní šťávě 400 g",
-     "e": "🥩",
-     "p": 39.9,
-     "o": 49.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "PENAM Strouhanka 500 g",
-     "e": "🛒",
-     "p": 19.9,
-     "o": 28.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "BOHEMIA Chips 130 g",
-     "e": "🛒",
-     "p": 29.9,
-     "o": 39.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "JIHLAVANKA Standard 150 g",
-     "e": "🛒",
-     "p": 59.9,
-     "o": 109.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "BELLAROM Caffé crema classico 1 kg",
-     "e": "🛒",
-     "p": 279.9,
-     "o": 349.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "KINDER Čokoláda 100 g",
-     "e": "🍫",
-     "p": 34.9,
-     "o": 49.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "KINDER Schoko Bons 125g",
-     "e": "🛒",
-     "p": 59.9,
-     "o": 84.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "PILOS Pochoutka 150 g",
+     "n": "Hot Dog taštička 100 g",
      "e": "🛒",
      "p": 11.9,
      "o": 14.9,
-     "v": "do 27.12."
+     "v": "do 3.1."
+    },
+    {
+     "n": "Čokoládová rolka 70 g",
+     "e": "🍫",
+     "p": 9.9,
+     "o": 13.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Kaiserka speciální 60 g",
+     "e": "🛒",
+     "p": 3.68,
+     "o": 4.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Moravské uzené maso 100 g",
+     "e": "🥩",
+     "p": 17.9,
+     "o": 22.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "BZENECKÝ Jablečný ocet 500 ml",
+     "e": "🍎",
+     "p": 39.9,
+     "o": 49.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "TASTINO Šumavský krajíc 570 g",
+     "e": "🛒",
+     "p": 19.9,
+     "o": 24.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "LISA Škvařené sádlo 500 g",
+     "e": "🛒",
+     "p": 34.9,
+     "o": 44.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK TRADIČNÍ Uzený bůček /kýta bez kosti 100g",
+     "e": "🛒",
+     "p": 19.9,
+     "o": 27.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK TRADIČNÍ Staročeská šunková klobása 100g",
+     "e": "🛒",
+     "p": 19.9,
+     "o": 27.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Salám Vysočina 300 g",
+     "e": "🛒",
+     "p": 44.9,
+     "o": 69.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PILOS Tatranská rolka 150 g",
+     "e": "🛒",
+     "p": 29.9,
+     "o": 39.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Podestýlková vejce \"M\"",
+     "e": "🥚",
+     "p": 39.9,
+     "o": 49.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "FRESHONA Okurčičky kořeněné 330 g",
+     "e": "🛒",
+     "p": 24.9,
+     "o": 34.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "CHEF SELECT Pomazánka sýrová s česnekem 400 g",
+     "e": "🧀",
+     "p": 54.9,
+     "o": 69.9,
+     "v": "do 3.1."
     },
     {
      "n": "CHEF SELECT Pomazánka 150 g",
      "e": "🛒",
      "p": 21.9,
      "o": 27.5,
-     "v": "do 27.12."
+     "v": "do 3.1."
     },
     {
-     "n": "KANIA Tatarská omáčka Premium 380 ml",
+     "n": "PIKOK Uzená pečeně 100 g",
      "e": "🛒",
-     "p": 31.9,
-     "o": 39.9,
-     "v": "do 27.12."
+     "p": 17.9,
+     "o": 22.9,
+     "v": "do 3.1."
     },
     {
-     "n": "ARGUS 10 Original 0,5 l",
+     "n": "PILOS Mini Mozzarella 150 g",
      "e": "🛒",
-     "p": 7.9,
-     "o": 11.9,
-     "v": "do 27.12."
+     "p": 25.9,
+     "o": 32.9,
+     "v": "do 3.1."
     },
     {
-     "n": "PEPSI Regular 1,75 l",
-     "e": "🛒",
-     "p": 22.9,
-     "o": 29.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "ZLATÝ BAŽANT 0,5 l",
-     "e": "🛒",
-     "p": 12.9,
-     "o": 23.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "ARGUS Nealko 0,5 l",
-     "e": "🛒",
-     "p": 7.9,
-     "o": 9.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "SUDDENLY FRAGRANCES Parfémovaná voda pro ženy 75 ml",
-     "e": "🛒",
-     "p": 79.9,
-     "o": 99.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "AROMATA Potravinová fólie",
-     "e": "🛒",
-     "p": 29.9,
-     "o": 39.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "AROMATA Párátka",
-     "e": "🛒",
-     "p": 14.9,
-     "o": 19.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "TRONIC Přenosná mini tiskárna",
-     "e": "🛒",
-     "p": 299.9,
-     "o": 349.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "Avokádo",
+     "n": "PILOS Palouček nadýchaný 150 g",
      "e": "🛒",
      "p": 19.9,
-     "o": 34.9,
-     "v": "do 27.12."
+     "o": 29.9,
+     "v": "do 3.1."
     },
     {
-     "n": "Česnek",
+     "n": "MILBONA Gouda 500 g",
+     "e": "🛒",
+     "p": 69.9,
+     "o": 89.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "OCEAN SEA Surimi tyčinky 250 g",
+     "e": "🛒",
+     "p": 21.9,
+     "o": 31.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "DELUXE Krevetové tapas 100 g",
+     "e": "🛒",
+     "p": 49.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "CHEF SELECT Hummus 200 g",
+     "e": "🛒",
+     "p": 19.9,
+     "o": 26.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "SNACK DAY Salsa dip 300 g",
+     "e": "🛒",
+     "p": 35.9,
+     "o": 45.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ALESTO Makadamové ořechy 125 g",
+     "e": "🛒",
+     "p": 69.9,
+     "o": 99.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "SNACK DAY Twists máslové tyčinky 150 g",
+     "e": "🛒",
+     "p": 28.6,
+     "o": 42.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ALESTO Směs ořechů 200 g",
+     "e": "🛒",
+     "p": 59.9,
+     "o": 79.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ROBBY BUBBLE Ice 0,75 l",
+     "e": "🛒",
+     "p": 39.9,
+     "o": 49.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "RELAX 100% pomeranč 1 l",
+     "e": "🍊",
+     "p": 29.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ARGUS 11 Premium 0,5 l",
      "e": "🛒",
      "p": 9.9,
-     "o": 16.9,
-     "v": "do 27.12."
+     "o": 12.9,
+     "v": "do 3.1."
     },
     {
-     "n": "SNACK DAY Bramborové chipsy 150 g",
-     "e": "🥔",
-     "p": 19.9,
-     "o": 29.9,
-     "v": "do 27.12."
-    },
-    {
-     "n": "PILOS Palouček 100 g",
+     "n": "ARGUS Radler Nealko 0,5 l",
      "e": "🛒",
-     "p": 13.9,
-     "o": 19.9,
-     "v": "do 27.12."
+     "p": 11.9,
+     "o": 16.9,
+     "v": "do 3.1."
     },
     {
-     "n": "RADEGAST Ryze hořká 12 0,5 l",
+     "n": "VELKOPOPOVICKÝ KOZEL 10 0,5 l",
+     "e": "🛒",
+     "p": 12.9,
+     "o": 17.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Prosecco Asolo Spumante 0,75 l",
+     "e": "🛒",
+     "p": 159.9,
+     "o": 199.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "FRISCO 0,33 l",
      "e": "🛒",
      "p": 19.9,
      "o": 25.9,
-     "v": "do 27.12."
+     "v": "do 3.1."
+    },
+    {
+     "n": "BURG SCHÖNECK Sekt 0,75 l",
+     "e": "🛒",
+     "p": 69.9,
+     "o": 89.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "CASTELGY London Dry /Pink Gin 0,7 l",
+     "e": "🛒",
+     "p": 179.9,
+     "o": 229.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "B42V Vodka 0,5 l",
+     "e": "🛒",
+     "p": 149.9,
+     "o": 214.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK PURE Dušená šunka nejvyšší jakosti 100 g",
+     "e": "🛒",
+     "p": 21.9,
+     "o": 34.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Špekáčky 1 kg",
+     "e": "🛒",
+     "p": 109.9,
+     "o": 147.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Šunkový salám 100 g",
+     "e": "🛒",
+     "p": 12.9,
+     "o": 18.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Uherská klobása 250 g",
+     "e": "🛒",
+     "p": 49.9,
+     "o": 67.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Lovecký salám 500 g",
+     "e": "🛒",
+     "p": 89.9,
+     "o": 129.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "BOHEMILK Tradiční smetana ke šlehání 330 ml",
+     "e": "🥛",
+     "p": 32.9,
+     "o": 49.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "MILBONA SELECTION Cheddar 150 g",
+     "e": "🛒",
+     "p": 39.9,
+     "o": 52.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "CHEF SELECT Listové těsto 275 g",
+     "e": "🍝",
+     "p": 19.9,
+     "o": 29.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Krůtí prsní šunka 100 g",
+     "e": "🛒",
+     "p": 29.9,
+     "o": 39.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PILOS Sýrové nitě 100 g",
+     "e": "🧀",
+     "p": 23.9,
+     "o": 29.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "FRESHONA Pečené fazole v rajčatové omáčce 420 g",
+     "e": "🍅",
+     "p": 14.9,
+     "o": 19.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "FRESHONA Kukuřice sladká 3x150 g",
+     "e": "🍗",
+     "p": 44.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "KANIA Sladká chilli omáčka 700 ml",
+     "e": "🛒",
+     "p": 44.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "CHEF SELECT Tortelloni 400 g",
+     "e": "🛒",
+     "p": 39.9,
+     "o": 49.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "CHEF SELECT Bramborové knedlíky 680 g",
+     "e": "🥔",
+     "p": 46.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "OCEAN SEA Krevety 200 g",
+     "e": "🛒",
+     "p": 74.9,
+     "o": 98.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "BELLAROM Kávové kapsle",
+     "e": "🛒",
+     "p": 79.9,
+     "o": 109.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "GOLDEN SUN Jasmínová rýže 1 kg",
+     "e": "🍚",
+     "p": 34.9,
+     "o": 48.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "FRESHONA Jahody 750 g",
+     "e": "🛒",
+     "p": 69.9,
+     "o": 89.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "NIXE Sleďové filety 170 g",
+     "e": "🛒",
+     "p": 24.9,
+     "o": 33.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "NOWACO Obalovaná gouda 200 g",
+     "e": "🛒",
+     "p": 39.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "SUNAR Complex 2, 3, 4 600 g",
+     "e": "🛒",
+     "p": 218.9,
+     "o": 238.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "BELLAROM Káva Gold 500 g",
+     "e": "☕",
+     "p": 159.9,
+     "o": 199.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "TASTINO Skautky 50 g",
+     "e": "🛒",
+     "p": 7.9,
+     "o": 12.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "STR8 Deosprej 150 ml",
+     "e": "🛒",
+     "p": 49.9,
+     "o": 69.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "MONDOS Kondomy",
+     "e": "🛒",
+     "p": 29.9,
+     "o": 39.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "3M Závěsné háčky",
+     "e": "🛒",
+     "p": 49.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ULTIMATE SPEED Vyhřívaná podložka na sedadlo",
+     "e": "🛒",
+     "p": 299.9,
+     "o": 349.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ULTIMATE SPEED Tester autobaterií",
+     "e": "🛒",
+     "p": 699.9,
+     "o": 929.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Harmonie",
+     "e": "🛒",
+     "p": 499.9,
+     "o": 599.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "Řepa červená vařená 500 g",
+     "e": "🛒",
+     "p": 14.9,
+     "o": 24.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "PIKOK Vepřové maso ve skle 300 g",
+     "e": "🥩",
+     "p": 39.9,
+     "o": 59.9,
+     "v": "do 3.1."
+    },
+    {
+     "n": "ALLNATURE Lyofilizované ovoce 30 g",
+     "e": "🛒",
+     "p": 34.9,
+     "o": 39.9,
+     "v": "do 3.1."
     }
    ]
   },
   "Billa": {
-   "updated": "2026-12-30T12:40:39.777256+00:00",
+   "updated": "2026-12-30T14:20:46.176281+00:00",
    "valid": "aktuální",
    "status": "ok",
    "deals": [
@@ -4650,7 +4762,7 @@
    ]
   }
  },
- "run": "2026-12-30T12:40:39.777256+00:00",
+ "run": "2026-12-30T14:20:46.176281+00:00",
  "prices": [
   {
    "s": "Albert",
@@ -9060,6 +9172,498 @@
    "s": "Billa",
    "n": "Rajčata cherry oválná 500 g",
    "p": 79.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Paprika červená špičatá 500 g",
+   "p": 69.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PILOS Eidam 100 g",
+   "p": 19.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Ředkvičky",
+   "p": 14.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK TRADIČNÍ Uzený bůček /kýta bez kosti 100g",
+   "p": 27.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "BELLAROM Kávové kapsle",
+   "p": 109.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "SNACK DAY Twists máslové tyčinky 150 g",
+   "p": 42.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ARGUS 11 Premium 0,5 l",
+   "p": 12.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "OCEAN SEA Surimi tyčinky 250 g",
+   "p": 31.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "MILBONA Gouda 500 g",
+   "p": 89.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "LISA Škvařené sádlo 500 g",
+   "p": 44.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "B42V Vodka 0,5 l",
+   "p": 214.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Řepa červená vařená 500 g",
+   "p": 24.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Česká šunka od kosti 100 g",
+   "p": 31.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PILOS Tradiční pomazánkové 200 g",
+   "p": 29.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ALLINI Secco Bianco/Rosato 200 ml",
+   "p": 19.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Cherry rajčata mix 500 g",
+   "p": 79.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Tmavé hrozny stolní 1 kg",
+   "p": 69.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Rukola 125 g",
+   "p": 29.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Křen 100 g",
+   "p": 19.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Český česnek",
+   "p": 16.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Hovězí carpaccio 100 g",
+   "p": 79.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Hovězí burger Premium 330 g",
+   "p": 99.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Kornbageta 110 g",
+   "p": 9.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Hot Dog taštička 100 g",
+   "p": 14.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Čokoládová rolka 70 g",
+   "p": 13.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Kaiserka speciální 60 g",
+   "p": 4.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Moravské uzené maso 100 g",
+   "p": 22.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "BZENECKÝ Jablečný ocet 500 ml",
+   "p": 49.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "TASTINO Šumavský krajíc 570 g",
+   "p": 24.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK TRADIČNÍ Staročeská šunková klobása 100g",
+   "p": 27.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Salám Vysočina 300 g",
+   "p": 69.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PILOS Tatranská rolka 150 g",
+   "p": 39.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Podestýlková vejce \"M\"",
+   "p": 49.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "FRESHONA Okurčičky kořeněné 330 g",
+   "p": 34.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "CHEF SELECT Pomazánka sýrová s česnekem 400 g",
+   "p": 69.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Uzená pečeně 100 g",
+   "p": 22.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PILOS Mini Mozzarella 150 g",
+   "p": 32.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PILOS Palouček nadýchaný 150 g",
+   "p": 29.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "DELUXE Krevetové tapas 100 g",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "CHEF SELECT Hummus 200 g",
+   "p": 26.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "SNACK DAY Salsa dip 300 g",
+   "p": 45.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ALESTO Makadamové ořechy 125 g",
+   "p": 99.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ALESTO Směs ořechů 200 g",
+   "p": 79.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ROBBY BUBBLE Ice 0,75 l",
+   "p": 49.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "RELAX 100% pomeranč 1 l",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ARGUS Radler Nealko 0,5 l",
+   "p": 16.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "VELKOPOPOVICKÝ KOZEL 10 0,5 l",
+   "p": 17.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Prosecco Asolo Spumante 0,75 l",
+   "p": 199.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "FRISCO 0,33 l",
+   "p": 25.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "BURG SCHÖNECK Sekt 0,75 l",
+   "p": 89.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "CASTELGY London Dry /Pink Gin 0,7 l",
+   "p": 229.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK PURE Dušená šunka nejvyšší jakosti 100 g",
+   "p": 34.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Špekáčky 1 kg",
+   "p": 147.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Šunkový salám 100 g",
+   "p": 18.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Uherská klobása 250 g",
+   "p": 67.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Lovecký salám 500 g",
+   "p": 129.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "BOHEMILK Tradiční smetana ke šlehání 330 ml",
+   "p": 49.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "MILBONA SELECTION Cheddar 150 g",
+   "p": 52.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "CHEF SELECT Listové těsto 275 g",
+   "p": 29.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Krůtí prsní šunka 100 g",
+   "p": 39.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PILOS Sýrové nitě 100 g",
+   "p": 29.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "FRESHONA Pečené fazole v rajčatové omáčce 420 g",
+   "p": 19.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "FRESHONA Kukuřice sladká 3x150 g",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "KANIA Sladká chilli omáčka 700 ml",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "CHEF SELECT Tortelloni 400 g",
+   "p": 49.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "CHEF SELECT Bramborové knedlíky 680 g",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "OCEAN SEA Krevety 200 g",
+   "p": 98.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "GOLDEN SUN Jasmínová rýže 1 kg",
+   "p": 48.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "FRESHONA Jahody 750 g",
+   "p": 89.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "NIXE Sleďové filety 170 g",
+   "p": 33.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "NOWACO Obalovaná gouda 200 g",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "SUNAR Complex 2, 3, 4 600 g",
+   "p": 238.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "BELLAROM Káva Gold 500 g",
+   "p": 199.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "TASTINO Skautky 50 g",
+   "p": 12.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "STR8 Deosprej 150 ml",
+   "p": 69.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "MONDOS Kondomy",
+   "p": 39.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "3M Závěsné háčky",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ULTIMATE SPEED Vyhřívaná podložka na sedadlo",
+   "p": 349.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ULTIMATE SPEED Tester autobaterií",
+   "p": 929.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "Harmonie",
+   "p": 599.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "PIKOK Vepřové maso ve skle 300 g",
+   "p": 59.9,
+   "t": "2026-12-30"
+  },
+  {
+   "s": "Lidl",
+   "n": "ALLNATURE Lyofilizované ovoce 30 g",
+   "p": 39.9,
    "t": "2026-12-30"
   },
   {
@@ -16684,20 +17288,8 @@
   },
   {
    "s": "Lidl",
-   "n": "Paprika červená špičatá 500 g",
-   "p": 69.9,
-   "t": "2026-12-11"
-  },
-  {
-   "s": "Lidl",
    "n": "PIKOK Vídeňské mini párky 200 g",
    "p": 49.9,
-   "t": "2026-12-11"
-  },
-  {
-   "s": "Lidl",
-   "n": "PILOS Eidam 100 g",
-   "p": 19.9,
    "t": "2026-12-11"
   },
   {
@@ -16728,12 +17320,6 @@
    "s": "Lidl",
    "n": "Granátové jablko",
    "p": 34.9,
-   "t": "2026-12-11"
-  },
-  {
-   "s": "Lidl",
-   "n": "Ředkvičky",
-   "p": 13.9,
    "t": "2026-12-11"
   },
   {
@@ -16852,12 +17438,6 @@
   },
   {
    "s": "Lidl",
-   "n": "PIKOK TRADIČNÍ Uzený bůček /kýta bez kosti 100g",
-   "p": 27.9,
-   "t": "2026-12-11"
-  },
-  {
-   "s": "Lidl",
    "n": "PIKOK Vysočina 100 g",
    "p": 24.9,
    "t": "2026-12-11"
@@ -16948,12 +17528,6 @@
   },
   {
    "s": "Lidl",
-   "n": "BELLAROM Kávové kapsle",
-   "p": 109.9,
-   "t": "2026-12-11"
-  },
-  {
-   "s": "Lidl",
    "n": "GOLDEN SUN Basmati rýže 1 kg",
    "p": 59.9,
    "t": "2026-12-11"
@@ -16978,12 +17552,6 @@
   },
   {
    "s": "Lidl",
-   "n": "SNACK DAY Twists máslové tyčinky 150 g",
-   "p": 42.9,
-   "t": "2026-12-11"
-  },
-  {
-   "s": "Lidl",
    "n": "SNACK DAY Chipsy 150 g",
    "p": 21.9,
    "t": "2026-12-11"
@@ -17004,12 +17572,6 @@
    "s": "Lidl",
    "n": "TASTINO/FREE FROM Vilma 50 g",
    "p": 13.9,
-   "t": "2026-12-11"
-  },
-  {
-   "s": "Lidl",
-   "n": "ARGUS 11 Premium 0,5 l",
-   "p": 12.9,
    "t": "2026-12-11"
   },
   {
@@ -19828,12 +20390,6 @@
   },
   {
    "s": "Lidl",
-   "n": "OCEAN SEA Surimi tyčinky 250 g",
-   "p": 31.9,
-   "t": "2026-12-07"
-  },
-  {
-   "s": "Lidl",
    "n": "OCEAN SEA Krevety 500 g",
    "p": 169.9,
    "t": "2026-12-07"
@@ -19990,12 +20546,6 @@
   },
   {
    "s": "Lidl",
-   "n": "MILBONA Gouda 500 g",
-   "p": 87.9,
-   "t": "2026-12-07"
-  },
-  {
-   "s": "Lidl",
    "n": "CULINEA Kuřecí stripsy s BBQ omáčkou 425 g",
    "p": 99.9,
    "t": "2026-12-07"
@@ -20004,12 +20554,6 @@
    "s": "Lidl",
    "n": "GELATELLI Prémiová zmrzlina 500 ml",
    "p": 79.9,
-   "t": "2026-12-07"
-  },
-  {
-   "s": "Lidl",
-   "n": "LISA Škvařené sádlo 500 g",
-   "p": 44.9,
    "t": "2026-12-07"
   },
   {
@@ -20080,12 +20624,6 @@
   },
   {
    "s": "Lidl",
-   "n": "B42V Vodka 0,5 l",
-   "p": 214.9,
-   "t": "2026-12-07"
-  },
-  {
-   "s": "Lidl",
    "n": "PERLENBACHER Strong 0,5 l",
    "p": 17.9,
    "t": "2026-12-07"
@@ -20106,12 +20644,6 @@
    "s": "Lidl",
    "n": "SAMAHAN Instantní bylinný nápoj 40 g",
    "p": 99.9,
-   "t": "2026-12-07"
-  },
-  {
-   "s": "Lidl",
-   "n": "Řepa červená vařená 500 g",
-   "p": 24.9,
    "t": "2026-12-07"
   },
   {
