@@ -5,6 +5,7 @@ on:
   workflow_dispatch: {}         # rucni spusteni tlacitkem (vynuti aktualizaci)
 permissions:
   contents: write
+  issues: write                 # strazce letaku zaklada issue, kdyz se obchod nestahne
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -13,7 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install playwright pdfplumber scipy numpy pytest && playwright install --with-deps chromium
-      - run: python scrape.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+      - id: scrape
+        run: python scrape.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -21,9 +23,26 @@ jobs:
           path: debug/
           if-no-files-found: ignore
       - name: Kontrola dat (pri chybe se nic neulozi)
+        id: check
         run: python -m pytest tests -q
       - run: |
           git config user.name "leaflet-bot"
           git config user.email "bot@users.noreply.github.com"
           git add deals.json
           git diff --cached --quiet || (git commit -m "Update leaflets" && git pull --rebase && git push)
+      - name: Strazce letaku (GitHub issue, kdyz se obchod nestahne)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OK: ${{ steps.scrape.outcome == 'success' && steps.check.outcome == 'success' && 'success' || 'failure' }}
+        run: |
+          python leaflet_watch.py "$OK" > watch.md || true
+          num=$(gh issue list --label letaky --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -s watch.md ]; then
+            if [ -z "$num" ]; then
+              gh label create letaky --color D93025 --description "Strazce letaku" 2>/dev/null || true
+              gh issue create --title "Letáky se nestahují" --body-file watch.md --label letaky
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Letáky se zase stahují v pořádku."
+          fi

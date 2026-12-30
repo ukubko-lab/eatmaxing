@@ -50,6 +50,11 @@ def test_parse_card():
 def test_platnost_letaku():
     assert scrape.span("akcni-letak-od-pondeli-7-12-9-12-2026") == (dt.date(2026, 12, 7), dt.date(2026, 12, 9))
     assert scrape.span("letak-29-12-4-1-2027") == (dt.date(2026, 12, 29), dt.date(2027, 1, 4))
+    # Lidl pres novy rok: rok i u prvniho data (od 26. 12. 2026 se kvuli tomu letak nestahoval)
+    assert scrape.span("akcni-letak-od-pondeli-28-12-2026-3-1-2027") == (dt.date(2026, 12, 28), dt.date(2027, 1, 3))
+    assert scrape.span("hity-tydne-se-slevou-az-1000-kc-28-12-2026-3-1-2027") == (dt.date(2026, 12, 28), dt.date(2027, 1, 3))
+    assert dict(scrape.pick(["akcni-letak-od-pondeli-28-12-2026-3-1-2027"], dt.date(2026, 12, 30))) == {
+        "akcni-letak-od-pondeli-28-12-2026-3-1-2027": "do 3.1."}
     today = dt.date(2026, 12, 5)
     got = dict(scrape.pick(["akcni-letak-od-pondeli-7-12-9-12-2026", "akcni-letak-od-ctvrtka-3-12-6-12-2026",
                             "akcni-letak-od-pondeli-30-11-2-12-2026", "akcni-letak-od-ctvrtka-10-12-13-12-2026"], today))
@@ -135,3 +140,17 @@ def test_billa_pdf_z_odkazu_stahnout():
         scrape.pick = real
         scrape.HREFS.clear()
     assert [(u.split("/pdfs/")[1][:5], v) for u, v in got] == [("a.pdf", "do 8.12.")]
+
+
+# ---------- strazce letaku ----------
+def test_strazce_letaku():
+    import leaflet_watch as w
+    now = dt.datetime(2026, 12, 30, 12, tzinfo=dt.timezone.utc)
+    ok = {"updated": "2026-12-30T10:00:00+00:00", "status": "ok", "deals": [{}] * 50}
+    assert w.problems({"stores": {"Albert": ok}}, now) == []
+    bad = dict(ok, status="error", updated="2026-12-26T11:00:00+00:00")
+    old = dict(ok, updated="2026-12-20T11:00:00+00:00")
+    p = w.problems({"stores": {"Albert": ok, "Lidl": bad, "Billa": old}}, now)
+    assert len(p) == 2 and "Lidl" in p[0] and "Billa" in p[1]
+    assert w.problems({"stores": {"Albert": ok}}, now, scrape_ok=False)
+    assert "Issue se samo zavre" in w.report(p)

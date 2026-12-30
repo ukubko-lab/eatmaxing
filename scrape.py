@@ -364,7 +364,8 @@ def from_pdf(url, deals, seen, store="albert", valid=None):
 
 
 LIDL_API = "https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier={}&region_id=0"
-DATES = re.compile(r"(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})-(20\d\d)")
+# "7-12-9-12-2026" nebo pres novy rok "28-12-2026-3-1-2027" (rok i u prvniho data)
+DATES = re.compile(r"(?<!\d)(\d{1,2})-(\d{1,2})(?:-(20\d\d))?-(\d{1,2})-(\d{1,2})-(20\d\d)")
 
 
 def span(slug, today=None):
@@ -372,9 +373,11 @@ def span(slug, today=None):
     m = DATES.search(slug or "")
     if not m:
         return None
-    d1, m1, d2, m2, y = map(int, m.groups())
+    d1, m1, y1, d2, m2, y = m.groups()
+    d1, m1, d2, m2, y = map(int, (d1, m1, d2, m2, y))
+    y1 = int(y1) if y1 else y - (1 if m1 > m2 else 0)
     try:
-        return dt.date(y - (1 if m1 > m2 else 0), m1, d1), dt.date(y, m2, d2)
+        return dt.date(y1, m1, d1), dt.date(y, m2, d2)
     except ValueError:
         return None
 
