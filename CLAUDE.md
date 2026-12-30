@@ -17,9 +17,9 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.21** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.22** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
-| `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
+| `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow), voliteľne `q` balenie a `sv` porcia v g |
 | `scrape.py` | scraper letákov (Playwright) |
 | `albert_pdf.py` | parser PDF letáku Albertu (pdfplumber + scipy) |
 | `leaflet_pdf.py` | parser PDF letákov Lidl a Billa (`parse_pdf(cesta, "lidl"/"billa")`) |
@@ -183,7 +183,7 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Úvodné nastavenie** pri prvom spustení (`#ob` overlay, `OB`, `obR`, `obGo`, `obAp`, `obDone`): Vítej → Cíl → Pár údajů (pohlavie, vek, výška, váha, aktivita `OBAC`) → Tvůj denní cíl + obchody → „Sestavit první jídelníček“ (`wzNew`) / „Zatím se jen porozhlédnu“. Zobrazí sa, keď nie je `em_prof` (`OB0`) alebo `P.obd===0`; hotovo = `P.obd=1`. Existujúci používatelia ho nevidia. **Testy** ho preskakujú cez `addInitScript` (zapíše `em_prof={"obd":1}`), test onboardingu si ho zapne `window.name='ob'`.
 - **Lišta B**: všetkých 5 záložiek má ikonu aj text (`.nl` vždy viditeľné), Kalorie majú ikonu plameňa. Na Domove už nie je druhá ikona profilu.
 - **Funkcie navyše rozhodnuté**: obľúbené v akcii a pripomienky → Domov (`#hfv`, len keď je obsah); týždenný prehľad → Kalorie (`.kwk`); **Plán aktivít zrušený** (nahradili ho tréningy, `dayBurn` už `P.ap` nepočíta, dáta ostali); Letáky → odkaz pri „aktualizováno“ v Nákupe (`#stl a`, letáky patria pod Nákup); Rýchly nákup podľa sumy skrytý; Profil → „Pro pokročilé“ = AI funkce (kľúč), Účtenky (AI), Suroviny/ceny/párovanie. AI tlačidlo fotky v Kaloriách (`#kai`) je vidieť len s kľúčom. Starý editor `#wzd` skrytý.
-- **Profil → „O aplikaci“** (`#pab`): Přidat na plochu (`insH`, Android `beforeinstallprompt` → `BIP`, iOS návod), Napsat zpětnou vazbu (`fbSend`; `FBM` = e-mail, **zatiaľ prázdny → otvorí GitHub issue**), Soukromí a podmínky (`lgH`, aj „Smazat všechna data“ `lgDel`). Domov: karta „Přidej si EatMaxing na plochu“ (`insR`, `#hins`, skryje ✕ → `P.ins`).
+- **Profil → „O aplikaci“** (`#pab`): Přidat na plochu (`insH`, Android `beforeinstallprompt` → `BIP`, iOS návod), Napsat zpětnou vazbu (`fbSend`; `FBM` = e-mail používateľa od v4.22, prázdny → GitHub issue), Soukromí a podmínky (`lgH`, aj „Smazat všechna data“ `lgDel`). Domov: karta „Přidej si EatMaxing na plochu“ (`insR`, `#hins`, skryje ✕ → `P.ins`).
 - Rýchlejší štart: `deals.json`/`foods.json` bez `?Date.now()` (`cache:"no-cache"` = len overenie zmeny), vlastné písma, meta popis + `og:*`.
 
 **v4.19 – Fáza 2 „pocit natívnej appky“:**
@@ -209,9 +209,17 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Akce sa kreslia po 40** (`DLM`, `DLS`) + „Zobrazit další akce (N)“ (`.dmore`). Predtým sa naraz kreslilo 735 kariet.
 - Karty v `#hfv` už nie sú karta v karte.
 
+**v4.22 – zapisovanie jedla v paneli** (používateľ: „v Kaloriách je to hrozne neprehľadné… nech sa otvorí bublina… pri balenej potravine navrhni gramy… prirodzene ako v kalorických tabuľkách“):
+- Hľadanie v Kaloriách (`#kso`), „+“ pri jedle, skener aj AI otvoria **panel zdola** `flO(jedlo, "bc"|"ai")` so stavom `FLV` `{m, v, q, n, k, f, U, u, a, ed}`, prekreslenie `flR()`. Pohľady `v`: `l` hľadanie (`flL`), `d` detail potraviny (`flDH`, `flA` prepočet), `bc` skener a `ai` (presunú `#bcp`/`#aip` do panelu, `flCl` ich vráti), `c` vlastná potravina (`flCH`, `flCS` → `CF` aj s `q` balenie), `qm` rýchle jedlo (`flQs`).
+- Hľadanie: hore výber jedla (`.flm`), prázdne pole = „Z jídelníčku“ (jedlo dňa jedným ťuknutím `plEat`), rýchle jedlá, naposledy a obľúbené (aj recepty, `flRp`), „Zkopírovat včerejší …“ (`flCy`, s „Vrátit“), uložiť ako rýchle jedlo. Výsledky: najprv potraviny, potom recepty. „+“ pri riadku = rýchly zápis navrhnutého množstva (`flQ`).
+- **Jednotky** `flU(f)`: g/ml, „porce“ (`sv` z OFF), „balení“ (`q` z OFF alebo gramy v názve `gm`), kus/lžíce/krajíc… (`UN` pri surovinách cez `uk`, inak `PCW` + názvy `PCL`). Predvolené `flDef`: naposledy použité (`P.fu[názov] = {u, a}`, max 300) → porcia → balenie ≤ 300 g → kus (pri malých kusoch ~40 g) → 100 g. Detail: segment jednotiek `.flu`, množstvo − / + (`#egg`, `.egb`; g po 5/10, kusy po ½), návrhy `.flc` (½ balenia, 2×), karta kcal + makrá + % denného cieľa (`.flkc`), výber jedla, „Zapsat do snídaně · 230 kcal“. Po zápise toast s „Vrátit“ a späť na hľadanie, dole lišta „Zapsáno N · kcal · Hotovo“ (`.flbar`).
+- Recept = jednotka „porce“ (`f.rp`), záznam má `g:0` a `pq` (počet porcií). Úprava záznamu (`eg` → `flE`) = rovnaký detail s „Uložit“ / „Smazat záznam“ (0 = zmazať), dá sa zmeniť aj jedlo.
+- Denník (`kent`): hlavička jedla s kcal a okrúhlym „+“ (`.kep`), záznamy názov + množstvo, nezapísané jedlo z plánu ako `.kpl` „Podle plánu … Zapsat · 810“. Starý panel `#krs` je skrytý (kód ostal kvôli `rs()`).
+- **foods.json** má nové nepovinné polia `q` (balenie v g) a `sv` (porcia v g) – `build_foods_dump.py` (`grams()`: „500 g“, „1,5 l“, „6 x 25 g“) ich doplní aj k existujúcim potravinám; skener ich berie z OFF (`product_quantity`, `serving_quantity`).
+- Spätná väzba ide na e-mail používateľa (`FBM`, schválil ho v chate).
+
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu (~~strážca letákov~~ hotový). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
-- **E-mail pre spätnú väzbu** (`FBM` v `index.html`) – opýtať sa používateľa, ktorý e-mail použiť (bez súhlasu nevkladať).
 - Texty „Soukromí a podmínky“ nekontroloval právnik – pripomenúť.
 1. ~~**Funkcie navyše**~~ – rozhodnuté vo v4.18 (pozri vyššie). Pôvodný návrh (A = nenápadne, B = bližšie k použitiu):
    - Účtenky (AI): A Profil / B po „Nakoupeno“ ponúknuť „Vyfotiť účtenku“

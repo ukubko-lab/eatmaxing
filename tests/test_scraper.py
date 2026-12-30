@@ -154,3 +154,13 @@ def test_strazce_letaku():
     assert len(p) == 2 and "Lidl" in p[0] and "Billa" in p[1]
     assert w.problems({"stores": {"Albert": ok}}, now, scrape_ok=False)
     assert "Issue se samo zavre" in w.report(p)
+
+
+# ---------- databaze potravin: baleni a porce ----------
+def test_baleni_a_porce():
+    import build_foods_dump as b
+    assert b.grams("500 g") == 500 and b.grams("1,5 l") == 1500 and b.grams("6 x 25 g") == 150
+    assert b.grams("33cl") == 330 and b.grams("") == 0 and b.grams("abc") == 0
+    o = b.convert({"product_name": "Jogurt", "energy-kcal_100g": "60", "proteins_100g": "4", "fat_100g": "3",
+                   "carbohydrates_100g": "5", "quantity": "150 g", "serving_size": "30 g", "code": "1"})
+    assert o["q"] == 150 and o["sv"] == 30

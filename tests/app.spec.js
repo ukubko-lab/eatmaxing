@@ -104,10 +104,12 @@ test('kalorie: zapis jidla z databaze do denniku', async ({ page }) => {
   await page.addInitScript(() => { window.prompt = () => '150'; });
   await open(page);
   await page.evaluate(() => go('kcal'));
-  await page.fill('#sq', 'ovesné');
-  await page.waitForTimeout(300);
-  await page.locator('#sr li button:last-child').first().click();
-  await page.waitForTimeout(300);
+  await page.locator('#kso').click();
+  await expect(page.locator('.bsh #flq')).toBeVisible();
+  await page.fill('#flq', 'ovesné');
+  await page.locator('.bsh .flp').first().click();
+  await page.locator('.flbar .btn', { hasText: 'Hotovo' }).click();
+  await expect(page.locator('.bsh')).toHaveCount(0);
   const e = await page.evaluate(() => day().map(x => ({ n: x.n, kcal: x.kcal })));
   expect(e.length).toBe(1);
   expect(e[0].kcal).toBeGreaterThan(50);
@@ -295,7 +297,7 @@ test('dizajn: pruvodce bez navigace, vypnute vlastni jidlo, cista karta akce, ma
   await page.evaluate(() => { day().push({ m: 0, n: 'Test', g: 100, kcal: 100, b: 1, t: 1, s: 1, f: 0 }); sv(); go('kcal'); kd(); });
   await page.locator('#ke .ken').first().click();
   await page.fill('.bsh #egg', '0');
-  await page.locator('.bsh button', { hasText: 'Uložit' }).click();
+  await page.locator('.bsh #flb').click();
   expect(await page.evaluate(() => day().length)).toBe(0);
   await page.locator('#tst button', { hasText: 'Vrátit' }).click();
   expect(await page.evaluate(() => day().length)).toBe(1);
@@ -595,4 +597,61 @@ test('domov: plan dne s casy, snedeno a zruseni, detail jidla', async ({ page })
   expect(await page.evaluate(() => (DL[TD] || []).length)).toBe(0);
   await rows.first().locator('.hpo').click();
   await expect(page.locator('.bsh')).toContainText('Postup');
+});
+
+test('kalorie: zapis v panelu - baleni, porce, kusy, jidlo podle planu, upravit', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { CF.push({ n: 'Testovací tyčinka', v: [400, 10, 20, 45, 2], q: 45 }); go('kcal'); op(3); });
+  await page.fill('#flq', 'testovaci tycinka');
+  await page.locator('.bsh .flrn').first().click();
+  // potravina s balenim: navrzene 1 baleni = 45 g
+  await expect(page.locator('.flu button.on')).toContainText('balení');
+  await expect(page.locator('#egg')).toHaveValue('1');
+  await expect(page.locator('#flk')).toContainText('180');
+  await page.locator('.flu button', { hasText: /^g$/ }).click();
+  await expect(page.locator('#egg')).toHaveValue('45');
+  await page.locator('.bsh .egb[aria-label="Více"]').click();
+  await expect(page.locator('#egg')).toHaveValue('50');
+  await page.locator('#flb').click();
+  let L = await page.evaluate(() => day().map(x => ({ n: x.n, g: x.g, m: x.m, k: Math.round(x.kcal) })));
+  expect(L).toEqual([{ n: 'Testovací tyčinka (vlastní)', g: 50, m: 3, k: 200 }]);
+  // zpet ve vyhledavani, pocitadlo zapsanych; naposledy pouzite si pamatuje 50 g
+  await expect(page.locator('.flbar')).toContainText('Zapsáno 1');
+  await page.fill('#flq', '');
+  await page.locator('#flq').dispatchEvent('input');
+  await expect(page.locator('.bsh .flr').first()).toContainText('50 g');
+  // kusy u bezne potraviny (vejce)
+  await page.fill('#flq', 'vejce');
+  await page.locator('.bsh .flrn', { hasText: /^Vejce/ }).first().click();
+  await expect(page.locator('.flu')).toContainText('kus');
+  // recept jako porce
+  await page.locator('.flk').click();
+  await page.fill('#flq', 'ovesná kaše s banánem');
+  await page.locator('.bsh .flrn', { hasText: 'Ovesná kaše s banánem' }).first().click();
+  await expect(page.locator('#flul')).toHaveText('porce');
+  await page.locator('.bsh .egb[aria-label="Více"]').click();
+  await page.locator('#flb').click();
+  L = await page.evaluate(() => day().map(x => ({ n: x.n, pq: x.pq || 0 })));
+  expect(L[1]).toEqual({ n: 'Ovesná kaše s banánem', pq: 1.5 });
+  await page.locator('.flbar .btn').click();
+  await expect(page.locator('.bsh')).toHaveCount(0);
+  await expect(page.locator('#ke')).toContainText('1,5 porce');
+  // uprava zaznamu: jina jidla, jine mnozstvi
+  await page.locator('#ke .ken', { hasText: 'Testovací' }).click();
+  await expect(page.locator('.bsh .shh')).toContainText('Upravit záznam');
+  await page.fill('#egg', '100');
+  await page.locator('#egg').dispatchEvent('input');
+  await page.locator('.bsh .flm button', { hasText: 'Oběd' }).click();
+  await page.locator('#flb').click();
+  L = await page.evaluate(() => day().map(x => ({ g: x.g, m: x.m, k: Math.round(x.kcal) })));
+  expect(L[0]).toEqual({ g: 100, m: 1, k: 400 });
+});
+
+test('kalorie: zapis podle jidelnicku jednim tuknutim', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { wzNew(); wzS(2); wzGen(); wzSave(); go('kcal'); });
+  const b = page.locator('#ke .kpl button').first();
+  await expect(b).toContainText('Zapsat');
+  await b.click();
+  expect(await page.evaluate(() => day().filter(x => x.pe).length)).toBe(1);
 });
