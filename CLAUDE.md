@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.20** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.21** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -199,6 +199,15 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Rozvrh (variant C)**: `trWk()` = riadky Po–Ne s tréningami (čas, dĺžka; ťuk = upraviť, + = nový v ten deň) a `trLs()` = zoznam tréningov + „+ Přidat trénink“ (`.spad`). V Kaloriách (`ktrR`) navyše dnešné tréningy s „✓ Odcvičeno“ a „Dnes ne“. Starý editor (`spSC`, `spAdd`, `ktF`, `ktS`, `KT`) je preč, `ktE(i)` = `trEd(i)`.
 - **Proteín**: `P.sp.pm` 0 nepoužívam / 1 po tréningu (1 odmerka v každý tréningový deň, 2 len pri viac tréningoch a malo bielkovinách) / 2 len keď chýbajú bielkoviny (staré správanie); `wh` sa odvodzuje (`pm>0`), migrácia v `spD` (wh=1 → pm=1). Voda/mlieko ukazuje kcal a bielkoviny shaku. Kreatín je v pláne len pripomienka.
 - **Nákup**: `wzSave` už nič nepridá do zoznamu. Krok 5 a Jídelníček (`plShopO` → panel) ukazujú `shSel(pl, vPaneli)`: položky podľa obchodov so zaškrtnutím (stav `SHS`, `shsT`), súčet, tlačidlo „Přidat do nákupního seznamu“ (`plShopS` – položky dostanú `pl:id`, odškrtnuté sa zapamätajú v `P.uh` a nabudúce sú odškrtnuté); potom „✓ Nákup je v seznamu“ s „Otevřít nákupní seznam“ / „Odebrat ze seznamu“ (`plUnshop`, s „Vrátit“). `plShop(id,st)` ostal kvôli kompatibilite.
+
+**v4.21 – recepty, párovanie, Domov, čistejší dizajn** (používateľ: „vylepši čo najviac… nové overené recepty… dizajn bezchybný, ale nech nevyzerá ako AI“):
+- **17 nových receptov** na konci `R` (pridávať len na koniec). Každý je prepočítaný: raňajky 250–750 kcal, obed 400–900, večera 300–850, svačina 80–450, hlavné jedlá ≥ 12 g bielkovín. Kontroluje to test „recepty: …“, ktorý vyžaduje aj ≥ 70 receptov a zakazuje text „0 cibule“.
+- **Párovanie surovín**: `NEG` rozšírené, lebo „vejce“ nachádzalo polievku Maggi, „med“ krútie s medom, „brambor“/„cibul“/„másl“ chlieb, „mlet“ mletú papriku, „brokolic“ hotové jedlo, „fazol“ tofu pomazánku a „špaget“ Špagetku.
+- **Domov – Plán na dnes** (`hpr`): časy jedál (`m.h`) a tréningy dňa (`.hpt`, ✓ = `hpTr` → `ktDo`), riadok „Snědeno X z Y“ (`.hps`). Ťuknutie na názov otvorí suroviny a postup (`hpO` → `mDet` v paneli). Odškrtnutie zapíše jedlo s `pe` (deň|index) a dá sa zrušiť (`plUneat`, aj cez „Vrátit“).
+- **Menej emoji**: `MS` už nemá emoji (štvrtý typ je „Svačina“), karta receptu bez veľkého emoji (`.rce` skryté), výber nákupu bez emoji, pripomienky bez 📝/💾/⚠.
+- Upozornenie na staré letáky je pre používateľa („Akce Lidl můžou být starší… ceny ber orientačně“, `.hnt`), bez odkazu na GitHub. Ukazuje sa len pre vybrané obchody. O poruchách informuje strážca letákov (issue).
+- **Akce sa kreslia po 40** (`DLM`, `DLS`) + „Zobrazit další akce (N)“ (`.dmore`). Predtým sa naraz kreslilo 735 kariet.
+- Karty v `#hfv` už nie sú karta v karte.
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu (~~strážca letákov~~ hotový). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
