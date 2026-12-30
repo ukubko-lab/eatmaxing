@@ -24,12 +24,11 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 | `albert_pdf.py` | parser PDF letáku Albertu (pdfplumber + scipy) |
 | `leaflet_pdf.py` | parser PDF letákov Lidl a Billa (`parse_pdf(cesta, "lidl"/"billa")`) |
 | `build_foods_dump.py` | stiahne oficiálny CSV export Open Food Facts, vyfiltruje ČR → `foods.json` |
-| `build_foods.py` | starý builder cez OFF API – **nepoužíva sa** (OFF blokuje IP GitHub runnerov: HTTP 401/503), dá sa zmazať |
+| `leaflet_watch.py` | strážca letákov: keď sa obchod nestiahne (status ≠ ok, dáta staršie ako 3 dni, < 5 akcií alebo chyba behu), `update.yml` založí GitHub issue „Letáky se nestahují“ (štítok `letaky`) a keď je všetko OK, zavrie ho |
 | `sw.js`, `icon-192.png`, `icon-512.png` | PWA (inštalácia na plochu, offline; sw je network-first, `foods.json` ide z cache `eatmaxing-data` a na pozadí sa overí ETag) |
 | `fonts/` | písma Inter a Space Grotesk (woff2, SIL OFL) – appka nenačítava nič z Google Fonts |
 | `og.png` | náhľad odkazu pri zdieľaní (1200×630, meta `og:*`) |
 | `manifest.webmanifest` | PWA manifest (názov, ikony, farby); je aj v offline cache `sw.js` |
-| `update.yml` (v koreni) | stará kópia workflowu, GitHub ju nespúšťa – dá sa zmazať |
 | `.github/workflows/update.yml` | „Update leaflets“ |
 | `.github/workflows/foods.yml` | „Update food database“ |
 | `.github/workflows/test.yml` | „Testy“ – pri každom pushe a PR |
@@ -46,6 +45,7 @@ Appka nemá build. Testy:
 - **update.yml**: cron `0 5 * * *` (denne 05:00 UTC). `scrape.py` reálne obnoví dáta len ak sú staršie ako 40 h (`MAX_AGE`), teda každý 2. deň. Ručné spustenie posiela `--force`. Inštaluje `playwright pdfplumber scipy numpy pytest`, nahráva `debug/` ako artefakt, pred commitom spustí `pytest tests` (pri chybe sa nič neuloží), commituje `deals.json` (user `leaflet-bot`) **priamo do `main`**.
 - **foods.yml**: cron `0 3 1 * *` (1. deň v mesiaci) + ručne, spúšťa `python build_foods_dump.py`, commituje `foods.json`.
 - **test.yml**: pri každom pushe a PR dva joby – pytest a Playwright (`npx playwright test`, pri chybe nahrá `playwright-report`).
+- update.yml má na konci krok **Strážca letákov** (`leaflet_watch.py`, `if: always()`, oprávnenie `issues: write`).
 - update.yml robí `git pull --rebase` pred push. Aj pred vlastným pushom do `main` treba najprv stiahnuť commity bota.
 
 ## Ako funguje scrape.py
@@ -58,6 +58,7 @@ Appka nemá build. Testy:
    - **Lidl a Billa** (`leaflet: "lidl"/"billa"`): `leaflet_pdfs()` nájde PDF aktuálnych letákov a prečíta ich cez `leaflet_pdf.parse_pdf()`.
      - Lidl: slug letáku z odkazov `/letak/<slug>` na lidl.cz → API `endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=<slug>&region_id=0` → `pdfUrl` + `relatedFlyers`; berú sa len „akcni-letak-…“ (nie „Spotřební zboží“).
      - Billa: prehliadače `view.publitas.com/billa-cz/<slug>` (z `spreads.json` v sieti alebo odkazov) → v HTML `downloadPdfUrl`; berú sa „…letak…“/„…klub…“, nie `special-*` (iné mestá).
+     - Dátumy v slugu: „7-12-9-12-2026“ aj cez Nový rok „28-12-2026-3-1-2027“ (rok aj pri prvom dátume – kvôli tomu sa Lidl od 26. 12. 2026 nesťahoval, opravené).
      - `pick()` vyberie letáky platné dnes alebo začínajúce do 2 dní (dátumy zo slugu, `span()`), platnosť `v` = „do 6.12.“ alebo „od 7.12. do 9.12.“.
      - Záloha: `leaflets/lidl.pdf`, `leaflets/billa.pdf`.
 3. Filter potravín: `NONFOOD` (nepotraviny, aj značky Lidlu ako Parkside, Silvercrest…) vyradí vždy; DOM/JSON položky navyše musia zodpovedať `FOOD` (kmeň musí byť na **začiatku slova**, inak „rukávy“ obsahuje „kávy“). `add_item()` zahodí akciu, ak `o > 4 × p` alebo `o ≤ p` (zle spárovaná pôvodná cena).
@@ -200,7 +201,7 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Nákup**: `wzSave` už nič nepridá do zoznamu. Krok 5 a Jídelníček (`plShopO` → panel) ukazujú `shSel(pl, vPaneli)`: položky podľa obchodov so zaškrtnutím (stav `SHS`, `shsT`), súčet, tlačidlo „Přidat do nákupního seznamu“ (`plShopS` – položky dostanú `pl:id`, odškrtnuté sa zapamätajú v `P.uh` a nabudúce sú odškrtnuté); potom „✓ Nákup je v seznamu“ s „Otevřít nákupní seznam“ / „Odebrat ze seznamu“ (`plUnshop`, s „Vrátit“). `plShop(id,st)` ostal kvôli kompatibilite.
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
-0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu, strážca letákov (GitHub issue, keď obchod zlyhá). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
+0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu (~~strážca letákov~~ hotový). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
 - **E-mail pre spätnú väzbu** (`FBM` v `index.html`) – opýtať sa používateľa, ktorý e-mail použiť (bez súhlasu nevkladať).
 - Texty „Soukromí a podmínky“ nekontroloval právnik – pripomenúť.
 1. ~~**Funkcie navyše**~~ – rozhodnuté vo v4.18 (pozri vyššie). Pôvodný návrh (A = nenápadne, B = bližšie k použitiu):
@@ -220,7 +221,7 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 ## Navrhovaný postup
 1. ~~Pridať `CLAUDE.md`, testy a GitHub Action~~ (hotové v4.10).
 2. Rozdeliť `index.html` na moduly (čisté ES moduly bez buildu, alebo Vite s buildom do Pages – GitHub Pages musí ostať jednoduché).
-3. ~~Odstrániť atrapu prihlásenia~~ (hotové v4.8), ~~doplniť `manifest.webmanifest`~~ (v4.10); zmazať nepoužívaný `build_foods.py` a starý `update.yml` v koreni.
+3. ~~Odstrániť atrapu prihlásenia~~ (hotové v4.8), ~~doplniť `manifest.webmanifest`~~ (v4.10), ~~zmazať `build_foods.py` a starý `update.yml` v koreni~~ (hotové).
 4. Implementovať nový dizajn a 5 záložiek, Průvodce → Shrnutí → Nákup. Prenášať funkcie postupne, zachovať dáta v `localStorage`.
 5. ~~Recepty s reálnymi porciami~~ (v4.11), prípadne fotky.
 6. ~~Opraviť Lidl, vyriešiť Billu~~ (v4.10, PDF letáky). Ďalej: obrázky produktov, presnejšie kategórie.
