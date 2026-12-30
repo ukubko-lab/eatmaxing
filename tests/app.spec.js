@@ -75,9 +75,25 @@ test('pruvodce vytvori jidelnicek, ktery sedi na kalorie, a posle nakup do sezna
   await expect(page.locator('#wz h1')).toHaveText('Nákup na týden');
   await expect(page.locator('#wz .wz5s')).toContainText('Zaplatíš');
   await expect(page.locator('#wz .nsc').first()).toBeVisible();
-  const st = await page.evaluate(() => ({ plans: (P.plans || []).length, cart: Object.keys(cart).length + (P.xl || []).length }));
+  // nic se neprida samo: vyber polozek, co mam doma odskrtnu, pak tlacitko
+  const st = await page.evaluate(() => ({ plans: (P.plans || []).length, xl: (P.xl || []).length, shop: plA().shop.length, first: plA().shop[0].n }));
   expect(st.plans).toBe(1);
-  expect(st.cart).toBeGreaterThan(0);
+  expect(st.xl).toBe(0);
+  await page.locator('#wz .nir input').first().uncheck();
+  await expect(page.locator('#wz .shsb')).toContainText(String(st.shop - 1));
+  await page.locator('#wz .shsb').click();
+  await expect(page.locator('#wz .shd')).toContainText('Nákup je v seznamu');
+  const st2 = await page.evaluate(() => ({ xl: P.xl.length, uh: P.uh, inc: plA().inc }));
+  expect(st2).toEqual({ xl: st.shop - 1, uh: [st.first], inc: 1 });
+  // odebrat ze seznamu a znovu pridat z Jidelnicku (panel zdola); odskrtnuta polozka si appka pamatuje
+  await page.locator('#wz .shd button', { hasText: 'Odebrat ze seznamu' }).click();
+  expect(await page.evaluate(() => [P.xl.length, plA().inc])).toEqual([0, 0]);
+  await page.evaluate(() => go('plans'));
+  await page.locator('#pll .jab').click();
+  await expect(page.locator('.bsh .nir input').first()).not.toBeChecked();
+  await page.locator('.bsh .shsb').click();
+  await expect(page.locator('.bsh .shd')).toBeVisible();
+  expect(await page.evaluate(() => P.xl.length)).toBe(st.shop - 1);
   // po obnoveni stranky plan zustane
   await page.reload();
   await page.waitForFunction(() => window.P && P.plans);
@@ -317,17 +333,24 @@ test('sport: vic treninku za den, jidlo pred kazdym treninkem, protein jen po tr
   await expect(page.locator('.wzn')).toHaveText('1 / 5');
   await page.locator('#wz .wzc').click();
   await expect(page.locator('.wzh')).toHaveText('Jak trénuješ?');
-  // prvni trenink: posilovna rano Po St Pa
-  await page.locator('#wz .sps1 .wzo2', { hasText: 'Posilovna' }).click();
-  await page.locator('#wz .sps1 .wzr4 .wzo', { hasText: 'Ráno' }).click();
-  // druhy trenink: hra vecer Po Ut Ct
+  // prvni trenink (panel zdola): posilovna rano Po St Pa
+  await page.locator('#wz .tli2').first().click();
+  await page.locator('.bsh .teq', { hasText: 'Posilovna' }).click();
+  await page.locator('.bsh .tet .chip', { hasText: '6:30' }).click();
+  await page.locator('#tes').click();
+  await expect(page.locator('.bsh')).toHaveCount(0);
+  // druhy trenink: fotbal Po Ut Ct v 18:30 na 90 min
   await page.locator('#wz .spad').click();
-  await expect(page.locator('#wz .sps1')).toHaveCount(2);
-  const s2 = page.locator('#wz .sps1').nth(1);
-  await s2.locator('.wzo2', { hasText: 'Hra a kontakt' }).click();
-  for (const d of ['Po', 'Út', 'Čt']) await page.locator('#wz .sps1').nth(1).locator('.wzr7 .wzo', { hasText: d }).click();
-  await page.locator('#wz .sps1').nth(1).locator('.wzr5 .wzo', { hasText: '90' }).click();
-  await page.locator('#wz .sps1').nth(1).locator('.wzr4 .wzo', { hasText: 'Večer' }).click();
+  await page.locator('.bsh .teq', { hasText: 'Fotbal' }).click();
+  for (const d of ['Po', 'Út', 'Čt']) await page.locator('.bsh .wzr7 .wzo', { hasText: d }).click();
+  await page.locator('.bsh .ter .chip', { hasText: '90' }).click();
+  await page.fill('#teh', '18:30');
+  await page.dispatchEvent('#teh', 'change');
+  await page.locator('#tes').click();
+  await expect(page.locator('#wz .tli2')).toHaveCount(2);
+  await expect(page.locator('#wz .twr').first().locator('.twi')).toHaveCount(2);
+  // protein: po treninku s mlekem
+  await page.locator('#wz .tpo', { hasText: 'Po tréninku' }).click();
   await page.locator('#wz .wzr2 .wzo', { hasText: 'S mlékem' }).click();
   const ss = await page.evaluate(() => P.sp.ss.map(x => x.t + x.tm + x.d.join('')));
   expect(ss).toEqual(['sr024', 'kv013']);
@@ -356,6 +379,8 @@ test('sport: vic treninku za den, jidlo pred kazdym treninkem, protein jen po tr
     for (const t of d.trl || []) expect(d.ms.some(m => !m.sup && m.h < t.h && m.h >= t.h - 3)).toBe(true);
     // shake jen v treninkovy den a po treninku
     for (const m of d.ms.filter(m => m.sup)) { expect(d.n).toBeGreaterThan(0); expect(m.rl).toBe('Hned po tréninku'); expect(m.n).toContain('mlékem'); }
+    // rezim "po treninku": shake v kazdy treninkovy den
+    if (d.n) expect(d.ms.some(m => m.sup)).toBe(true);
   }
   // ranni trenink: jidlo pred nim navic a snidane po nem
   const mon = r.days.find(d => d.n == 2);
@@ -371,29 +396,41 @@ test('sport: vic treninku za den, jidlo pred kazdym treninkem, protein jen po tr
 test('kalorie: zapis treninku (aktivita, dny, delka, cas) se propise do jidelnicku', async ({ page }) => {
   await open(page);
   await page.evaluate(() => { P.w = 80; sp(); go('kcal'); });
-  await page.locator('#ktr .kad').click();
-  await page.fill('#ktq', 'fotbal');
-  await page.selectOption('#ktsl', { label: 'Fotbal (7 MET)' });
+  await page.locator('#ktr .spad').click();
+  await page.locator('.bsh .teq', { hasText: 'Další' }).click();
+  await page.fill('#teqi', 'fotbal');
+  await page.locator('.bsh .tli', { hasText: 'Fotbal' }).first().click();
   const wd = await page.evaluate(() => wdOf(TD));
-  await page.locator('#ktr .ktf .wzr7 .wzo').nth(wd).click();
-  await page.locator('#ktr .ktf .wzr5 .wzo', { hasText: '90' }).click();
-  await page.locator('#ktr .ktf .wzr4 .wzo', { hasText: 'Večer' }).click();
-  await page.locator('#ktr button', { hasText: 'Uložit' }).click();
+  await page.locator('.bsh .wzr7 .wzo').nth(wd).click();
+  await page.locator('.bsh .ter .chip', { hasText: '90' }).click();
+  // libovolny cas zacatku a delka po 5 minutach
+  await page.fill('#teh', '19:05');
+  await page.dispatchEvent('#teh', 'change');
+  await page.locator('.bsh .tes .ib', { hasText: '+' }).click();
+  await page.locator('.bsh .tes .ib', { hasText: '−' }).click();
+  await expect(page.locator('.bsh .tek')).toContainText('19:05');
+  await page.locator('#tes').click();
   const st = await page.evaluate(() => ({ on: spOn(), ss: P.sp.ss, trk: spTrK(TD) }));
   expect(st.on).toBe(true);
-  expect(st.ss).toEqual([{ a: 'Fotbal', met: 7, t: 'k', d: [st.ss[0].d[0]], mn: 90, i: 2, tm: 'v' }]);
+  expect(st.ss).toEqual([{ a: 'Fotbal', met: 7, t: 'k', d: [wd], mn: 90, i: 2, tm: 'v', h: 19 + 5 / 60 }]);
   expect(st.trk).toBeGreaterThan(600);
+  // dnes ne -> trenink se dnes nepocita, vratit
+  await page.locator('#ktr .ktd .chip', { hasText: 'Dnes ne' }).click();
+  expect(await page.evaluate(() => spTrK(TD))).toBe(0);
+  await expect(page.locator('#ktr .ktd.off')).toBeVisible();
+  await page.locator('#ktr .ktd.off .chip', { hasText: 'Vrátit' }).click();
+  expect(await page.evaluate(() => spTrK(TD))).toBe(st.trk);
   // dnesni trenink: odcviceno -> zapise se aktivita a planovany se uz nepricita
-  await page.locator('#ktr .ktd .chip').click();
+  await page.locator('#ktr .ktd .chip', { hasText: 'Odcvičeno' }).click();
   expect(await page.evaluate(() => [spTrK(TD), bn(day())])).toEqual([0, st.trk]);
   await expect(page.locator('#ktr .ktok')).toBeVisible();
   // pruvodce zna trenink z Kalorii a jidelnicek ho ma
   await page.evaluate(() => { wzNew(); wzS(6); });
-  await expect(page.locator('#wz .sps1 .spn b')).toHaveText('Fotbal');
+  await expect(page.locator('#wz .tli2 .spn b')).toHaveText('Fotbal');
   const n = await page.evaluate(() => { wzS(2); wzGen(); wzSave(); const pl = plA(); return pl.days.filter(d => (d.trl || []).some(t => t.a == 'Fotbal')).length; });
   expect(n).toBeGreaterThan(0);
   // zmena treninku -> jidelnicek upozorni na prepocitani
-  await page.evaluate(() => { go('kcal'); ktE(0); KT.mn = 60; ktS(); });
+  await page.evaluate(() => { go('kcal'); trEd(0); TE.mn = 60; teS(); });
   await expect(page.locator('#ktr .kts')).toBeVisible();
   await page.evaluate(() => go('plans'));
   await expect(page.locator('#pll .kts')).toContainText('Přepočítat jídelníček');
@@ -496,4 +533,30 @@ test('panel zdola, Vratit, potahnuti na smazani, nadpis v horni liste', async ({
   await page.evaluate(() => window.scrollTo(0, 600));
   await expect(page.locator('#tbar')).toHaveClass(/on/);
   await expect(page.locator('#tbar')).toHaveText('Profil');
+});
+
+test('treninky: jiny cas v nektere dny, dva denne, intenzita, vynechany den', async ({ page }) => {
+  await open(page);
+  const r = await page.evaluate(() => {
+    P.w = 80; sp();
+    // Po a Ct posilovna, ve Ct jindy (7:15 na 45 min); Po k tomu vecer fotbal
+    trEd(-1); TE.a = 37; TE.d = [0, 3]; TE.h = 18; TE.mn = 60; TE.dv = 1; TE.ov = { 3: { h: 7.25, mn: 45 } }; teS();
+    trEd(-1); TE.a = 60; TE.d = [0]; TE.h = 20; TE.mn = 90; TE.n = 3; teS();
+    let mon = TD, thu = TD;
+    while (wdOf(mon) != 0) mon = mpAdd(mon, 1);
+    while (wdOf(thu) != 3) thu = mpAdd(thu, 1);
+    const m = spSes(mon), t = spSes(thu);
+    trSk(1, mon);
+    const m2 = spSes(mon).length;
+    trUs(1, mon);
+    return { m: m.map(x => [x.a, x.h, x.mn]), t: t.map(x => [x.a, x.h, x.mn]), kc: m[1].kcal, m2, m3: spSes(mon).length, ov: P.sp.ss[0].ov };
+  });
+  expect(r.m).toEqual([['Posilování', 18, 60], ['Fotbal', 20, 90]]);
+  expect(r.t).toEqual([['Posilování', 7.25, 45]]);
+  expect(r.kc).toBe(Math.round((7 * 1.2 - 1) * 80 * 1.5));
+  expect(r.ov).toEqual({ 3: { h: 7.25, mn: 45 } });
+  expect([r.m2, r.m3]).toEqual([1, 2]);
+  await page.evaluate(() => go('kcal'));
+  await expect(page.locator('#ktr .twr').nth(3)).toContainText('7:15');
+  await expect(page.locator('#ktr .twr').first().locator('.twi')).toHaveCount(2);
 });

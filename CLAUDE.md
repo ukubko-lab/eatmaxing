@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.19** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.20** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow) |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -191,6 +191,13 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Potiahnutie riadku doľava = zmazať**: riadky s `data-sw` (`c<index>` položka z akcie, `x<index>` vlastná položka, `d<index>` záznam v Kaloriách), `swAct`, červená vrstva `.swd`, prah 33 % šírky / 110 px; `touch-action:pan-y`. Test používa CDP `Input.dispatchTouchEvent`.
 - **Nadpis do hornej lišty** pri posunutí (`#tbar`, `tbR` na scroll), **sivé obrysy** v Akciách kým sa nenačíta `deals.json` (`DLD`, `.skc`), **potiahnutie dolu = obnoviť akcie** v Nákupe (`ptrS`, `ptrGo`, `ldd()` vracia Promise), `overscroll-behavior-y:contain` (Chrome neobnoví stránku).
 - Väčšie plochy na ťuknutie (hlavičky a záznamy v Kaloriách, „+ Přidat…“, odkazy „Týden →“, srdiečko, čipy v Profile, ⇄) a o niečo väčšie drobné písmo – blok CSS „v4.19 citelnost“ na konci hlavného `<style>`.
+
+**v4.20 – tréningy, proteín, nákup s výberom** (používateľ: „zadávanie tréningov je divné, dá sa málo nastaviť… akýkoľvek čas, aj dvakrát denne“):
+- **Tréning** v `P.sp.ss`: `{a, met, t, d:[dni], mn, i, tm, h, ov?, sk?}` – `h` = presný začiatok (hodiny, 18.25 = 18:15; staré tréningy bez `h` berú `SPTH[tm]`, `spH`), `ov` = iný čas/dĺžka v niektoré dni `{deň:{h,mn}}` (`spDv`), `sk` = vynechané dátumy („Dnes ne“, `trSk`/`trUs`, `spSkd`), intenzita `i` mení MET aktivity ×0,8/1/1,2 (`SPIM`, `spMet`). `tm` sa ukladá z `h` (`spTmOf`) kvôli starému kódu. `spSig` pridá `h`/`ov` len keď sú (staré plány sa neoznačia ako zastarané).
+- **Jeden editor** v paneli zdola pre Kalorie, Průvodcu aj Profil: `trEd(i, deň?)` → stav `TE`, `teF`/`teR`; dlaždice aktivít `TRQ` + „Další…“ (hľadanie v `AT`, `teLi`, kcal/h namiesto MET), dni, `<input type=time>` + rýchle časy, dĺžka − / + po 5 min (10–300) + rýchle voľby, intenzita `SPIL`, prepínač „Jiný čas nebo délka v některé dny“, súhrn kcal; `teS` uloží, `teX` zmaže s „Vrátit“. Emoji aktivity `spEm` (`ATN`, `ATE`). Časy `hmT` (6:30), `hmI` (06:30 pre input), `hmP`.
+- **Rozvrh (variant C)**: `trWk()` = riadky Po–Ne s tréningami (čas, dĺžka; ťuk = upraviť, + = nový v ten deň) a `trLs()` = zoznam tréningov + „+ Přidat trénink“ (`.spad`). V Kaloriách (`ktrR`) navyše dnešné tréningy s „✓ Odcvičeno“ a „Dnes ne“. Starý editor (`spSC`, `spAdd`, `ktF`, `ktS`, `KT`) je preč, `ktE(i)` = `trEd(i)`.
+- **Proteín**: `P.sp.pm` 0 nepoužívam / 1 po tréningu (1 odmerka v každý tréningový deň, 2 len pri viac tréningoch a malo bielkovinách) / 2 len keď chýbajú bielkoviny (staré správanie); `wh` sa odvodzuje (`pm>0`), migrácia v `spD` (wh=1 → pm=1). Voda/mlieko ukazuje kcal a bielkoviny shaku. Kreatín je v pláne len pripomienka.
+- **Nákup**: `wzSave` už nič nepridá do zoznamu. Krok 5 a Jídelníček (`plShopO` → panel) ukazujú `shSel(pl, vPaneli)`: položky podľa obchodov so zaškrtnutím (stav `SHS`, `shsT`), súčet, tlačidlo „Přidat do nákupního seznamu“ (`plShopS` – položky dostanú `pl:id`, odškrtnuté sa zapamätajú v `P.uh` a nabudúce sú odškrtnuté); potom „✓ Nákup je v seznamu“ s „Otevřít nákupní seznam“ / „Odebrat ze seznamu“ (`plUnshop`, s „Vrátit“). `plShop(id,st)` ostal kvôli kompatibilite.
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu, strážca letákov (GitHub issue, keď obchod zlyhá). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
