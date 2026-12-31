@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.25** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.26** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow), voliteľne `q` balenie a `sv` porcia v g |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -235,6 +235,19 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - **Vlastná potravina** (`flCH`): riadky ako v iOS (`.fcg` skupina, `.fcr` riadok s popiskom vľavo a číslom vpravo, `.fch` „Na 100 g“), Enter skočí na ďalšie pole, tlačidlo „Uložit“ je vždy viditeľné (`.fst` sticky). S klávesnicou (`.bsh.shkb`) sa skryje úvod `.fcx` a hlavička sa zmenší. Pozor: `.flcl` je už zavieracie tlačidlo.
 - **Kamera skenera**: video v `#bcw` (`.bcw`, pomer 4:3, `object-fit:cover`, rámik na kód), `bcV(on)` ho ukáže/skryje, požiadavka na 1280×720.
 - **Oprava**: `shX()` po `history.back()` nastaví `SHB` a nasledujúci `popstate` ignoruje – predtým okamžite znovu otvorený panel (napr. skener) hneď zavrel. Nový panel počas `SHB` urobí `pushState` až po návrate.
+
+**v4.26 – audit celej appky** (používateľ: „prejdi čo najdetailnejšie celú appku, nájdi čo najviac chýb a oprav ich“):
+- **Rýchlosť plánovača**: `rc()` sa počas jednej tvorby jedálnička volal tisíckrát → cache `RCC` (WeakMap) + `PKC` len počas `rcW(f)` (obaľuje `wzGen`, `mpGen`, `mpEst`). Tvorba 4,3 s → 0,4 s. Mimo `rcW` sa necachuje (ceny sa menia).
+- **Nákup podľa veľkosti balenia**: `mpPack` po spočítaní potreby vyberie pre každú surovinu produkt s najnižšou **celkovou** cenou (`pkCand(k, ks, fb)` = kandidáti z akcií alebo z histórie cien), nie najlacnejší za gram (predtým 900 g medu na 2 lyžičky). Nákup ~10–25 % lacnejší.
+- **Kusové produkty bez gramáže** („Okurka“): `gw(n,g)` vezme hmotnosť kusu z `UN` (predtým 1 kus na každú porciu = 7 uhoriek).
+- **Párovanie**: história cien hľadá surovinu na začiatku slova (`wm`, predtým „kuř“ našlo „kukuřice“); `NEG` doplnené (džúsy `\d l`, Haribo medvídci, datle Medjool, snehové vločky, Pribináček tyčinka, nugetky, párky, celé kura, sladké rožteky, cukrovie s maslom, granátové jablko, pečené fazule v omáčke, klobásy, Smetanito…). Kontrola: skript vypíše pre každú surovinu všetky nájdené produkty.
+- **5 nových raňajok** na konci `R` (bezlepkové/bez laktózy: jogurt s banánom, omeleta s paprikou, ryžová kaša, chlieb so šunkou a zeleninou, ovsená kaša na vode). Predtým mal bezlepkový plán 7× rovnaké raňajky a plán bez laktózy s 5 jedlami dával ako raňajky jablko.
+- **Profil bez NaN**: `pSan()` (volá `lp()` aj `cg()`) – vek 14–100, výška 120–230, váha 30–300, prázdne/nezmysel = predvolené.
+- **Zoznam z akcií sa ukladá** (`em_cart` = {„obchod|názov“: počet}, `cLoad`/`cSave` v `draw()`, `CN0` čaká na `deals.json`, je aj v zálohe). Predtým sa po zatvorení appky stratil.
+- **Nakoupeno** (`bought`): keď je niečo odškrtnuté, započíta a odoberie len odškrtnuté (zvyšok ostane), úspora v celých Kč.
+- **Upozornenie na rozpočet** v kroku 4 (`.wzbu`), keď „Nejvýš X Kč“ nestačí na kalórie.
+- **Trend váhy** v Profile a týždennom prehľade je naozaj za týždeň (predtým rozdiel od záznamu staršieho ako 7 dní).
+- Drobnosti: tlačidlo ✕ vo vyhľadávaní malo zlú triedu (`flcl`), „Upravit“ na zelenej karte bol čierny na tmavozelenej, prepínače sú vo farbe témy (nie iOS zelená), väčšie plochy na ťuknutie (`.tla`, `.hpo`, `.kdl`, `.phs a`), detail receptu počíta „v akci“ len suroviny z letákov, dátumy v porovnaní cien „30. 12.“, preklady (letáky, nové recepty).
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu (~~strážca letákov~~ hotový). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
