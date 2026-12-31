@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.22** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.23** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow), voliteľne `q` balenie a `sv` porcia v g |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -217,6 +217,10 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Denník (`kent`): hlavička jedla s kcal a okrúhlym „+“ (`.kep`), záznamy názov + množstvo, nezapísané jedlo z plánu ako `.kpl` „Podle plánu … Zapsat · 810“. Starý panel `#krs` je skrytý (kód ostal kvôli `rs()`).
 - **foods.json** má nové nepovinné polia `q` (balenie v g) a `sv` (porcia v g) – `build_foods_dump.py` (`grams()`: „500 g“, „1,5 l“, „6 x 25 g“) ich doplní aj k existujúcim potravinám; skener ich berie z OFF (`product_quantity`, `serving_quantity`).
 - Spätná väzba ide na e-mail používateľa (`FBM`, schválil ho v chate).
+
+**v4.23 – farby: tmavá zelená + oranžová** (používateľ: „prehľadnejší dizajn, tmavé odtiene zelenej a oranžovej, nech to nie je moc“):
+- Varianty farieb `P.pal` → atribút `data-pal` na `<html>` (nastaví ho aj skript v `<head>` z `em_prof` hneď pri načítaní, `apal()`, `palSet`, `PALS`). Profil → Vzhled → „Barvy“: **Zelená** `les` (predvolená), **Jemná** `jemna` (čierne tlačidlá, zelená/oranžová len v číslach a zľavách), **Černobílá** `mono` (pôvodný vzhľad v4.22).
+- Nové premenné: `--hero` (spodná lišta, čierne karty `.pgc`, `.wzk`, `.wz5s`), `--or` (oranžová len na zľavy `.ndt b` a úsporu `.nsr b`), `--trc` (farba tréningov, predtým natvrdo modrá `#2F6FEB`). Zelená: `--ac #1F4E3A` / tmavý `#86C9A0`, bielkoviny `--pb` zelené, sacharidy `--sa` oranžové `#C9631C`. Farby ohňostroja `fx*` ostali natvrdo.
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu (~~strážca letákov~~ hotový). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
