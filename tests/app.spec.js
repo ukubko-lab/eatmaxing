@@ -671,3 +671,30 @@ test('vzhled: barevne varianty (zelena vychozi, jemna, cernobila)', async ({ pag
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.getAttribute('data-pal'))).toBe('jemna');
 });
+
+test('panel zapisu: zamkne stranku, Zpet ho zavre, + u jidla bez klavesnice, posuvna pilulka', async ({ page }) => {
+  await page.goto(APP);
+  await page.waitForFunction(() => window.FJ && FJ.length > 100);
+  await page.evaluate(() => { go('kcal'); scrollTo(0, 120); });
+  await page.click('#kso');
+  await expect(page.locator('.bsh #flq')).toBeFocused();
+  expect(await page.evaluate(() => document.body.classList.contains('shlk'))).toBe(true);
+  await page.fill('#flq', 'rohlik');
+  await expect(page.locator('.flrn b').first()).toHaveText(/^Rohlík/);
+  // prepnuti jidla: pilulka se posune
+  await page.locator('.flm button').first().click();
+  await expect(page.locator('.flm .sgp')).toHaveCount(1);
+  await expect(page.locator('.flm .sgp')).toHaveCount(0);
+  // tlacitko Zpet v telefonu zavre panel a vrati stranku
+  await page.goBack();
+  await expect(page.locator('.bsh')).toHaveCount(0);
+  expect(await page.evaluate(() => [document.body.classList.contains('shlk'), Math.round(scrollY)])).toEqual([false, 120]);
+  // + u jidla otevre navrhy bez klavesnice
+  await page.locator('.kep').first().click();
+  await expect(page.locator('.bsh #flq')).toBeVisible();
+  await expect(page.locator('.bsh #flq')).not.toBeFocused();
+  // prepnuti zalozky s otevrenym panelem nic nezamkne
+  await page.evaluate(() => go('cart'));
+  await expect(page.locator('.bsh')).toHaveCount(0);
+  expect(await page.evaluate(() => [document.body.className.includes('shlk'), getComputedStyle(document.getElementById('kcal')).transform])).toEqual([false, 'none']);
+});

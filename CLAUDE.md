@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.23** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.24** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow), voliteľne `q` balenie a `sv` porcia v g |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -221,6 +221,11 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 **v4.23 – farby: tmavá zelená + oranžová** (používateľ: „prehľadnejší dizajn, tmavé odtiene zelenej a oranžovej, nech to nie je moc“):
 - Varianty farieb `P.pal` → atribút `data-pal` na `<html>` (nastaví ho aj skript v `<head>` z `em_prof` hneď pri načítaní, `apal()`, `palSet`, `PALS`). Profil → Vzhled → „Barvy“: **Zelená** `les` (predvolená), **Jemná** `jemna` (čierne tlačidlá, zelená/oranžová len v číslach a zľavách), **Černobílá** `mono` (pôvodný vzhľad v4.22).
 - Nové premenné: `--hero` (spodná lišta, čierne karty `.pgc`, `.wzk`, `.wz5s`), `--or` (oranžová len na zľavy `.ndt b` a úsporu `.nsr b`), `--trc` (farba tréningov, predtým natvrdo modrá `#2F6FEB`). Zelená: `--ac #1F4E3A` / tmavý `#86C9A0`, bielkoviny `--pb` zelené, sacharidy `--sa` oranžové `#C9631C`. Farby ohňostroja `fx*` ostali natvrdo.
+
+**v4.24 – panel zápisu na mobile, animácie v štýle iOS** (používateľ: „okno sa otvorí zle… pridaj do celej appky animácie na štýl Apple“):
+- Panel `shO`: stránka pod ním je zamknutá (`shLk`, `body.shlk` + `top`, po zatvorení sa vráti na pôvodné miesto), pri klávesnici sa panel zmenší nad ňu (`shVV` cez `visualViewport`, trieda `.shkb`), tlačidlo Späť v telefóne panel zavrie (`history.pushState`, `SHH`, `popstate`). Stránka za panelom sa jemne zmenší (`shBg`, sekcia uložená v `SHC.g`/`SHG`). `shX(q, kp)` – `kp` = panel sa len vymieňa za iný (nezamyká/neodomyká). `go()` volá `shX(1)` hneď na začiatku.
+- Zápis jedla: klávesnica sa otvorí len po ťuknutí na „Hledat potravinu…“ (`flO()` bez jedla, `focus({preventScroll:true})`), „+“ pri jedle ukáže návrhy bez klávesnice. Prechod hľadanie → detail sprava, späť zľava (`FLV.pv`). Radenie výsledkov: začiatok názvu > slovo v názve > len značka, základné suroviny (`uk`) skôr.
+- Animácie: posuvná pilulka v prepínačoch (`SGS` = `.flm,.flu,.pth,.seg,.jas,.wzg`, globálny click listener, prvok `.sgp`), karty hlavnej záložky vyjdú postupne (`moSt` v `goA`), veľké čísla „Snědeno“ dobehnú (`moNum` pre `#dn`, `#dn2`), panel vyjde s jemným odpružením. Všetko rešpektuje `moOn()` (Animace Vypnuté / obmedziť pohyb).
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu (~~strážca letákov~~ hotový). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.
