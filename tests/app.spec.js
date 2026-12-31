@@ -731,3 +731,40 @@ test('jazyky: slovencina a anglictina z Profilu, produkty z letaku se nepreklada
   await page.waitForFunction(() => window.I8 && LNG == 'sk', null, { timeout: 20000 });
   await expect(page.locator('#nav')).toContainText('Kalórie');
 });
+
+test('nakup: seznam z akci se ulozi po zavreni, Nakoupeno pocita jen odskrtnute', async ({ page }) => {
+  await open(page);
+  await page.waitForFunction(() => window.DLD);
+  await page.evaluate(() => go('deals'));
+  await page.locator('#dg .nda').nth(0).click();
+  await page.locator('#dg .nda').nth(1).click();
+  const names = await page.evaluate(() => Object.keys(cart).map(i => D[i].n).sort());
+  expect(names.length).toBe(2);
+  await page.reload();
+  await page.waitForFunction(() => window.DLD && Object.keys(cart).length > 0, null, { timeout: 20000 });
+  expect(await page.evaluate(() => Object.keys(cart).map(i => D[i].n).sort())).toEqual(names);
+  // odskrtnu jen prvni polozku a dam Nakoupeno: druha zustane v seznamu
+  await page.evaluate(() => go('cart'));
+  await page.locator('#cl .nir input[type=checkbox]').first().check();
+  await page.locator('#cart button', { hasText: 'Nakoupeno' }).click();
+  expect(await page.evaluate(() => Object.keys(cart).length)).toBe(1);
+  expect(await page.evaluate(() => Number.isInteger(P.sv.tot))).toBe(true);
+});
+
+test('planovac: nesmyslne udaje bez NaN, alergie maji vic snidani, nakup bez dzusu a cukroviny', async ({ page }) => {
+  await open(page);
+  await page.waitForFunction(() => window.DLD);
+  const r = await page.evaluate(() => {
+    P.age = ''; P.h = 'abc'; P.w = 0; G = cg().g;
+    const g0 = G;
+    P.al = ['Lepek']; wzNew(); wzGen();
+    const sn = mpSnap(MP), br = new Set();
+    sn.days.forEach(d => d.ms.forEach(m => { if (m.m === 0) br.add(m.n) }));
+    const shop = mpPack(MP).list.map(x => x.d.n.toLowerCase());
+    return { g0, br: br.size, bad: shop.filter(n => /\d\s*m?l\b|džus|medvíd|nuget|granát/.test(n) && !/olej|mlék|smetan/.test(n)) };
+  });
+  expect(r.g0).toBeGreaterThan(1000);
+  expect(r.br).toBeGreaterThanOrEqual(2);
+  expect(r.bad).toEqual([]);
+  await expect(page.locator('body')).not.toContainText('NaN');
+});
