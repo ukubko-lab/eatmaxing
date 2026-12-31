@@ -17,7 +17,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 ## Súbory v repozitári
 | Súbor | Čo robí |
 |---|---|
-| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.24** |
+| `index.html` | celá appka (~200 kB, vanilla JS, HTML + CSS + JS v jednom súbore), aktuálne **v4.25** |
 | `deals.json` | akcie z letákov + história bežných cien (generuje workflow, ručne neupravovať) |
 | `foods.json` | databáza ~15 400 českých potravín z Open Food Facts (generuje workflow), voliteľne `q` balenie a `sv` porcia v g |
 | `scrape.py` | scraper letákov (Playwright) |
@@ -25,6 +25,7 @@ Webová appka (PWA) **EatMaxing** pre Brno: akcie z letákov Albert, Lidl, Billa
 | `leaflet_pdf.py` | parser PDF letákov Lidl a Billa (`parse_pdf(cesta, "lidl"/"billa")`) |
 | `build_foods_dump.py` | stiahne oficiálny CSV export Open Food Facts, vyfiltruje ČR → `foods.json` |
 | `leaflet_watch.py` | strážca letákov: keď sa obchod nestiahne (status ≠ ok, dáta staršie ako 3 dni, < 5 akcií alebo chyba behu), `update.yml` založí GitHub issue „Letáky se nestahují“ (štítok `letaky`) a keď je všetko OK, zavrie ho |
+| `i18n/sk.js`, `i18n/en.js` | preklady appky (slovník česky text → preklad, pravidlá, `un`/`gn`/`lb` pre suroviny); načítajú sa len pri zvolenom jazyku |
 | `sw.js`, `icon-192.png`, `icon-512.png` | PWA (inštalácia na plochu, offline; sw je network-first, `foods.json` ide z cache `eatmaxing-data` a na pozadí sa overí ETag) |
 | `fonts/` | písma Inter a Space Grotesk (woff2, SIL OFL) – appka nenačítava nič z Google Fonts |
 | `og.png` | náhľad odkazu pri zdieľaní (1200×630, meta `og:*`) |
@@ -226,6 +227,14 @@ Billa aj Albert zrušili e-shopy (bežné ceny online nie sú).
 - Panel `shO`: stránka pod ním je zamknutá (`shLk`, `body.shlk` + `top`, po zatvorení sa vráti na pôvodné miesto), pri klávesnici sa panel zmenší nad ňu (`shVV` cez `visualViewport`, trieda `.shkb`), tlačidlo Späť v telefóne panel zavrie (`history.pushState`, `SHH`, `popstate`). Stránka za panelom sa jemne zmenší (`shBg`, sekcia uložená v `SHC.g`/`SHG`). `shX(q, kp)` – `kp` = panel sa len vymieňa za iný (nezamyká/neodomyká). `go()` volá `shX(1)` hneď na začiatku.
 - Zápis jedla: klávesnica sa otvorí len po ťuknutí na „Hledat potravinu…“ (`flO()` bez jedla, `focus({preventScroll:true})`), „+“ pri jedle ukáže návrhy bez klávesnice. Prechod hľadanie → detail sprava, späť zľava (`FLV.pv`). Radenie výsledkov: začiatok názvu > slovo v názve > len značka, základné suroviny (`uk`) skôr.
 - Animácie: posuvná pilulka v prepínačoch (`SGS` = `.flm,.flu,.pth,.seg,.jas,.wzg`, globálny click listener, prvok `.sgp`), karty hlavnej záložky vyjdú postupne (`moSt` v `goA`), veľké čísla „Snědeno“ dobehnú (`moNum` pre `#dn`, `#dn2`), panel vyjde s jemným odpružením. Všetko rešpektuje `moOn()` (Animace Vypnuté / obmedziť pohyb).
+
+**v4.25 – jazyky, formulár vlastnej potraviny, kamera** (používateľ: „pridaj jazyky slovenčina a angličtina… pri klávesnici sa formulár oreže… náhľad kamery má čierne okraje“):
+- **Jazyky** Čeština / Slovenčina / English: Profil → Jazyk (`#plng`, `lngB`, `lngSet` → `P.lang` + reload) a na úvodnej obrazovke onboardingu (`.obln`). Skript v `<head>` podľa `em_prof.lang` cez `document.write` načíta `i18n/<lang>.js` (`window.I18N`), `LNG`, `I8`, dátumy cez `LOC` (sk-SK / en-GB, predtým natvrdo cs-CZ).
+- **Ako preklad funguje:** kód appky ostáva po česky. `MutationObserver` v `<head>` prekladá textové uzly a atribúty `placeholder`, `aria-label`, `title` (aj `alert/confirm/prompt`) funkciou `T8(text)`: čísla → `#`, potom presná zhoda v `I18N.d` → pravidlá `I18N.r` (regex, zachytené časti sa prekladajú rekurzívne) → rozdelenie na časti (` · `, `: `, ` – `, vety) → viacslovné fragmenty. Suroviny v receptoch sa skladajú už preložené: `i18O(UN,"un",1)`, `i18O(GN,"gn")`, `i18O(LB,"lb")`. **Názvy produktov z letákov a databázy sa neprekladajú** (`translate="no"` na `.ndn`, `.nin`, názov potraviny v zápise okrem receptov a základných surovín).
+- **Nový text v appke = doplniť preklad** do `i18n/sk.js` a `i18n/en.js` (kľúč = český text, čísla nahradené `#`). Kontrola: prejsť appku v angličtine a hľadať české znaky (ě, ř, ů…). Databáza potravín a akcie sú po česky (hľadanie v Kaloriách treba písať po česky).
+- **Vlastná potravina** (`flCH`): riadky ako v iOS (`.fcg` skupina, `.fcr` riadok s popiskom vľavo a číslom vpravo, `.fch` „Na 100 g“), Enter skočí na ďalšie pole, tlačidlo „Uložit“ je vždy viditeľné (`.fst` sticky). S klávesnicou (`.bsh.shkb`) sa skryje úvod `.fcx` a hlavička sa zmenší. Pozor: `.flcl` je už zavieracie tlačidlo.
+- **Kamera skenera**: video v `#bcw` (`.bcw`, pomer 4:3, `object-fit:cover`, rámik na kód), `bcV(on)` ho ukáže/skryje, požiadavka na 1280×720.
+- **Oprava**: `shX()` po `history.back()` nastaví `SHB` a nasledujúci `popstate` ignoruje – predtým okamžite znovu otvorený panel (napr. skener) hneď zavrel. Nový panel počas `SHB` urobí `pushState` až po návrate.
 
 ## Otvorené úlohy – vrátiť sa k nim (pripomenúť používateľovi)
 0. **Ďalšie fázy z plánu**: ~~Fáza 2~~ (v4.19). **Fáza 3** = rozdelenie `index.html` na moduly bez buildu (~~strážca letákov~~ hotový). **Fáza 4** = doména, anonymná štatistika bez cookies, Google Play (TWA), backend (účty, AI bez kľúča), Kaufland. Používateľ chce, aby som navrhoval aj ďalšie nápady.

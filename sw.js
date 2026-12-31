@@ -1,7 +1,7 @@
 // EatMaxing service worker: aplikace funguje i offline (naposledy stazena data).
-const CACHE = "eatmaxing-v4.24";
+const CACHE = "eatmaxing-v4.25";
 const DATA = "eatmaxing-data";            // velka data (foods.json) se nemazou pri nove verzi appky
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
+const SHELL = ["./", "index.html", "manifest.webmanifest", "i18n/sk.js", "i18n/en.js", "icon-192.png", "icon-512.png",
   "fonts/inter-latin.woff2", "fonts/inter-latin-ext.woff2", "fonts/spacegrotesk-latin.woff2", "fonts/spacegrotesk-latin-ext.woff2"];
 
 self.addEventListener("install", (e) => {

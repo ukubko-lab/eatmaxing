@@ -698,3 +698,36 @@ test('panel zapisu: zamkne stranku, Zpet ho zavre, + u jidla bez klavesnice, pos
   await expect(page.locator('.bsh')).toHaveCount(0);
   expect(await page.evaluate(() => [document.body.className.includes('shlk'), getComputedStyle(document.getElementById('kcal')).transform])).toEqual([false, 'none']);
 });
+
+test('jazyky: slovencina a anglictina z Profilu, produkty z letaku se neprekladaji', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => go('profile'));
+  await expect(page.locator('#plng button')).toHaveCount(3);
+  await page.locator('#plng button', { hasText: 'English' }).click();
+  await page.waitForFunction(() => window.FJ && FJ.length > 0 && window.D && D.length > 0 && window.I8, null, { timeout: 20000 });
+  expect(await page.evaluate(() => [LNG, document.documentElement.lang])).toEqual(['en', 'en']);
+  await expect(page.locator('#nav')).toContainText('Calories');
+  await expect(page.locator('#nav')).toContainText('Shopping');
+  // recept a suroviny v anglictine
+  const r = await page.evaluate(() => { var r = R.find(x => x.n == 'Míchaná vejce s chlebem'); return { t: T8(r.n), i: r.i.map(g => g.t).join(' | ') }; });
+  expect(r.t).toBe('Scrambled eggs with bread');
+  expect(r.i).toMatch(/egg/);
+  // akce: nazev produktu zustava, tlacitko je prelozene
+  await page.evaluate(() => go('deals'));
+  const card = page.locator('.ndc').first();
+  await expect(card.locator('.ndn')).toHaveAttribute('translate', 'no');
+  await expect(card.locator('.nda')).toContainText('To list');
+  // vlastni potravina: radky s popiskem, tlacitko vzdy videt
+  await page.evaluate(() => { go('kcal'); flO(1); flCF(); });
+  await expect(page.locator('.bsh .fcr')).toHaveCount(6);
+  await expect(page.locator('.bsh .fst .btn')).toContainText('Save and choose amount');
+  // ihned znovu otevreny panel se nezavre navratem v historii
+  await page.evaluate(() => { shX(1); flO(1); });
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => !!SHC)).toBe(true);
+  // zpet na slovencinu
+  await page.evaluate(() => { shX(1); go('profile'); });
+  await page.locator('#plng button', { hasText: 'Slovenčina' }).click();
+  await page.waitForFunction(() => window.I8 && LNG == 'sk', null, { timeout: 20000 });
+  await expect(page.locator('#nav')).toContainText('Kalórie');
+});
