@@ -655,3 +655,19 @@ test('kalorie: zapis podle jidelnicku jednim tuknutim', async ({ page }) => {
   await b.click();
   expect(await page.evaluate(() => day().filter(x => x.pe).length)).toBe(1);
 });
+
+test('vzhled: barevne varianty (zelena vychozi, jemna, cernobila)', async ({ page }) => {
+  await page.goto(APP);
+  await page.waitForFunction(() => typeof palSet === 'function');
+  const ac = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ac').trim().toUpperCase());
+  expect(await page.evaluate(() => document.documentElement.getAttribute('data-pal'))).toBe('les');
+  expect(await ac()).toBe('#1F4E3A');
+  await page.evaluate(() => go('profile'));
+  await expect(page.locator('#ppl button')).toHaveCount(3);
+  await page.locator('#ppl button', { hasText: 'Černobílá' }).click();
+  expect(await ac()).toBe('#111');
+  await page.locator('#ppl button', { hasText: 'Jemná' }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('em_prof')).pal)).toBe('jemna');
+  await page.reload();
+  expect(await page.evaluate(() => document.documentElement.getAttribute('data-pal'))).toBe('jemna');
+});
